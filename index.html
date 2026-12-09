@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612091404"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612091814"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -2657,12 +2657,17 @@ window.enterTrack = (id, how) => {
 
 /* ---------- start ---------- */
 function fillSects() {
-  // group the sections by where they come from, in the order they appear in the bank
-  const REV = {}; Object.keys(REN).forEach(o => REV[REN[o]] = o);   // a renamed section stays in its original group
-  const groupOf = s => (s = REV[s] || s, 0) || /^العواجي/.test(s) ? "نماذج العواجي" : /^أسئلة المعيار/.test(s) ? "أسئلة المعايير" : /^المعيار/.test(s) ? "بنك الأسئلة الشامل حسب المعايير" : /^أسئلتي/.test(s) ? "أسئلتي المستوردة" : "أقسام عامة";
+  // education: the 14 standards in their official order, then the full tests and collections, then imported sets
+  const ORD = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس", "السابع", "الثامن", "التاسع", "العاشر", "الحادي عشر", "الثاني عشر", "الثالث عشر", "الرابع عشر"];
+  const stdNo = s => { const m = /^المعيار (.+?): /.exec(s); return m ? ORD.indexOf(m[1]) : -1 };
+  const groupOf = s => stdNo(s) >= 0 ? "معايير الاختبار التربوي" : /^أسئلتي/.test(s) ? "أسئلتي المستوردة" : "اختبارات وتجميعات";
   const count = s => Q.filter(q => q.s === s).length, tN = Q.filter(q => q.tr === TRACK).length;
   let groups = [];
-  if (TRACK === "edu") trackSects().forEach(s => { const g = groupOf(s); let G = groups.find(x => x.g === g); if (!G) groups.push(G = { g, items: [] }); G.items.push(s) });
+  if (TRACK === "edu") {
+    const GO = ["معايير الاختبار التربوي", "اختبارات وتجميعات", "أسئلتي المستوردة"];
+    trackSects().slice().sort((a, b) => (stdNo(a) < 0 ? 99 : stdNo(a)) - (stdNo(b) < 0 ? 99 : stdNo(b))).forEach(s => { const g = groupOf(s); let G = groups.find(x => x.g === g); if (!G) groups.push(G = { g, items: [] }); G.items.push(s) });
+    groups.sort((a, b) => GO.indexOf(a.g) - GO.indexOf(b.g));
+  }
   else groups = SPECS[TRACK].domains.map(d => ({ g: domLbl(d), items: d[2].map(stdName) }));   // the standards in the official order
   $("sect").innerHTML = '<option value="all">' + (TRACK === "edu" ? "كل الأقسام" : (isStu(TRACK) ? "كل محاور " : "كل معايير ") + SPECS[TRACK].name) + " (" + tN + ")</option>" +
     groups.map(G => '<optgroup label="' + esc(G.g) + '">' + G.items.map(s => '<option value="' + esc(s) + '">' + esc(s) + " (" + count(s) + ")</option>").join("") + "</optgroup>").join("");
