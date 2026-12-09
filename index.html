@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612090811"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612090854"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -596,6 +596,30 @@ body.gated{overflow:hidden}
 .p-modal{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 .p-modal[hidden]{display:none}
 .p-modal .g-card{width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto}
+.p-modal .g-card.wide{width:min(1000px,100%)}
+/* owner's management panel */
+.ad-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.ad-tabs button{flex:1;min-width:120px;border:1px solid #4a3f2a;background:#15130f;color:#e9dcc0;border-radius:10px;padding:9px;font:inherit;font-weight:700;cursor:pointer}
+.ad-tabs button.on{background:linear-gradient(180deg,#F8D88A,#D9A23A);color:#1a1408;border-color:transparent}
+.ad-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ad-row>*{flex:1;min-width:150px}
+.ad-in,.ad-sel{width:100%;box-sizing:border-box;border:1px solid #4a3f2a;border-radius:10px;background:#15130f;color:#f6efdf;padding:10px 12px;font:inherit;font-size:.95rem}
+.ad-in:focus,.ad-sel:focus{outline:none;border-color:var(--pg)}
+.ad-lbl{display:block;font-size:.8rem;color:#b9a985;margin:0 2px 4px}
+.ad-sm{border:1px solid #4a3f2a;background:#221d14;color:#f2e3c2;border-radius:9px;padding:7px 11px;font:inherit;font-size:.85rem;cursor:pointer;white-space:nowrap}
+.ad-sm:hover{border-color:var(--pg)}.ad-sm.red{color:#ff9b9b;border-color:#6b2f2f}.ad-sm.gold{background:linear-gradient(180deg,#F8D88A,#D9A23A);color:#1a1408;border:0;font-weight:800}
+.ad-msg{min-height:1.2em;margin:6px 0;font-size:.9rem}.ad-msg.ok{color:#7ee2a8}.ad-msg.no{color:#ff9b9b}
+.ad-cred{background:#0f0d0a;border:1px dashed #6d5a33;border-radius:12px;padding:12px;margin:8px 0;direction:ltr;text-align:left;font-family:Consolas,monospace;font-size:.92rem;color:#f6e7c4;white-space:pre-wrap;word-break:break-all}
+.ad-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.ad-stats span{background:#15130f;border:1px solid #3a3122;border-radius:10px;padding:6px 10px;font-size:.85rem;color:#d9c9a5}
+.ad-list{display:flex;flex-direction:column;gap:6px}
+.ad-m{display:grid;grid-template-columns:minmax(0,1.6fr) 130px 120px auto;gap:8px;align-items:center;background:#15130f;border:1px solid #3a3122;border-radius:12px;padding:8px 10px}
+.ad-m.off{opacity:.6}
+.ad-m b{display:block;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f6efdf;font-size:.92rem}
+.ad-m small{color:#a99a7a;font-size:.78rem}
+.ad-m .ad-sel{padding:7px 8px;font-size:.85rem}
+.ad-owner{color:#F2B23C;font-weight:800}
+@media (max-width:640px){.ad-m{grid-template-columns:1fr 1fr}.ad-m>div:first-child{grid-column:1/-1}}
 .p-x{position:absolute;inset-inline-end:10px;top:9px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,176,69,.5);background:rgba(0,0,0,.35);color:var(--pg2);font-size:1.2rem;line-height:1;cursor:pointer}
 .g-card{position:relative;background:linear-gradient(180deg,rgba(32,27,18,.94),rgba(16,14,11,.96));border:1px solid rgba(226,176,69,.55);border-radius:22px;padding:0 22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(246,213,138,.15);text-align:start}
 .g-card h2{margin:0 -22px 18px;padding:14px 22px;border-radius:21px 21px 0 0;border-bottom:1px solid rgba(226,176,69,.35);background:linear-gradient(180deg,rgba(226,176,69,.16),transparent);font-family:var(--f-display);font-size:1.25rem;color:var(--pg2);display:flex;gap:10px;align-items:center;justify-content:center}
@@ -728,24 +752,34 @@ let PROFILE = null; try { const id = localStorage.getItem(ACC_CUR); PROFILE = PR
    injected by pages.ps1; without it (private preview, offline copy) the local accounts above are used. ---------- */
 const PZ_FB = window.PZ_FB || null, PZ_AUTH = "pz_auth";
 let PZ = null;
+// portals: "all" | "teach" (licence exams: general + specialties) | "stu" (student tracks). The owner always has everything.
+const pzProfile = () => PZ ? { id: PZ.uid, name: PZ.name || PZ.email.split("@")[0], email: PZ.email, portal: PZ.owner ? "all" : (PZ.portal || "all"), owner: !!PZ.owner } : null;
 if (PZ_FB) {
   try { PZ = JSON.parse(localStorage.getItem(PZ_AUTH) || "null") } catch (e) {}
-  PROFILE = PZ ? { id: PZ.uid, name: PZ.name || PZ.email.split("@")[0], email: PZ.email } : null;
+  PROFILE = pzProfile();
 }
+// may this account open a portal / a track? (the server rules enforce the same split on the questions themselves)
+function pzCan(p) { if (!PZ_FB || !PROFILE) return true; const a = PROFILE.portal || "all"; return a === "all" || a === p }
+function pzTrackOk(id) { return pzCan(/^stu/.test(id) ? "stu" : "teach") }
 const PZC = (() => {
   if (!PZ_FB) return null;
   const FS = "https://firestore.googleapis.com/v1/projects/" + PZ_FB.projectId + "/databases/(default)/documents/";
+  const IDT = "https://identitytoolkit.googleapis.com/v1/accounts:";
   const saveAuth = () => { try { PZ ? localStorage.setItem(PZ_AUTH, JSON.stringify(PZ)) : localStorage.removeItem(PZ_AUTH) } catch (e) {} };
   const fail = (code, msg) => Object.assign(new Error(msg || code), { code });
   const MSG = { INVALID_LOGIN_CREDENTIALS: "البريد الإلكتروني أو كلمة المرور غير صحيحة", INVALID_PASSWORD: "البريد الإلكتروني أو كلمة المرور غير صحيحة",
     EMAIL_NOT_FOUND: "البريد الإلكتروني أو كلمة المرور غير صحيحة", INVALID_EMAIL: "اكتب البريد الإلكتروني بصيغة صحيحة",
-    USER_DISABLED: "هذا الحساب موقوف. تواصل مع إدارة المنصة", USER_NOT_FOUND: "هذا الحساب لم يعد موجودًا", NOT_MEMBER: "هذا الحساب غير مفعّل في المنصة. تواصل مع إدارة المنصة",
+    USER_DISABLED: "هذا الحساب موقوف. تواصل مع إدارة المنصة", SUSPENDED: "هذا الحساب موقوف مؤقتًا. تواصل مع إدارة المنصة",
+    USER_NOT_FOUND: "هذا الحساب لم يعد موجودًا", NOT_MEMBER: "هذا الحساب غير مفعّل في المنصة. تواصل مع إدارة المنصة",
+    EMAIL_EXISTS: "هذا البريد مسجّل مسبقًا. إن كان لعضو محذوف فاحذفه نهائيًا من أداة الكمبيوتر (الخيار 4) ثم أضفه من جديد",
+    WEAK_PASSWORD: "كلمة المرور قصيرة: 6 أحرف على الأقل", OPERATION_NOT_ALLOWED: "إنشاء الحسابات من المنصة غير مفعّل في Firebase",
+    ADMIN_ONLY_OPERATION: "إنشاء الحسابات من المنصة غير مفعّل في Firebase", PERMISSION_DENIED: "ليست لديك صلاحية لهذا الإجراء",
     TOO_MANY_ATTEMPTS_TRY_LATER: "محاولات كثيرة متتالية. انتظر قليلًا ثم حاول مرة أخرى", NET: "تعذّر الاتصال بالإنترنت. تأكد من الاتصال ثم حاول مرة أخرى" };
-  const msgOf = e => MSG[(e && e.code || "").split(" ")[0]] || MSG[e && e.message] || "حدث خطأ غير متوقع، حاول مرة أخرى";
+  const msgOf = e => MSG[(e && e.code || "").split(" ")[0]] || MSG[e && e.message] || ((e && e.message) ? "خطأ: " + e.message : "حدث خطأ غير متوقع، حاول مرة أخرى");
   async function call(url, opt) {
     let r; try { r = await fetch(url, opt) } catch (e) { throw fail("NET") }
-    const j = await r.json().catch(() => ({}));
-    if (!r.ok) { const m = (j.error && (j.error.message || j.error.status)) || "HTTP_" + r.status; throw Object.assign(fail(String(m).split(" ")[0]), { status: r.status }) }
+    const j = r.status === 204 ? {} : await r.json().catch(() => ({}));
+    if (!r.ok) { const m = (j.error && (j.error.message || j.error.status)) || "HTTP_" + r.status; throw Object.assign(fail(String(m).split(" ")[0].replace(/:$/, "")), { status: r.status }) }
     return j;
   }
   async function token() {
@@ -756,14 +790,27 @@ const PZC = (() => {
     PZ.idToken = j.id_token; PZ.refresh = j.refresh_token; PZ.exp = Date.now() + (+j.expires_in - 120) * 1000; saveAuth();
     return PZ.idToken;
   }
+  const auth = async (extra) => Object.assign({ Authorization: "Bearer " + await token() }, extra || {});
   async function get(path) {
-    try { return await call(FS + path, { headers: { Authorization: "Bearer " + await token() } }) }
+    try { return await call(FS + path, { headers: await auth() }) }
     catch (e) { if (e.status === 404) return null; if (e.status === 403) throw fail("NOT_MEMBER"); throw e }
   }
-  async function put(path, fields) {
-    return call(FS + path, { method: "PATCH", headers: { "Content-Type": "application/json", Authorization: "Bearer " + await token() }, body: JSON.stringify({ fields }) });
+  // write only the given fields (others are kept)
+  async function put(path, obj) {
+    const mask = Object.keys(obj).map(k => "updateMask.fieldPaths=" + encodeURIComponent(k)).join("&");
+    return call(FS + path + "?" + mask, { method: "PATCH", headers: await auth({ "Content-Type": "application/json" }), body: JSON.stringify({ fields: enc(obj) }) });
   }
-  const str = d => d && d.fields ? Object.fromEntries(Object.entries(d.fields).map(([k, v]) => [k, v.stringValue != null ? v.stringValue : v.integerValue != null ? +v.integerValue : v.booleanValue])) : null;
+  const enc = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === "boolean" ? { booleanValue: v } : typeof v === "number" ? { integerValue: String(v) } : { stringValue: String(v) }]));
+  const str = d => d && d.fields ? Object.fromEntries(Object.entries(d.fields).map(([k, v]) => [k, v.stringValue != null ? v.stringValue : v.integerValue != null ? +v.integerValue : v.booleanValue != null ? v.booleanValue : v.timestampValue != null ? Date.parse(v.timestampValue) : null])) : null;
+  async function list(col) {
+    let out = [], pt = "";
+    do {
+      const j = await call(FS + col + "?pageSize=300" + (pt ? "&pageToken=" + encodeURIComponent(pt) : ""), { headers: await auth() });
+      (j.documents || []).forEach(d => out.push(Object.assign({ id: d.name.split("/").pop() }, str(d))));
+      pt = j.nextPageToken || "";
+    } while (pt);
+    return out;
+  }
   // a tiny IndexedDB cache, so the bank is downloaded again only when it changes
   const idb = (mode, fn) => new Promise((ok, no) => { let rq; try { rq = indexedDB.open("panther", 1) } catch (e) { return no(e) }
     rq.onupgradeneeded = () => rq.result.createObjectStore("kv"); rq.onerror = () => no(rq.error);
@@ -771,32 +818,61 @@ const PZC = (() => {
   const cacheGet = k => idb("readonly", s => s.get(k)).catch(() => null);
   const cacheSet = (k, v) => idb("readwrite", s => s.put(v, k)).catch(() => null);
   const cacheClear = () => idb("readwrite", s => s.clear()).catch(() => null);
+  function useMember(m) {
+    if (!m) throw fail("NOT_MEMBER");                        // signed in, but the owner has not added this account to the platform
+    if (m.off) throw fail("SUSPENDED");
+    PZ.name = m.name || ""; PZ.portal = m.portal || "all"; PZ.owner = m.role === "owner"; saveAuth();
+    PROFILE = pzProfile();
+  }
   return {
     msgOf,
     async login(email, pass) {
-      const j = await call("https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + PZ_FB.apiKey,
+      const j = await call(IDT + "signInWithPassword?key=" + PZ_FB.apiKey,
         { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, password: pass, returnSecureToken: true }) });
       PZ = { uid: j.localId, email: j.email, idToken: j.idToken, refresh: j.refreshToken, exp: Date.now() + (+j.expiresIn - 120) * 1000 };
-      let m; try { m = str(await get("members/" + PZ.uid)) } catch (e) { PZ = null; throw e }
-      if (!m) { PZ = null; throw fail("NOT_MEMBER") }   // signed in, but the owner has not added this account to the platform
-      PZ.name = m.name || ""; saveAuth();
-      return { id: PZ.uid, name: PZ.name || PZ.email.split("@")[0], email: PZ.email };
+      try { useMember(str(await get("members/" + PZ.uid))) } catch (e) { PZ = null; saveAuth(); throw e }
+      return PROFILE;
     },
+    // on every visit: the owner may have changed this member's portal, suspended or removed them
+    async refresh() { try { useMember(str(await get("members/" + PZ.uid))) } catch (e) { if (e.code === "NET") return; throw e } },
     async logout() { PZ = null; saveAuth(); await cacheClear() },
-    // the bank: bank/meta { v, n } + bank/c0 … c(n-1) { d: a slice of the JSON }; reading it needs a member account
+    // the bank: bank/meta { v, t, s } + bank/t-<v>-<i> (teachers) and bank/s-<v>-<i> (students): each part is the full-length
+    // list with the other portal's questions blanked, so question numbers stay the same for everybody
     async bank(onStep) {
+      const want = PROFILE.portal === "all" ? ["t", "s"] : PROFILE.portal === "stu" ? ["s"] : ["t"], tag = want.join("");
       let meta = null, cached = await cacheGet("bank");
       try { meta = str(await get("bank/meta")) }
-      catch (e) { if (e.code === "NET" && cached) return cached.data; throw e }      // offline: the copy already on this device
+      catch (e) { if (e.code === "NET" && cached && cached.p === tag) return cached.data; throw e }      // offline: the copy already on this device
       if (!meta) throw fail("NO_BANK", "لم تُرفع الأسئلة إلى المنصة بعد");
-      if (cached && cached.v === meta.v) return cached.data;
-      let txt = "";
-      for (let i = 0; i < meta.n; i++) { onStep && onStep(i + 1, meta.n); const c = str(await get("bank/c-" + meta.v + "-" + i)); if (!c) throw fail("NO_BANK", "نسخة الأسئلة غير مكتملة"); txt += c.d }
-      const data = JSON.parse(txt); await cacheSet("bank", { v: meta.v, data });
+      if (cached && cached.v === meta.v && cached.p === tag) return cached.data;
+      const total = want.reduce((a, p) => a + (meta[p] || 0), 0); let step = 0, data = null;
+      for (const p of want) {
+        let txt = "";
+        for (let i = 0; i < (meta[p] || 0); i++) { onStep && onStep(++step, total); const c = str(await get("bank/" + p + "-" + meta.v + "-" + i)); if (!c) throw fail("NO_BANK", "نسخة الأسئلة غير مكتملة"); txt += c.d }
+        const part = JSON.parse(txt);
+        data = data ? data.map((q, k) => q.x ? part[k] : q) : part;      // fill the blanked places from the other portal
+      }
+      await cacheSet("bank", { v: meta.v, p: tag, data });
       return data;
     },
     async progress() { try { return str(await get("progress/" + PZ.uid)) } catch (e) { if (e.code === "NET") return null; throw e } },
-    async saveProgress(s) { return put("progress/" + PZ.uid, { s: { stringValue: s }, t: { integerValue: String(Date.now()) } }) }
+    async saveProgress(s) { return put("progress/" + PZ.uid, { s, t: Date.now() }) },
+    // ----- owner only (the server rules refuse these calls for anyone else) -----
+    owner: {
+      members: () => list("members"),
+      activity: () => list("progress").then(a => Object.fromEntries(a.map(p => [p.id, p.t || 0]))).catch(() => ({})),
+      async add(email, password, name, portal) {
+        const j = await call(IDT + "signUp?key=" + PZ_FB.apiKey, { method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, password, returnSecureToken: false }) });   // creates the sign-in only; the owner's session is untouched
+        await put("members/" + j.localId, { email, name: name || "", portal: portal || "all", off: false, role: "member", at: Date.now() });
+        return j.localId;
+      },
+      set: (uid, obj) => put("members/" + uid, obj),
+      async remove(uid) {
+        await call(FS + "members/" + uid, { method: "DELETE", headers: await auth() });
+        await call(FS + "progress/" + uid, { method: "DELETE", headers: await auth() }).catch(() => {});
+      }
+    }
   };
 })();
 // progress: saved in this browser at once (as before) and sent to the cloud a few seconds later
@@ -872,7 +948,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     setTimeout(() => g("gName") && g("gName").focus(), 50);
   }
   // panels over the landing page (sign-in, portals, account)
-  const modal = g("pModal"), openM = () => { modal.hidden = false }, closeM = () => { modal.hidden = true; card.innerHTML = "" };
+  const modal = g("pModal"), openM = () => { modal.hidden = false; card.parentNode.classList.toggle("wide", !!card.querySelector(".ad-tabs")) }, closeM = () => { modal.hidden = true; card.innerHTML = "" };
   g("pX").onclick = closeM; modal.onclick = e => { if (e.target === modal) closeM() };
   addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeM() });
   const cnt = t => typeof Q !== "undefined" ? Q.filter(q => q.tr === t).length : 0;
@@ -906,15 +982,142 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     card.querySelectorAll("[data-sp]").forEach(b => b.onclick = () => enter(b.dataset.sp));
     g("gBack").onclick = teachView; openM();
   }
+  const PORTAL = { all: "كل البوابات", teach: "بوابة المعلمين فقط", stu: "بوابة الطلاب فقط" };
+  function lockedView(p) {
+    card.innerHTML = '<h2>🔒 ' + (p === "stu" ? "بوابة الطلاب" : "بوابة المعلمين") + '</h2><p class="g-hello" style="text-align:center;font-size:1.02rem;margin:6px 0 14px">هذه البوابة غير متاحة لحسابك.<br>حسابك مفعّل على: <b>' + PORTAL[PROFILE.portal] + '</b></p>' +
+      '<p class="g-note" style="text-align:center">لفتح بوابة أخرى تواصل مع إدارة المنصة.</p>';
+    openM();
+  }
   function acctView() {
-    card.innerHTML = '<h2>👤 حسابي</h2><p class="g-hello" style="text-align:center;font-size:1.15rem;margin:0 0 6px">' + esc(PROFILE.name) + '</p>' +
-      '<p class="g-note" style="text-align:center;margin:0 0 16px">' + (PZ_FB ? esc(PROFILE.email || "") + '<br>تقدّمك محفوظ في حسابك، وتجده على أي جهاز تدخل منه.' : 'حسابك وتقدّمك محفوظان على هذا الجهاز وهذا المتصفح.') + '</p>' +
-      '<div class="g-sects">' + tile("teach", "🎓", "بوابة المعلمين", "الرخصة المهنية والتخصص") + tile("stu", "🎒", "بوابة الطلاب", "اللغة الإنجليزية والقدرات والتحصيلي") + '</div>' +
+    const big = PROFILE.owner ? '<div class="g-sects">' + tile("admin", "⚙️", "لوحة إدارة المنصة", "الأعضاء · البوابات · إنشاء الحسابات") + '</div><div style="height:10px"></div>' : "";
+    card.innerHTML = '<h2>👤 حسابي</h2><p class="g-hello" style="text-align:center;font-size:1.15rem;margin:0 0 6px">' + esc(PROFILE.name) + (PROFILE.owner ? ' <span class="ad-owner">· مدير المنصة</span>' : "") + '</p>' +
+      '<p class="g-note" style="text-align:center;margin:0 0 16px">' + (PZ_FB ? esc(PROFILE.email || "") + '<br>' + (PROFILE.owner ? "" : "البوابات المتاحة لك: " + PORTAL[PROFILE.portal] + "<br>") + 'تقدّمك محفوظ في حسابك، وتجده على أي جهاز تدخل منه.' : 'حسابك وتقدّمك محفوظان على هذا الجهاز وهذا المتصفح.') + '</p>' + big +
+      '<div class="g-sects">' + (pzCan("teach") ? tile("teach", "🎓", "بوابة المعلمين", "الرخصة المهنية والتخصص") : "") + (pzCan("stu") ? tile("stu", "🎒", "بوابة الطلاب", "اللغة الإنجليزية والقدرات والتحصيلي") : "") + '</div>' +
       '<div class="g-links"><button id="gOut">تسجيل الخروج</button><button id="gSwitch">الدخول بحساب آخر</button></div>';
     wire(); const out = async () => {
       if (PZ_FB) { try { await pzFlush() } catch (x) {} await PZC.logout() }   // also removes this device's copy of the bank
       try { localStorage.removeItem(ACC_CUR); sessionStorage.removeItem(ACC_IN) } catch (x) {} location.reload() };
     g("gOut").onclick = out; g("gSwitch").onclick = out; openM();
+  }
+  /* ---------- the owner's management panel. It is only a screen: every change is checked by Firebase's security rules,
+     which accept it only from the owner's account. Passwords are never stored; they are shown once to be sent. ---------- */
+  const AD_ABC = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  const adPass = () => { const b = new Uint32Array(10); crypto.getRandomValues(b); return [...b].map(x => AD_ABC[x % AD_ABC.length]).join("") };
+  const adPortalSel = (v, attr) => '<select class="ad-sel" ' + (attr || "") + '>' + Object.keys(PORTAL).map(k => '<option value="' + k + '"' + (k === v ? " selected" : "") + '>' + PORTAL[k] + '</option>').join("") + '</select>';
+  const adCsv = rows => "﻿email,password,name,portal\r\n" + rows.map(r => [r.email, r.password, r.name, PORTAL[r.portal]].map(x => '"' + String(x || "").replace(/"/g, '""') + '"').join(",")).join("\r\n");
+  function adDownload(rows, name) {
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([adCsv(rows)], { type: "text/csv" }));
+    a.download = name + "-" + new Date().toISOString().slice(0, 16).replace(/[-:T]/g, "") + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+  }
+  let adTab = "members", adData = null;
+  function adminView(tab) {
+    if (tab) adTab = tab;
+    const T = (id, t) => '<button data-tab="' + id + '"' + (adTab === id ? ' class="on"' : "") + '>' + t + '</button>';
+    card.innerHTML = '<h2>⚙️ لوحة إدارة المنصة</h2><div class="ad-tabs">' + T("members", "👥 الأعضاء") + T("add", "➕ إضافة عضو") + T("bulk", "📦 حسابات دفعة واحدة") + '</div><div id="adBody"></div>' +
+      '<div class="g-links"><button id="adBack">→ حسابي</button><span></span></div>';
+    card.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => adminView(b.dataset.tab));
+    g("adBack").onclick = acctView; openM();
+    ({ members: adMembers, add: adAdd, bulk: adBulk })[adTab]();
+  }
+  function adAdd() {
+    const B = g("adBody");
+    B.innerHTML = '<div class="ad-row"><div><label class="ad-lbl">البريد الإلكتروني (اسم المستخدم)</label><input class="ad-in" id="aE" type="email" dir="ltr" placeholder="name@example.com"></div>' +
+      '<div><label class="ad-lbl">اسم العضو</label><input class="ad-in" id="aN" placeholder="اختياري"></div></div>' +
+      '<div class="ad-row"><div><label class="ad-lbl">كلمة المرور (6 أحرف على الأقل)</label><div style="display:flex;gap:6px"><input class="ad-in" id="aP" dir="ltr" value="' + adPass() + '"><button class="ad-sm" id="aGen" title="توليد كلمة مرور قوية">🎲</button></div></div>' +
+      '<div><label class="ad-lbl">البوابة المسموح بها</label>' + adPortalSel("teach", 'id="aPo"') + '</div></div>' +
+      '<button class="g-btn" id="aGo">➕ إنشاء الحساب</button><div class="ad-msg" id="aMsg"></div><div id="aOut"></div>';
+    g("aGen").onclick = () => { g("aP").value = adPass() };
+    g("aGo").onclick = async () => {
+      const email = g("aE").value.trim().toLowerCase(), password = g("aP").value, name = g("aN").value.trim(), portal = g("aPo").value, m = g("aMsg");
+      m.className = "ad-msg no";
+      if (!/^\S+@\S+\.\S+$/.test(email)) { m.textContent = "اكتب البريد الإلكتروني بصيغة صحيحة"; return }
+      if (password.length < 6) { m.textContent = "كلمة المرور 6 أحرف على الأقل"; return }
+      g("aGo").disabled = true; m.className = "ad-msg"; m.textContent = "جاري الإنشاء…";
+      try {
+        await PZC.owner.add(email, password, name, portal); adData = null;
+        m.className = "ad-msg ok"; m.textContent = "تم إنشاء الحساب ✔ انسخ البيانات وأرسلها للعضو (لن تظهر كلمة المرور مرة أخرى):";
+        const txt = "Panther – " + location.href.split(/[?#]/)[0] + "\nاسم المستخدم: " + email + "\nكلمة المرور: " + password + "\nالبوابة: " + PORTAL[portal];
+        g("aOut").innerHTML = '<div class="ad-cred" id="aCred"></div><div class="ad-row"><button class="ad-sm gold" id="aCopy">📋 نسخ البيانات</button><button class="ad-sm" id="aCsv">⬇ حفظ ملف CSV</button><button class="ad-sm" id="aNew">➕ عضو آخر</button></div>';
+        g("aCred").textContent = txt;
+        g("aCopy").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(txt).then(() => { g("aCopy").textContent = "✔ نُسخت" }) };
+        g("aCsv").onclick = () => adDownload([{ email, password, name, portal }], "account");
+        g("aNew").onclick = () => adminView("add");
+        g("aE").value = ""; g("aN").value = ""; g("aP").value = adPass();
+      } catch (e) { m.className = "ad-msg no"; m.textContent = PZC.msgOf(e) }
+      g("aGo").disabled = false;
+    };
+  }
+  function adBulk() {
+    const B = g("adBody");
+    B.innerHTML = '<div class="ad-row"><div><label class="ad-lbl">عدد الحسابات (حتى 50 في المرة)</label><input class="ad-in" id="bN" type="number" min="1" max="50" value="10"></div>' +
+      '<div><label class="ad-lbl">بادئة اسم المستخدم (حروف إنجليزية وأرقام)</label><input class="ad-in" id="bP" dir="ltr" value="t2026"></div>' +
+      '<div><label class="ad-lbl">النطاق بعد @</label><input class="ad-in" id="bD" dir="ltr" value="panther.test"></div>' +
+      '<div><label class="ad-lbl">البوابة المسموح بها</label>' + adPortalSel("teach", 'id="bPo"') + '</div></div>' +
+      '<p class="g-note">تُنشأ أسماء مثل <span dir="ltr">t2026-0001@panther.test</span> بكلمات مرور قوية، ثم يُحفظ ملف CSV على جهازك فيه كل البيانات لترسلها. للأعداد الكبيرة جدًا استخدم أداة الكمبيوتر.</p>' +
+      '<button class="g-btn" id="bGo">📦 إنشاء الحسابات</button><div class="ad-msg" id="bMsg"></div><div id="bOut"></div>';
+    g("bGo").onclick = async () => {
+      const n = Math.min(50, Math.max(1, parseInt(g("bN").value, 10) || 0)), pre = g("bP").value.trim().toLowerCase().replace(/[^a-z0-9._-]/g, ""),
+        dom = g("bD").value.trim().toLowerCase(), portal = g("bPo").value, m = g("bMsg");
+      if (!pre || !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(dom)) { m.className = "ad-msg no"; m.textContent = "اكتب بادئة ونطاقًا صحيحين"; return }
+      g("bGo").disabled = true; m.className = "ad-msg";
+      let have = adData; try { have = have || await PZC.owner.members() } catch (e) { have = [] }
+      const used = new Set(have.map(x => x.email)), rows = []; let i = 1, fails = 0;
+      while (rows.length < n && fails < 5) {
+        const email = pre + "-" + String(i++).padStart(4, "0") + "@" + dom; if (used.has(email)) continue;
+        const password = adPass();
+        m.textContent = "جاري الإنشاء… " + rows.length + " / " + n;
+        try { await PZC.owner.add(email, password, "", portal); rows.push({ email, password, name: "", portal }) }
+        catch (e) { if (e.code === "EMAIL_EXISTS") continue; fails++; m.className = "ad-msg no"; m.textContent = PZC.msgOf(e); if (e.code === "TOO_MANY_ATTEMPTS_TRY_LATER") break }
+      }
+      adData = null; g("bGo").disabled = false;
+      if (rows.length) {
+        adDownload(rows, "bulk-" + pre);
+        m.className = "ad-msg ok"; m.textContent = "تم إنشاء " + rows.length + " حسابًا ✔ وحُفظ ملف CSV في مجلد التنزيلات. هذه آخر مرة تظهر فيها كلمات المرور:";
+        g("bOut").innerHTML = '<div class="ad-cred" id="bCred"></div><button class="ad-sm" id="bAgain">⬇ تنزيل الملف مرة أخرى</button>';
+        g("bCred").textContent = rows.map(r => r.email + "   " + r.password).join("\n");
+        g("bAgain").onclick = () => adDownload(rows, "bulk-" + pre);
+      }
+    };
+  }
+  async function adMembers() {
+    const B = g("adBody");
+    B.innerHTML = '<div class="ad-msg">جاري تحميل الأعضاء…</div>';
+    let seen = {};
+    try { [adData, seen] = await Promise.all([adData ? Promise.resolve(adData) : PZC.owner.members(), PZC.owner.activity()]) }
+    catch (e) { B.innerHTML = '<div class="ad-msg no">' + esc(PZC.msgOf(e)) + '</div>'; return }
+    const all = adData.slice().sort((a, b) => (b.role === "owner") - (a.role === "owner") || (b.at || 0) - (a.at || 0));
+    const c = k => all.filter(m => m.role !== "owner" && (k === "off" ? m.off : !m.off && (m.portal || "all") === k)).length;
+    B.innerHTML = '<div class="ad-stats"><span>المجموع: ' + all.length + '</span><span>🎓 معلمون: ' + c("teach") + '</span><span>🎒 طلاب: ' + c("stu") + '</span><span>🌐 الكل: ' + c("all") + '</span><span>⛔ موقوف: ' + c("off") + '</span></div>' +
+      '<div class="ad-row"><input class="ad-in" id="mQ" placeholder="ابحث بالبريد أو الاسم…"><button class="ad-sm" id="mCsv" style="flex:0">⬇ قائمة الأعضاء CSV</button><button class="ad-sm" id="mRe" style="flex:0">↻ تحديث</button></div>' +
+      '<div class="ad-msg" id="mMsg"></div><div class="ad-list" id="mList"></div>' +
+      '<p class="g-note">لتغيير كلمة مرور عضو، أو لحذف حسابه نهائيًا من Firebase حتى يمكن إعادة استخدام بريده، استخدم أداة الكمبيوتر Panther-Admin.</p>';
+    const when = t => t ? new Date(t).toLocaleDateString("ar-SA-u-ca-gregory", { day: "numeric", month: "short" }) + " " + new Date(t).toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" }) : "لم يبدأ بعد";
+    const draw = () => {
+      const q = g("mQ").value.trim().toLowerCase();
+      g("mList").innerHTML = all.filter(m => !q || (m.email || "").includes(q) || (m.name || "").toLowerCase().includes(q)).map(m => m.role === "owner" ?
+        '<div class="ad-m"><div><b>' + esc(m.email) + '</b><small>' + esc(m.name || "") + ' · <span class="ad-owner">مدير المنصة · تحكم كامل</span></small></div><span></span><span></span><span></span></div>' :
+        '<div class="ad-m' + (m.off ? " off" : "") + '" data-u="' + esc(m.id) + '"><div><b>' + esc(m.email) + '</b><small>' + esc(m.name || "بدون اسم") + ' · آخر نشاط: ' + when(seen[m.id]) + '</small></div>' +
+        adPortalSel(m.portal || "all", 'data-k="portal" title="البوابة المسموح بها"') +
+        '<select class="ad-sel" data-k="off" title="حالة الحساب"><option value="0"' + (m.off ? "" : " selected") + '>✔ مفعّل</option><option value="1"' + (m.off ? " selected" : "") + '>⛔ موقوف</option></select>' +
+        '<button class="ad-sm red" data-del>🗑 حذف</button></div>').join("") || '<div class="ad-msg">لا يوجد أعضاء مطابقون</div>';
+      g("mList").querySelectorAll("[data-u]").forEach(row => {
+        const uid = row.dataset.u, m = all.find(x => x.id === uid), msg = g("mMsg");
+        row.querySelectorAll("select[data-k]").forEach(s => s.onchange = async () => {
+          const k = s.dataset.k, v = k === "off" ? s.value === "1" : s.value; s.disabled = true;
+          try { await PZC.owner.set(uid, { [k]: v }); m[k] = v; msg.className = "ad-msg ok"; msg.textContent = "تم الحفظ ✔ " + m.email + (k === "portal" ? " ← " + PORTAL[v] : v ? " ← موقوف" : " ← مفعّل"); row.classList.toggle("off", !!m.off) }
+          catch (e) { msg.className = "ad-msg no"; msg.textContent = PZC.msgOf(e); s.value = k === "off" ? (m.off ? "1" : "0") : (m.portal || "all") }
+          s.disabled = false;
+        });
+        row.querySelector("[data-del]").onclick = async () => {
+          if (!confirm("حذف العضو " + m.email + "؟\nسيُمنع من الدخول فورًا، ويُحذف تقدّمه. لا يمكن التراجع.")) return;
+          try { await PZC.owner.remove(uid); all.splice(all.indexOf(m), 1); adData = all; msg.className = "ad-msg ok"; msg.textContent = "حُذف " + m.email + " ✔"; draw() }
+          catch (e) { msg.className = "ad-msg no"; msg.textContent = PZC.msgOf(e) }
+        };
+      });
+    };
+    g("mQ").oninput = draw; g("mRe").onclick = () => { adData = null; adMembers() };
+    g("mCsv").onclick = () => adDownload(all.map(m => ({ email: m.email, password: "", name: m.name, portal: m.role === "owner" ? "all" : (m.portal || "all") })), "members");
+    draw();
   }
   function homeView() { closeM(); paintHome() }   // after signing in without storage: back to the page
   function paintHome() {
@@ -929,12 +1132,16 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     if (a === "bell") { card.innerHTML = '<h2>🔔 الإشعارات</h2><p class="g-note" style="text-align:center;font-size:.95rem;margin:4px 0 6px">لا توجد إشعارات جديدة. تُضاف الأسئلة والأقسام الجديدة باستمرار، فتابعنا.</p>'; openM(); return }
     if (!PROFILE) { try { sessionStorage.setItem("rm_next", a) } catch (x) {} loginView(); openM(); return }
     if (PZ_FB && !window.PZ_APP && a !== "acct") { try { sessionStorage.setItem("rm_next", a) } catch (x) {} loadingView("جاري تحميل المنصة…"); return }   // the bank is still loading
+    const need = { teach: "teach", spec: "teach", edu: "teach", sim: "teach", stu: "stu", en: "stu" }[a];
+    if (need && !pzCan(need)) return lockedView(need);
+    if (a === "admin") return PROFILE.owner ? adminView() : undefined;
     ({ teach: teachView, stu: stuView, spec: specView, acct: acctView,
        edu: () => enter("edu"), en: () => enter("stuen"),
        sim: () => { enter("edu"); setTimeout(() => { const b = document.getElementById("mSim"); b && b.click() }, 60) } }[a] || (() => {}))();
   }
   gate.querySelectorAll("[data-go]").forEach(b => b.onclick = () => act(b.dataset.go));
   function enter(id) {
+    if (!pzTrackOk(id)) return lockedView(/^stu/.test(id) ? "stu" : "teach");
     track(id === "edu" ? "enter" : (SPECS[id] && SPECS[id].stu ? "stu:" : "spec:") + id, PROFILE);
     try { sessionStorage.setItem(ACC_IN, PROFILE.id) } catch (x) {}
     closeM(); hide(); if (window.enterTrack) window.enterTrack(id);
@@ -958,6 +1165,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     loadingView("جاري تحميل المنصة…");
     (async () => {
       try {
+        await PZC.refresh();                                    // current portal / suspended / removed, as set by the owner
         const data = await PZC.bank((i, n) => loadingView("جاري تحميل الأسئلة… (" + i + " من " + n + ")"));
         const key = "rm_app_v2_" + PROFILE.id; let local = null; try { local = JSON.parse(localStorage.getItem(key) || "null") } catch (x) {}
         const cloud = await PZC.progress();
@@ -971,7 +1179,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
         if (entered === PROFILE.id) hide();
         const nx = takeNext(); if (nx) act(nx);
       } catch (e) {
-        if (/^(NOT_MEMBER|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|TOKEN_EXPIRED|NO_AUTH)$/.test(e.code)) {   // removed or stopped by the management
+        if (/^(NOT_MEMBER|SUSPENDED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|TOKEN_EXPIRED|NO_AUTH)$/.test(e.code)) {   // removed or stopped by the management
           await PZC.logout(); try { sessionStorage.setItem("pz_msg", PZC.msgOf(e)); sessionStorage.removeItem(ACC_IN) } catch (x) {} location.reload(); return;
         }
         card.innerHTML = '<h2>⚠️ تعذّر تحميل المنصة</h2><p class="g-hello" style="text-align:center;font-size:1rem;margin:6px 0 14px">' + esc(e.code === "NO_BANK" ? e.message : PZC.msgOf(e)) + '</p><button class="g-btn" id="gRetry">إعادة المحاولة ↻</button>';
@@ -1163,6 +1371,7 @@ const dn = k => TNO[k] || k + 1;
 const trTag = q => q.tr && q.tr !== "edu" ? (isStu(q.tr) ? "الطلاب · " : "تخصص ") + SPECS[q.tr].name : q.d;
 let TRACK = "edu"; try { TRACK = sessionStorage.getItem("rm_track") || "edu" } catch (e) {}
 if (TRACK !== "edu" && !SPECS[TRACK]) TRACK = "edu";
+if (typeof pzTrackOk === "function" && !pzTrackOk(TRACK)) TRACK = Object.keys(SPECS).find(id => SPECS[id].stu && pzTrackOk(id)) || "edu";   // a portal this account may not open
 const trackSects = () => TRACK === "edu" ? SECTS.filter(s => Q.some(q => q.s === s && q.tr === "edu")) : SPECS[TRACK].domains.flatMap(d => d[2].map(stdName));
 
 /* ---------- state ---------- */
