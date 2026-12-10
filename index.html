@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612091930"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612100804"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -661,6 +661,17 @@ body.gated{overflow:hidden}
 .ad-qp{flex:none;min-width:72px;font-weight:800;color:#e0b04a;font-size:.9rem}
 .ad-qt{flex:1;display:grid;gap:2px;min-width:0}.ad-qt b{color:#f6efdf;font-size:.88rem;font-weight:600}.ad-qt small{color:#a99a7a;font-size:.76rem}
 .ad-scroll{overflow-x:auto}.ad-tbl{width:100%;border-collapse:collapse;font-size:.84rem;color:#e9dcc0}.ad-tbl th,.ad-tbl td{border-bottom:1px solid #3a3122;padding:6px 8px;text-align:start;white-space:nowrap}.ad-tbl th{color:#b9a985;font-weight:700}
+.st-top{margin:14px 0 16px;color:#f3ead6}.st-top h1{margin:0 0 6px;font-size:1.7rem;color:#F8D88A}.st-top p{margin:0 0 10px;color:#cbbb98}
+.st-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.st-part{display:flex;flex-direction:column;gap:10px;border:1px solid rgba(226,176,69,.45);border-radius:16px;padding:16px;background:linear-gradient(180deg,#1d1912,#100e0b);color:#f3ead6}
+.st-part.dim{opacity:.75}
+.st-h{display:flex;align-items:center;gap:12px}.st-h .ic{font-size:1.8rem;flex:none}.st-h>span:nth-child(2){flex:1;display:grid;gap:2px}.st-h b{font-size:1.1rem;text-align:start}.st-h small{color:#cbbb98;font-size:.82rem}
+.st-w{flex:none;background:linear-gradient(180deg,#F8D88A,#D9A23A);color:#1a1408;font-weight:800;border-radius:999px;padding:5px 12px;font-size:.95rem}
+.st-act{display:flex;gap:8px;flex-wrap:wrap}
+.st-b{flex:1;min-width:120px;border:1px solid rgba(226,176,69,.55);background:#15120c;color:#f3ead6;border-radius:12px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer}
+.st-b:hover{border-color:#F8D88A}.st-b.pri{background:linear-gradient(180deg,#F8D88A,#D9A23A);color:#1a1408;border-color:transparent}
+.st-soon{margin:0;color:#cbbb98;font-size:.88rem}
+@media (max-width:720px){.st-grid{grid-template-columns:1fr}}
 .pp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .pp-grid.sm{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pp-sv{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:12px;text-align:start;border:1px solid rgba(226,176,69,.45);border-radius:16px;padding:18px;background:linear-gradient(180deg,#1d1912,#100e0b);color:#f3ead6;font-family:inherit;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s}
@@ -1145,7 +1156,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       ? svc("edu", "📘", "الاختبار التربوي", "الرخصة المهنية · القسم العام", progOf(["edu"])) +
         svc("spec", "🎓", "اختبارات التخصص", "اختر تخصصك · حسب المعايير", progOf(ids.filter(i => i !== "edu"))) +
         svc("sim", "⏱️", "اختبر نفسك", "اختبار محاكٍ بزمن · نتيجة وتحليل فوري")
-      : svc("en", "🔤", "اللغة الإنجليزية", "قواعد ومفردات وقراءة · نمط STEP", progOf(["stuen"])) +
+      : svc("en", "🔤", "اللغة الإنجليزية (STEP)", "استماع · قراءة · تراكيب · تحليل كتابي", progOf(["stuen"])) +
         svc("simen", "⏱️", "اختبر نفسك", "اختبار محاكٍ بزمن في الإنجليزية") +
         soonS("🧠", "القدرات العامة", "لفظي وكمي") + soonS("📚", "الاختبار التحصيلي", "مراجعة المواد العلمية");
     const tools = tool("r", "❌", "أخطائي", "راجعها وأعد حلها", all.mis) + tool("fl", "⚑", "للمراجعة", "أسئلة علّمتها", all.fl) +
@@ -1170,6 +1181,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   // back from a test: the portal the member came from opens again, with fresh numbers
   function restorePortal() {
     let pp = null; try { pp = sessionStorage.getItem("pz_portal") } catch (x) {}
+    if (pp === "step" && PROFILE && pzCan("stu") && (!PZ_FB || window.PZ_APP) && typeof Q !== "undefined") return stepView();
     if (pp && PP[pp] && PROFILE && pzCan(pp) && (!PZ_FB || window.PZ_APP) && typeof Q !== "undefined") portalView(pp);
   }
   function ppAct(p, a) {
@@ -1177,7 +1189,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     if (a === "home") { homePage(); gate.scrollTo({ top: 0, behavior: "smooth" }); return }
     if (a === "soon") return msg("هذا القسم قيد الإعداد، وستُضاف أسئلته قريبًا بإذن الله");
     if (a === "spec") return specView();
-    if (a === "edu" || a === "en") return enter(a === "en" ? "stuen" : "edu");
+    if (a === "en") return stepView();
     if (a === "sim" || a === "simen") return enter(a === "simen" ? "stuen" : "edu", "sim");
     if (a === "stats") return enter(PP[p].home, "stats");
     if (a === "coach") return enter(PP[p].home, "coach");
@@ -1239,6 +1251,37 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       '</div><div class="g-links"><button id="gBack">→ بوابة المعلمين</button><span></span></div>';
     card.querySelectorAll("[data-sp]").forEach(b => b.onclick = () => enter(b.dataset.sp));
     g("gBack").onclick = closeM; openM();
+  }
+  /* ---------- English (STEP): the four parts of the test, each with practice and a timed test ---------- */
+  const STEP_UI = [
+    { ic: "🎧", ar: "الاستماع", d: "فهم المحادثات والمقاطع المسموعة" },
+    { ic: "📖", ar: "القراءة والاستيعاب", d: "فهم النصوص والمفردات في السياق" },
+    { ic: "🧩", ar: "التراكيب والقواعد", d: "الأزمنة وبناء الجملة وأقسام الكلام" },
+    { ic: "✍️", ar: "التحليل الكتابي", d: "تحديد الأخطاء وترتيب الجمل وأدوات الربط" }];
+  function stepView() {
+    if (!pzTrackOk("stuen")) return lockedView("stu");
+    const sp = SPECS.stuen, all = progOf(["stuen"]);
+    const parts = sp.domains.map((d, i) => {
+      const stds = d[2].map(stdName), ks = []; Q.forEach((q, k) => { if (q.q && q.tr === "stuen" && stds.includes(q.s)) ks.push(k) });
+      const r = { n: ks.length, done: 0, ok: 0 }; ks.forEach(k => { const a = S.p.A[k]; if (a !== null && a !== undefined) { r.done++; if (a === Q[k].a) r.ok++ } });
+      const u = STEP_UI[i] || { ic: "📘", ar: "", d: "" }, en = d[0].split(" – ")[0];
+      return '<div class="st-part' + (r.n ? "" : " dim") + '"><div class="st-h"><span class="ic">' + u.ic + '</span><span><b dir="ltr">' + esc(en) + '</b><small>' + esc(u.ar) + ' · ' + esc(u.d) + '</small></span><span class="st-w">' + d[1] + '%</span></div>' +
+        (r.n ? '<span class="pp-bar"><i style="width:' + pct(r.done, r.n) + '%"></i></span><span class="pp-meta"><span>أنجزت ' + r.done + ' من ' + r.n + '</span><span>الدقة ' + pct(r.ok, r.done) + '٪</span></span>' +
+          '<div class="st-act"><button class="st-b pri" data-sa="part:' + i + '">✎ تدريب</button><button class="st-b" data-sa="psim:' + i + '">⏱ اختبار محاكٍ</button></div>'
+        : '<p class="st-soon">🔜 قريبًا: يحتاج هذا الجزء إلى مقاطع صوتية، وستُضاف أسئلته قريبًا بإذن الله.</p>') + '</div>';
+    }).join("");
+    g("pPortal").innerHTML = '<section class="pp"><button class="pp-back" data-sa="back">→ بوابة الطلاب</button>' +
+      '<div class="st-top"><h1>🔤 اللغة الإنجليزية <span dir="ltr">(STEP)</span></h1><p>اختبار STEP من أربعة أجزاء. اختر الجزء الذي تريد التدرب عليه، أو جرّب اختبارًا محاكيًا كاملًا موزّعًا حسب أوزان الأجزاء.</p>' +
+      '<div class="pp-chips"><span>الأسئلة <b>' + all.n + '</b></span><span>أنجزت <b>' + all.done + '</b></span><span>الدقة <b>' + pct(all.ok, all.done) + '٪</b></span></div></div>' +
+      '<div class="st-grid">' + parts + '</div>' +
+      '<h2 class="px-title">اختبارات وأدوات</h2><div class="pp-grid sm">' +
+      '<button class="pp-sv" data-sa="stepsim"><span class="pp-top"><span class="ic">🎯</span><span><b>اختبار STEP محاكٍ كامل</b><small>بزمن · موزّع حسب أوزان الأجزاء · نتيجة لكل جزء</small></span></span></button>' +
+      '<button class="pp-sv" data-sa="all"><span class="pp-top"><span class="ic">📚</span><span><b>كل الأسئلة</b><small>تدرّب على كل الأجزاء معًا</small></span></span></button>' +
+      '<button class="pp-sv" data-sa="coach"><span class="pp-top"><span class="ic">🧭</span><span><b>مدربي</b><small>تشخيص وخطة يومية ومراجعة ذكية</small></span></span></button>' +
+      '<button class="pp-sv" data-sa="stats"><span class="pp-top"><span class="ic">📊</span><span><b>تحليل الأداء</b><small>نقاط القوة والضعف</small></span></span></button></div></section>';
+    g("pHome").hidden = true; g("pPortal").hidden = false; closeM(); gate.scrollTo(0, 0); navPush("portal");
+    try { sessionStorage.setItem("pz_portal", "step") } catch (x) {}
+    g("pPortal").querySelectorAll("[data-sa]").forEach(b => b.onclick = () => { const a = b.dataset.sa; a === "back" ? portalView("stu") : enter("stuen", a === "all" ? "allq" : a) });
   }
   const PORTAL = { all: "كل البوابات", teach: "بوابة المعلمين فقط", stu: "بوابة الطلاب فقط" };
   function lockedView(p) {
@@ -1695,17 +1738,19 @@ const SPECS = {
       ["6.9.10", "Understanding language as a system"],
       ["6.9.11", "Understanding and applying the theoretical knowledge of English linguistics"]]]
   ] },
-  // students (not a teacher specialty): school English + STEP; domains carry no official weights (0 = not shown)
-  stuen: { stu: true, name: "اللغة الإنجليزية", code: "S.EN", stage: "طلاب المرحلتين المتوسطة والثانوية · اختبار STEP", domains: [
-    ["Grammar & Structure – القواعد والتراكيب", 0, [
+  // students (not a teacher specialty): English in the four parts of the STEP test, with their weights
+  // (S.EN.7 Listening has no questions yet: listening needs audio clips)
+  stuen: { stu: true, name: "اللغة الإنجليزية (STEP)", code: "S.EN", stage: "طلاب المرحلتين المتوسطة والثانوية · اختبار STEP", domains: [
+    ["Listening comprehension – الاستماع", 20, [
+      ["S.EN.7", "Listening comprehension"]]],
+    ["Reading comprehension – القراءة والاستيعاب", 40, [
+      ["S.EN.5", "Reading comprehension"],
+      ["S.EN.4", "Vocabulary in context"]]],
+    ["Structure – التراكيب والقواعد", 30, [
       ["S.EN.1", "Tenses and verb forms"],
       ["S.EN.2", "Sentence structure"],
       ["S.EN.3", "Word classes and grammar words"]]],
-    ["Vocabulary – المفردات", 0, [
-      ["S.EN.4", "Vocabulary in context"]]],
-    ["Reading – القراءة والاستيعاب", 0, [
-      ["S.EN.5", "Reading comprehension"]]],
-    ["Writing – الكتابة والتحليل الكتابي", 0, [
+    ["Compositional Analysis – التحليل الكتابي", 10, [
       ["S.EN.6", "Writing and compositional analysis"]]]
   ] }
 };
@@ -1718,6 +1763,11 @@ Q.forEach(q => q.tr = trackOf(q));
 // display number: each track (التربوي / every specialty) is numbered from 1 on its own; k stays the saved-answer key
 const TNO = []; { const c = {}; Q.forEach((q, k) => { TNO[k] = c[q.tr] = (c[q.tr] || 0) + 1 }) }
 const dn = k => TNO[k] || k + 1;
+// a «part» of a track = every standard of one of its domains (section value "part:<domain index>"); "step" = full STEP test
+const partStds = s => { const m = /^part:(\d+)$/.exec(s || ""); const sp = SPECS[TRACK]; if (!m || !sp) return null; const d = sp.domains[+m[1]]; return d ? d[2].map(stdName) : null };
+const inSect = (k, s) => s === "all" || s === "step" || Q[k].s === s || (/^part:/.test(s) && (partStds(s) || []).includes(Q[k].s));
+const sectLbl = s => { if (s === "step") return "اختبار STEP كامل"; const m = /^part:(\d+)$/.exec(s || ""); const sp = SPECS[TRACK]; if (m && sp && sp.domains[+m[1]]) return domLbl(sp.domains[+m[1]]); return s };
+const partOf = q => { const sp = SPECS[q.tr]; if (!sp) return null; const i = sp.domains.findIndex(d => d[2].some(s => stdName(s) === q.s)); return i < 0 ? null : sp.domains[i][0] };
 const trTag = q => q.tr && q.tr !== "edu" ? (isStu(q.tr) ? "الطلاب · " : "تخصص ") + SPECS[q.tr].name : q.d;
 let TRACK = "edu"; try { TRACK = sessionStorage.getItem("rm_track") || "edu" } catch (e) {}
 if (TRACK !== "edu" && !SPECS[TRACK]) TRACK = "edu";
@@ -1800,7 +1850,7 @@ const sim = () => S.mode === "sim" && S.sim && (S.sim.tr || "edu") === TRACK ? S
 function ctx() {
   const s = sim();
   if (s) return { sim: true, done: s.done, list: s.qs, A: s.A, flag: new Set(s.flag), cur: s.qs[s.i] ?? s.qs[0] };
-  let list = []; for (let k = 0; k < N; k++) if (Q[k].tr === TRACK && (S.p.sect === "all" || Q[k].s === S.p.sect)) list.push(k);
+  let list = []; for (let k = 0; k < N; k++) if (Q[k].tr === TRACK && inSect(k, S.p.sect)) list.push(k);
   const sd = mixSeed(); if (sd) list = shuffled(list, sd);
   if (!list.includes(S.p.i)) S.p.i = list[0];
   return { sim: false, done: false, list, A: S.p.A, flag: FLAG, cur: S.p.i };
@@ -1893,12 +1943,12 @@ $("sectUnmix").onclick = () => {
   if (S.p.mix) delete S.p.mix[S.p.sect];
   sel = null; view = "q"; persist(true); render(); toast("رجعت الأسئلة والإجابات لترتيبها الأصلي");
 };
-const sectKeys = s => { const ks = []; for (let k = 0; k < N; k++) if (Q[k].s === s) ks.push(k); return ks };
+const sectKeys = s => { const ks = []; for (let k = 0; k < N; k++) if (Q[k].q && inSect(k, s) && (s !== "step" || Q[k].tr === TRACK)) ks.push(k); return ks };
 // review page: every question of the section with its correct answer, explanation and story (saved answers are untouched)
 $("sectSolve").onclick = () => { view = "review"; render(); window.scrollTo(0, 0); if (narrow()) { drawer = false; applySide() } };
 function renderReview() {
   const sect = S.p.sect, ks = sectKeys(sect);
-  $("mn").innerHTML = '<div class="vh rv-h"><h2>📖 ' + esc(sect) + ' – محلول (' + ks.length + ' سؤالًا)</h2><button class="btn" id="rvPdf">⬇ تحميل PDF</button><button class="btn" id="rvBack">العودة للأسئلة</button></div>' +
+  $("mn").innerHTML = '<div class="vh rv-h"><h2>📖 ' + esc(sectLbl(sect)) + ' – محلول (' + ks.length + ' سؤالًا)</h2><button class="btn" id="rvPdf">⬇ تحميل PDF</button><button class="btn" id="rvBack">العودة للأسئلة</button></div>' +
     '<p class="note">صفحة مراجعة فقط: تعرض كل أسئلة القسم بإجاباتها الصحيحة، ولا تغيّر إجاباتك المحفوظة.</p>' +
     ks.map((k, i) => { const q = Q[k]; return '<div class="rv"><div class="rv-n">' + (i + 1) + ' / ' + ks.length + ' · رقم ' + dn(k) + ' في البنك</div><div class="rv-q">' + esc(q.q) + "</div>" + qTable(q.t) +
       "<ol>" + q.o.map((o, j) => '<li' + (j === q.a ? ' class="ok"' : "") + ">" + (j === q.a ? "✓ " : "") + L[j] + ") " + esc(o) + "</li>").join("") + "</ol>" +
@@ -1912,7 +1962,7 @@ function renderReview() {
 $("sectPdf").onclick = () => pdfAsk();
 function pdfAsk() {
   const sect = S.p.sect; if (sect === "all") return;
-  modal('<h3>تحميل أسئلة القسم PDF</h3><p class="note">«' + esc(sect) + '» – ' + sectKeys(sect).length + ' سؤالًا</p>' +
+  modal('<h3>تحميل أسئلة القسم PDF</h3><p class="note">«' + esc(sectLbl(sect)) + '» – ' + sectKeys(sect).length + ' سؤالًا</p>' +
     '<div class="fld"><label>محتوى الملف</label>' +
     '<label class="chk"><input type="radio" name="pm" value="q" checked> الأسئلة فقط (بدون حل)</label>' +
     '<label class="chk"><input type="radio" name="pm" value="a"> محلولة (الإجابة الصحيحة مميزة)</label>' +
@@ -1931,7 +1981,7 @@ function pdfAsk() {
 }
 function printSection(sect, m, key, story) {
   const ks = sectKeys(sect), solved = m !== "q";
-  let h = '<div class="ph"><h1>' + esc(sect) + '</h1><p>Panther · الرخصة المهنية للمعلمين · ' + ks.length + ' سؤالًا · ' + (solved ? (m === "f" ? "محلولة مع الشرح" : "محلولة") : "بدون حل") + '</p><p>إعداد وتنفيذ: محمد محفوظ · ' + esc(location.host + location.pathname) + "</p></div>";
+  let h = '<div class="ph"><h1>' + esc(sectLbl(sect)) + '</h1><p>Panther · الرخصة المهنية للمعلمين · ' + ks.length + ' سؤالًا · ' + (solved ? (m === "f" ? "محلولة مع الشرح" : "محلولة") : "بدون حل") + '</p><p>إعداد وتنفيذ: محمد محفوظ · ' + esc(location.host + location.pathname) + "</p></div>";
   h += ks.map((k, i) => { const q = Q[k]; return '<div class="pq"><b class="pn">' + (i + 1) + ")</b> " + esc(q.q) + qTable(q.t) +
     "<ol>" + q.o.map((o, j) => "<li" + (solved && j === q.a ? ' class="ok"' : "") + ">" + (solved && j === q.a ? "✓ " : "") + L[j] + ") " + esc(o) + "</li>").join("") + "</ol>" +
     (m === "f" && q.f ? '<div class="pf">💡 ' + esc(q.f) + "</div>" : "") + (story && q.k ? '<div class="pf">📖 ' + esc(q.k) + "</div>" : "") + "</div>" }).join("");
@@ -1941,7 +1991,7 @@ function printSection(sect, m, key, story) {
   }
   let pa = $("printArea"); if (!pa) { pa = document.createElement("div"); pa.id = "printArea"; document.body.appendChild(pa) }
   pa.innerHTML = h;
-  const title = document.title; document.title = sect + (solved ? " – محلول" : "");
+  const title = document.title; document.title = sectLbl(sect) + (solved ? " – محلول" : "");
   document.body.classList.add("printing");
   const done = () => { document.body.classList.remove("printing"); document.title = title; window.removeEventListener("afterprint", done) };
   window.addEventListener("afterprint", done);
@@ -1949,11 +1999,11 @@ function printSection(sect, m, key, story) {
 }
 $("sectReset").onclick = () => {
   const sect = S.p.sect; if (sect === "all") return;
-  const ks = []; for (let k = 0; k < N; k++) if (Q[k].s === sect) ks.push(k);
+  const ks = sectKeys(sect);
   const answered = ks.filter(k => S.p.A[k] !== null).length;
   const simHere = S.sim && S.sim.sect === sect;
   if (!answered && !simHere) { toast("لا توجد إجابات محفوظة في هذا القسم"); return }
-  modal('<h3>مسح إجابات القسم</h3><p>سيتم مسح إجاباتك في قسم <b>«' + esc(sect) + '»</b> فقط (' + answered + ' من ' + ks.length + ' سؤالًا مُجابًا)' +
+  modal('<h3>مسح إجابات القسم</h3><p>سيتم مسح إجاباتك في قسم <b>«' + esc(sectLbl(sect)) + '»</b> فقط (' + answered + ' من ' + ks.length + ' سؤالًا مُجابًا)' +
     (simHere ? '، ومعها اختبار «اختبر نفسك» الذي بدأته من هذا القسم' : '') + '.</p><p class="note">باقي الأقسام والمفضلة وأسئلة المراجعة لا تتأثر.</p>' +
     '<div class="mact"><button class="btn danger" id="srYes">نعم، امسح هذا القسم</button><button class="btn" id="srNo">إلغاء</button></div>', b => {
     b.querySelector("#srNo").onclick = closeModal;
@@ -1961,7 +2011,7 @@ $("sectReset").onclick = () => {
       ks.forEach(k => { S.p.A[k] = null; delete S.p.t[k]; R.delete(k); MIS.delete(k) });
       if (simHere) { S.sim = null; S.mode = "prac" }
       S.p.i = ks[0]; sel = null; view = "q"; persist(true); closeModal(); render();
-      toast("تم مسح إجابات القسم «" + sect + "»");
+      toast("تم مسح إجابات القسم «" + sectLbl(sect) + "»");
     };
   });
 };
@@ -2073,7 +2123,7 @@ function render() {
   let score = 0; c.list.forEach(x => { if (c.A[x] === Q[x].a) score++ });
   const flagged = c.flag.has(k);
   qcSync(k, c.sim ? !c.done && (a === null || a === undefined) : !practiceLocked);
-  let h = '<div class="qhead"><div class="qno">السؤال ' + (pos + 1) + ' <small>من ' + c.list.length + (c.sim ? "" : (S.p.sect === "all" ? "" : " · " + esc(S.p.sect))) + ' · رقم ' + dn(k) + ' في البنك</small></div>' +
+  let h = '<div class="qhead"><div class="qno">السؤال ' + (pos + 1) + ' <small>من ' + c.list.length + (c.sim ? "" : (S.p.sect === "all" ? "" : " · " + esc(sectLbl(S.p.sect)))) + ' · رقم ' + dn(k) + ' في البنك</small></div>' +
     '<span class="qclock" id="qClock" role="timer" aria-label="مؤقت السؤال" hidden></span>' +
     '<div class="prog hide-focus-not"><div class="pg"><i style="width:' + pct(answered, c.list.length) + '%"></i></div><div class="pl"><span>تمت الإجابة: ' + answered + ' / ' + c.list.length + '</span><span>' + pct(answered, c.list.length) + '٪</span></div></div>' +
     ((!c.sim || c.done) ? '<span class="score">الدرجة: ' + score + '</span>' : "") + "</div>";
@@ -2184,9 +2234,12 @@ $("mSim").onclick = () => {
   if (S.sim && !S.sim.done && (S.sim.tr || "edu") === TRACK) { S.mode = "sim"; sel = null; view = "q"; persist(false); render(); toast("استكمال الاختبار. المؤقت يعمل الآن."); return }
   simSetup();
 };
-function simSetup() {
-  const tS = trackSects().filter(s => Q.some(q => q.s === s)), tN = Q.filter(q => q.tr === TRACK).length;
-  const opts = '<option value="all">كل الأقسام (' + tN + ")</option>" + tS.map(s => '<option value="' + esc(s) + '">' + esc(s) + " (" + Q.filter(q => q.s === s).length + ")</option>").join("");
+function simSetup(preset) {
+  const tS = trackSects().filter(s => Q.some(q => q.s === s)), tN = Q.filter(q => q.tr === TRACK).length, sp = SPECS[TRACK];
+  // a STEP-style track: the full test (questions spread by the parts' weights) and each part on its own
+  const parts = sp && sp.stu ? sp.domains.map((d, i) => ({ v: "part:" + i, n: sectKeys("part:" + i).filter(k => Q[k].tr === TRACK).length, l: domLbl(d) })).filter(x => x.n) : [];
+  const opts = (parts.length ? '<option value="step">🎯 اختبار STEP كامل (موزّع حسب أوزان الأجزاء)</option>' + parts.map(x => '<option value="' + x.v + '">' + esc(x.l) + " (" + x.n + ")</option>").join("") : "") +
+    '<option value="all">كل الأقسام (' + tN + ")</option>" + tS.map(s => '<option value="' + esc(s) + '">' + esc(s) + " (" + Q.filter(q => q.s === s).length + ")</option>").join("");
   modal('<h3>اختبر نفسك – اختبار جديد</h3><p class="note">يحاكي الاختبار الفعلي: تُختار الأسئلة عشوائيًا، وتُخفى الإجابات الصحيحة حتى التسليم، ثم يظهر تقرير بالنتيجة.</p>' +
     '<div class="fld"><label for="sSect">الأسئلة من</label><select id="sSect">' + opts + "</select></div>" +
     '<div class="fld"><label for="sCount">عدد الأسئلة</label><input id="sCount" type="number" min="5" max="' + N + '" value="60" inputmode="numeric"></div>' +
@@ -2196,14 +2249,21 @@ function simSetup() {
     '<div class="mact"><button class="btn pri" id="sGo">ابدأ الاختبار</button><button class="btn" id="sX">إلغاء</button></div>',
     b => {
       b.querySelector("#sX").onclick = closeModal;
+      if (preset) b.querySelector("#sSect").value = preset; else if (parts.length) b.querySelector("#sSect").value = "step";
       b.querySelector("#sGo").onclick = () => {
         const sect = b.querySelector("#sSect").value;
-        const pool = []; for (let k = 0; k < N; k++) if (Q[k].tr === TRACK && (sect === "all" || Q[k].s === sect)) pool.push(k);
+        const pool = []; for (let k = 0; k < N; k++) if (Q[k].tr === TRACK && Q[k].q && inSect(k, sect)) pool.push(k);
         if (!pool.length) { toast("لا توجد أسئلة في هذا القسم بعد"); return }
         let n = Math.max(5, Math.min(pool.length, parseInt(b.querySelector("#sCount").value, 10) || 60));
         const mins = Math.max(0, Math.min(600, parseInt(b.querySelector("#sMin").value, 10) || 0));
         for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]] }
-        const qs = pool.slice(0, n);
+        let qs = pool.slice(0, n);
+        if (sect === "step") {   // each part gets its share of the questions by weight, in the order of the real test
+          const ps = sp.domains.map((d, i) => ({ w: d[1], ks: pool.filter(k => (partStds("part:" + i) || []).includes(Q[k].s)) })).filter(x => x.ks.length);
+          const W = ps.reduce((a, x) => a + x.w, 0) || 1; qs = [];
+          ps.forEach(x => { qs = qs.concat(x.ks.slice(0, Math.min(x.ks.length, Math.max(1, Math.round(n * x.w / W))))) });
+          n = qs.length;
+        }
         S.sim = { qs, A: new Array(N).fill(null), flag: [], i: 0, dur: mins * 60, el: 0, done: false, sect, at: Date.now(), tr: TRACK };
         S.mode = "sim"; sel = null; filt = "all"; view = "q"; closeModal(); persist(true); render();
         toast("بدأ الاختبار: " + n + " سؤالًا" + (mins ? " في " + mins + " دقيقة" : ""));
@@ -2214,7 +2274,7 @@ function submitSim() {
   const s = S.sim; if (!s || s.done) return;
   s.done = true;
   let c = 0; const dom = {};
-  s.qs.forEach(k => { const d = Q[k].d; dom[d] = dom[d] || [0, 0]; dom[d][1]++; if (s.A[k] === Q[k].a) { c++; dom[d][0]++ } });
+  s.qs.forEach(k => { const d = partOf(Q[k]) || Q[k].d; dom[d] = dom[d] || [0, 0]; dom[d][1]++; if (s.A[k] === Q[k].a) { c++; dom[d][0]++ } });
   S.hist.unshift({ at: Date.now(), n: s.qs.length, c, el: Math.round(s.el), sect: s.sect, dom, ans: s.qs.filter(k => s.A[k] !== null).length });
   S.hist = S.hist.slice(0, 30);
   view = "result"; filt = "all"; persist(true); render();
@@ -2222,7 +2282,7 @@ function submitSim() {
 function renderResult() {
   const s = S.sim, c = ctx();
   let ok = 0; const wr = [], un = [], dom = {};
-  s.qs.forEach(k => { const d = Q[k].d; dom[d] = dom[d] || [0, 0]; dom[d][1]++; if (s.A[k] === null) un.push(k); else if (s.A[k] === Q[k].a) { ok++; dom[d][0]++ } else wr.push(k) });
+  s.qs.forEach(k => { const d = partOf(Q[k]) || Q[k].d; dom[d] = dom[d] || [0, 0]; dom[d][1]++; if (s.A[k] === null) un.push(k); else if (s.A[k] === Q[k].a) { ok++; dom[d][0]++ } else wr.push(k) });
   const p = pct(ok, s.qs.length);
   const verdict = p >= 80 ? "ممتاز، مستواك قريب من الجاهزية" : p >= 60 ? "جيد، راجع أخطاءك لرفع الدرجة" : "تحتاج مزيدًا من المراجعة";
   $("mn").innerHTML = '<div class="vh"><h2>نتيجة «اختبر نفسك»</h2><button class="btn" id="rNew">اختبار جديد</button></div>' +
@@ -2293,7 +2353,7 @@ function renderStats() {
   if (FLAG.size) tips.push("لديك " + FLAG.size + " سؤالًا معلّمًا للمراجعة ⚑.");
   if (tn && t / tn > 90) tips.push("متوسط وقتك " + fmt(t / tn) + " للسؤال. في الاختبار الفعلي حاول ألا تتجاوز دقيقة ونصف.");
   strong.forEach(([d, [c, n]]) => { if (pct(c, n) >= 80) tips.push("أداؤك قوي في «" + d + "» (" + pct(c, n) + "٪)، فخصص له وقتًا أقل.") });
-  const hist = S.hist.map(h => "<tr><td>" + new Date(h.at).toLocaleDateString("ar-SA-u-nu-latn", { day: "numeric", month: "short" }) + "</td><td>" + esc(h.sect === "all" ? "كل الأقسام" : h.sect) + "</td><td>" + h.c + " / " + h.n + "</td><td>" + pct(h.c, h.n) + "٪</td><td>" + fmt(h.el) + "</td></tr>").join("");
+  const hist = S.hist.map(h => "<tr><td>" + new Date(h.at).toLocaleDateString("ar-SA-u-nu-latn", { day: "numeric", month: "short" }) + "</td><td>" + esc(h.sect === "all" ? "كل الأقسام" : sectLbl(h.sect)) + "</td><td>" + h.c + " / " + h.n + "</td><td>" + pct(h.c, h.n) + "٪</td><td>" + fmt(h.el) + "</td></tr>").join("");
   $("mn").innerHTML = '<div class="vh"><h2>تحليل أدائي</h2><button class="btn" id="sBack">العودة للأسئلة</button></div>' +
     '<p class="note">يعتمد على إجاباتك في وضع التدريب، وسجل محاولات «اختبر نفسك» في الأسفل.</p>' +
     '<div class="kpis">' + kpi("نسبة الصحيحة", pct(ok, ans) + "٪") + kpi("تمت الإجابة", ans + " / " + N) + kpi("صحيحة / خاطئة", ok + " / " + wr) + kpi("وقت المذاكرة", fmt(t)) + kpi("متوسط وقت السؤال", tn ? fmt(t / tn) : "—") + "</div>" +
@@ -4220,8 +4280,12 @@ window.enterTrack = (id, how) => {
   if (pick) { const k = Q.findIndex((q, k) => q.tr === id && pick(k)); if (k >= 0) { S.p.sect = "all"; S.p.i = k; filt = how } }
   if (how === "stats") view = "stats";
   if (how === "coach") view = "coach";
+  if (how === "allq") S.p.sect = "all";
+  if (/^part:\d+$/.test(how || "")) { S.p.sect = how; const ks = sectKeys(how); S.p.i = ks.find(k => S.p.A[k] === null || S.p.A[k] === undefined) ?? ks[0] }
   fillSects(); persist(false); render(); window.scrollTo(0, 0);
-  if (how !== "sim") setTimeout(coTour, 400);
+  if (/^psim:\d+$/.test(how || "")) setTimeout(() => simSetup("part:" + how.slice(5)), 60);
+  if (how === "stepsim") setTimeout(() => simSetup("step"), 60);
+  if (!/sim/.test(how || "")) setTimeout(coTour, 400);
   if (how === "sim") setTimeout(() => { const b = document.getElementById("mSim"); b && b.click() }, 60);
 };
 
@@ -4238,10 +4302,10 @@ function fillSects() {
     trackSects().slice().sort((a, b) => (stdNo(a) < 0 ? 99 : stdNo(a)) - (stdNo(b) < 0 ? 99 : stdNo(b))).forEach(s => { const g = groupOf(s); let G = groups.find(x => x.g === g); if (!G) groups.push(G = { g, items: [] }); G.items.push(s) });
     groups.sort((a, b) => GO.indexOf(a.g) - GO.indexOf(b.g));
   }
-  else groups = SPECS[TRACK].domains.map(d => ({ g: domLbl(d), items: d[2].map(stdName) }));   // the standards in the official order
+  else groups = SPECS[TRACK].domains.map((d, i) => ({ g: domLbl(d), items: ["part:" + i].concat(d[2].map(stdName)) }));   // the whole part, then its standards in the official order
   $("sect").innerHTML = '<option value="all">' + (TRACK === "edu" ? "كل الأقسام" : (isStu(TRACK) ? "كل محاور " : "كل معايير ") + SPECS[TRACK].name) + " (" + tN + ")</option>" +
-    groups.map(G => '<optgroup label="' + esc(G.g) + '">' + G.items.map(s => '<option value="' + esc(s) + '">' + esc(s) + " (" + count(s) + ")</option>").join("") + "</optgroup>").join("");
-  if (S.p.sect !== "all" && !trackSects().includes(S.p.sect)) S.p.sect = "all";
+    groups.map(G => '<optgroup label="' + esc(G.g) + '">' + G.items.map(s => '<option value="' + esc(s) + '">' + (/^part:/.test(s) ? "▸ كل الجزء" : esc(s)) + " (" + (/^part:/.test(s) ? sectKeys(s).length : count(s)) + ")</option>").join("") + "</optgroup>").join("");
+  if (S.p.sect !== "all" && !trackSects().includes(S.p.sect) && !partStds(S.p.sect)) S.p.sect = "all";
   $("trackLbl").textContent = TRACK === "edu" ? "الرخصة المهنية · القسم التربوي العام" : trName(TRACK);
   $("sect").value = S.p.sect;
   syncSectReset();
