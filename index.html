@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612100804"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612100812"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -661,6 +661,7 @@ body.gated{overflow:hidden}
 .ad-qp{flex:none;min-width:72px;font-weight:800;color:#e0b04a;font-size:.9rem}
 .ad-qt{flex:1;display:grid;gap:2px;min-width:0}.ad-qt b{color:#f6efdf;font-size:.88rem;font-weight:600}.ad-qt small{color:#a99a7a;font-size:.76rem}
 .ad-scroll{overflow-x:auto}.ad-tbl{width:100%;border-collapse:collapse;font-size:.84rem;color:#e9dcc0}.ad-tbl th,.ad-tbl td{border-bottom:1px solid #3a3122;padding:6px 8px;text-align:start;white-space:nowrap}.ad-tbl th{color:#b9a985;font-weight:700}
+.au{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px;padding:10px 12px;border:1px dashed var(--bd);border-radius:12px;background:var(--soft)}.au-n{color:var(--mut);font-size:.88rem}.au-tx{flex-basis:100%;margin-top:4px}.au-tx summary{cursor:pointer;font-weight:700}.au-tx div{margin-top:6px;line-height:1.8;text-align:left}
 .st-top{margin:14px 0 16px;color:#f3ead6}.st-top h1{margin:0 0 6px;font-size:1.7rem;color:#F8D88A}.st-top p{margin:0 0 10px;color:#cbbb98}
 .st-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .st-part{display:flex;flex-direction:column;gap:10px;border:1px solid rgba(226,176,69,.45);border-radius:16px;padding:16px;background:linear-gradient(180deg,#1d1912,#100e0b);color:#f3ead6}
@@ -1950,7 +1951,7 @@ function renderReview() {
   const sect = S.p.sect, ks = sectKeys(sect);
   $("mn").innerHTML = '<div class="vh rv-h"><h2>📖 ' + esc(sectLbl(sect)) + ' – محلول (' + ks.length + ' سؤالًا)</h2><button class="btn" id="rvPdf">⬇ تحميل PDF</button><button class="btn" id="rvBack">العودة للأسئلة</button></div>' +
     '<p class="note">صفحة مراجعة فقط: تعرض كل أسئلة القسم بإجاباتها الصحيحة، ولا تغيّر إجاباتك المحفوظة.</p>' +
-    ks.map((k, i) => { const q = Q[k]; return '<div class="rv"><div class="rv-n">' + (i + 1) + ' / ' + ks.length + ' · رقم ' + dn(k) + ' في البنك</div><div class="rv-q">' + esc(q.q) + "</div>" + qTable(q.t) +
+    ks.map((k, i) => { const q = Q[k]; return '<div class="rv"><div class="rv-n">' + (i + 1) + ' / ' + ks.length + ' · رقم ' + dn(k) + ' في البنك</div><div class="rv-q">' + esc(q.q) + "</div>" + qTable(q.t) + qAudio(k, true) +
       "<ol>" + q.o.map((o, j) => '<li' + (j === q.a ? ' class="ok"' : "") + ">" + (j === q.a ? "✓ " : "") + L[j] + ") " + esc(o) + "</li>").join("") + "</ol>" +
       (q.f ? '<div class="rv-f">💡 ' + esc(q.f) + "</div>" : "") +
       (q.k ? '<details><summary>📖 أحكيلك</summary><div class="stx">' + esc(q.k) + "</div></details>" : "") + "</div>" }).join("") +
@@ -1982,7 +1983,7 @@ function pdfAsk() {
 function printSection(sect, m, key, story) {
   const ks = sectKeys(sect), solved = m !== "q";
   let h = '<div class="ph"><h1>' + esc(sectLbl(sect)) + '</h1><p>Panther · الرخصة المهنية للمعلمين · ' + ks.length + ' سؤالًا · ' + (solved ? (m === "f" ? "محلولة مع الشرح" : "محلولة") : "بدون حل") + '</p><p>إعداد وتنفيذ: محمد محفوظ · ' + esc(location.host + location.pathname) + "</p></div>";
-  h += ks.map((k, i) => { const q = Q[k]; return '<div class="pq"><b class="pn">' + (i + 1) + ")</b> " + esc(q.q) + qTable(q.t) +
+  h += ks.map((k, i) => { const q = Q[k]; return '<div class="pq"><b class="pn">' + (i + 1) + ")</b> " + esc(q.q) + qTable(q.t) + auScript(q) +
     "<ol>" + q.o.map((o, j) => "<li" + (solved && j === q.a ? ' class="ok"' : "") + ">" + (solved && j === q.a ? "✓ " : "") + L[j] + ") " + esc(o) + "</li>").join("") + "</ol>" +
     (m === "f" && q.f ? '<div class="pf">💡 ' + esc(q.f) + "</div>" : "") + (story && q.k ? '<div class="pf">📖 ' + esc(q.k) + "</div>" : "") + "</div>" }).join("");
   if (key) {
@@ -2128,7 +2129,7 @@ function render() {
     '<div class="prog hide-focus-not"><div class="pg"><i style="width:' + pct(answered, c.list.length) + '%"></i></div><div class="pl"><span>تمت الإجابة: ' + answered + ' / ' + c.list.length + '</span><span>' + pct(answered, c.list.length) + '٪</span></div></div>' +
     ((!c.sim || c.done) ? '<span class="score">الدرجة: ' + score + '</span>' : "") + "</div>";
   h += '<div class="qbox"><div class="chips"><span class="chip src">' + esc(q.n ? q.s + " – س" + q.n : q.s) + '</span><span class="chip">' + esc(trTag(q)) + '</span>' + (flagged ? '<span class="chip flag">⚑ للمراجعة لاحقًا</span>' : "") + (FAV.has(k) ? '<span class="chip">★ مفضلة</span>' : "") + "</div>";
-  h += '<div class="qt" dir="auto">' + esc(q.q) + "</div>" + qTable(q.t) + "</div>";
+  h += '<div class="qt" dir="auto">' + esc(q.q) + "</div>" + qTable(q.t) + qAudio(k, showTruth) + "</div>";
   h += '<div class="hint">' + (showTruth ? "" : c.sim ? "اختر إجابتك، وتُحفظ تلقائيًا. تظهر النتيجة بعد تسليم الاختبار:" : "اختر الإجابة الصحيحة، وستظهر النتيجة فورًا:") + "</div>";
   h += '<div class="opts" role="radiogroup">';
   const chosen = sel !== null ? sel : (c.sim && !c.done ? a : null);
@@ -3657,7 +3658,7 @@ function renderRun() {
   const done = r.A.filter(x => x !== null && x !== undefined).length, ok = r.qs.filter((x, i) => r.A[i] === Q[x].a).length;
   let h = '<div class="vh"><h2>' + esc(r.title) + '</h2><button class="btn" id="cBack">→ مدربي</button></div>' +
     '<div class="prog"><div class="pg"><i style="width:' + pct(done, r.qs.length) + '%"></i></div><div class="pl"><span>السؤال ' + (r.i + 1) + ' من ' + r.qs.length + '</span><span>صحيحة: ' + ok + (r.kind === "wk" ? " · الوقت " + fmt(r.el) : "") + '</span></div></div>' +
-    '<div class="qbox"><div class="chips"><span class="chip src">' + esc(q.s) + '</span>' + (c.srs[k] ? '<span class="chip">🔁 مراجعة</span>' : "") + '</div><div class="qt" dir="auto">' + esc(q.q) + "</div>" + qTable(q.t) + "</div>";
+    '<div class="qbox"><div class="chips"><span class="chip src">' + esc(q.s) + '</span>' + (c.srs[k] ? '<span class="chip">🔁 مراجعة</span>' : "") + '</div><div class="qt" dir="auto">' + esc(q.q) + "</div>" + qTable(q.t) + qAudio(k, shown) + "</div>";
   h += '<div class="opts" role="radiogroup">' + q.o.map((o, i) => {
     let cl = "", mk = L[i] || i + 1, tag = "";
     if (shown) { if (i === q.a) { cl = " ok"; mk = "✓"; tag = '<span class="tag">الإجابة الصحيحة</span>' } else if (i === a) { cl = " no"; mk = "×"; tag = '<span class="tag">إجابتك</span>' } }
@@ -3850,6 +3851,42 @@ function renderReports() {
 let sample = null, aiOK = false, aiCtl = null;
 // full = the viewer has answered (or revealed): explain everything; otherwise explain the question without giving the answer
 /* a table that belongs to the question (e.g. an evaluation form) */
+/* listening (STEP): the app reads the question's script aloud with the browser's voices; "M:" / "W:" lines get two voices */
+let auRate = 0.9, auOn = null;
+function auVoices() {
+  const all = (window.speechSynthesis && speechSynthesis.getVoices() || []).filter(x => /^en[-_]/i.test(x.lang));
+  const pref = all.filter(x => /en[-_](US|GB)/i.test(x.lang)), vs = pref.length ? pref : all;
+  const w = vs.find(x => /female|zira|samantha|susan|hazel|aria|jenny|libby|sonia|karen|victoria/i.test(x.name));
+  const m = vs.find(x => x !== w && /\bmale|david|daniel|george|guy|mark|james|alex|ryan|fred/i.test(x.name) && !/female/i.test(x.name));
+  return { m: m || vs.find(x => x !== w) || vs[0], w: w || vs[1] || vs[0] };
+}
+function auStop() { try { speechSynthesis.cancel() } catch (x) {} auOn = null; document.querySelectorAll(".au-play").forEach(b => b.textContent = "▶ استمع") }
+function auPlay(k, btn) {
+  if (!("speechSynthesis" in window)) { toast("متصفحك لا يدعم تشغيل الصوت. جرّب Chrome أو Safari."); return }
+  if (auOn === k) { auStop(); return }
+  auStop(); auOn = k; btn.textContent = "⏹ إيقاف";
+  const V = auVoices(), lines = String(Q[k].au).split("\n").map(s => s.trim()).filter(Boolean);
+  lines.forEach((ln, i) => {
+    const mm = /^([MW]):\s*(.*)$/.exec(ln), u = new SpeechSynthesisUtterance(mm ? mm[2] : ln);
+    u.lang = "en-US"; const v = mm && mm[1] === "W" ? V.w : V.m; if (v) u.voice = v;
+    u.rate = auRate; u.pitch = !mm ? 1 : mm[1] === "W" ? 1.15 : 0.9;
+    if (i === lines.length - 1) u.onend = () => { if (auOn === k) auStop() };
+    speechSynthesis.speak(u);
+  });
+}
+// the player above a listening question; the script itself is shown only after answering
+function qAudio(k, shown) {
+  if (auOn !== null && auOn !== k) auStop();
+  const q = Q[k]; if (!q || !q.au) return "";
+  return '<div class="au"><button class="btn pri au-play" data-au="' + k + '">' + (auOn === k ? "⏹ إيقاف" : "▶ استمع") + '</button>' +
+    '<button class="btn au-rate" data-aur="1">' + (auRate < 0.85 ? "🐢 بطيء" : "🔊 سرعة عادية") + '</button><span class="au-n">🎧 استمع للمقطع (تستطيع تكراره) ثم أجب</span>' +
+    (shown ? '<details class="au-tx"><summary>📝 نص المقطع المسموع</summary><div dir="ltr">' + esc(q.au).replace(/\n/g, "<br>") + "</div></details>" : "") + "</div>";
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-au]"); if (b) { auPlay(+b.dataset.au, b); return }
+  const r = e.target.closest("[data-aur]"); if (r) { auRate = auRate < 0.85 ? 0.9 : 0.7; r.textContent = auRate < 0.85 ? "🐢 بطيء" : "🔊 سرعة عادية"; if (auOn !== null) { const k = auOn, p = document.querySelector('[data-au="' + k + '"]'); auStop(); if (p) auPlay(k, p) } }
+});
+const auScript = q => q.au ? '<div class="pf" dir="ltr">🎧 ' + esc(q.au).replace(/\n/g, "<br>") + "</div>" : "";
 function qTable(t) {
   if (!t || !t.rows) return "";
   const cell = s => esc(s).replace(/\n/g, "<br>");
