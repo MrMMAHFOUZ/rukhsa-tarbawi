@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612100812"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612100918"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -793,6 +793,14 @@ a.g-sect{text-decoration:none}
   .px-fx{opacity:.45}
   .g-card{padding:0 16px 16px}.g-card h2{margin:0 -16px 16px}
 }
+/* wide desktop screens: the whole interface is scaled up to fill the screen (--ui is set by the fit script; 1 = no change) */
+@media (min-width:1440px){
+  .px,.tb,.wrap{zoom:var(--ui,1)}
+  .px{min-height:calc(100% / var(--ui,1))}
+  .grid{max-height:calc(56vh / var(--ui,1))}
+  .pn .grid{max-height:calc(76vh / var(--ui,1))}
+  .co-sum{max-height:calc(62vh / var(--ui,1))}
+}
 </style>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Panther – منصة تعليمية متكاملة" hidden>
@@ -872,6 +880,15 @@ a.g-sect{text-decoration:none}
  </div>
  <div class="p-modal" id="pModal" hidden><div class="g-card"><button class="p-x" id="pX" aria-label="إغلاق">×</button><div id="gCard"></div></div></div>
 </div>
+<script>
+/* fit the interface to wide screens: scale relative to a 1366×760 layout, at most 1.6× (never on the «جوال» view) */
+(function () {
+  const fit = () => { const w = innerWidth, h = innerHeight, m = document.body && document.body.classList.contains("vw-m");
+    const z = m || w < 1440 ? 1 : Math.max(1, Math.min(1.6, w / 1366, h / 760));
+    document.documentElement.style.setProperty("--ui", z.toFixed(3)) };
+  addEventListener("resize", fit); window.pzFit = fit; fit();
+})();
+</script>
 <script>
 /* ---------- welcome screen: accounts kept on this device (name + password), each with its own progress ---------- */
 const ACC_LIST = "rm_profiles", ACC_CUR = "rm_profile", ACC_IN = "rm_entered";
@@ -1904,7 +1921,7 @@ function applyView() {
   // desktop on a phone: lay the page out 1280px wide (the browser then shows it like a computer screen)
   const vp = document.querySelector('meta[name="viewport"]');
   if (vp) { if (!vp.dataset.orig) vp.dataset.orig = vp.content; vp.content = viewMode === "desktop" && screen.width < 900 ? "width=1280" : vp.dataset.orig }
-  document.body.classList.toggle("vw-m", viewMode === "mobile");
+  document.body.classList.toggle("vw-m", viewMode === "mobile"); if (window.pzFit) pzFit();
   $("viewLbl").textContent = VIEWS[viewMode];
   drawer = false; applySide();
 }
