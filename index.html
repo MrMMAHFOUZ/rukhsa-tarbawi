@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612100918"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612100925"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -793,10 +793,14 @@ a.g-sect{text-decoration:none}
   .px-fx{opacity:.45}
   .g-card{padding:0 16px 16px}.g-card h2{margin:0 -16px 16px}
 }
+/* computer screens: the home page is scaled (--uig) to fit the screen height and spans the screen width */
+@media (min-width:1024px) and (min-height:560px){
+  .px{zoom:var(--uig,1);min-height:calc(100% / var(--uig,1))}
+  .px-hero,.px-portals{max-width:calc((100vw - 120px) / var(--uig,1))}.px-bar{max-width:calc((100vw - 180px) / var(--uig,1))}
+}
 /* wide desktop screens: the whole interface is scaled up to fill the screen (--ui is set by the fit script; 1 = no change) */
 @media (min-width:1440px){
-  .px,.tb,.wrap{zoom:var(--ui,1)}
-  .px{min-height:calc(100% / var(--ui,1))}
+  .tb,.wrap{zoom:var(--ui,1)}
   .grid{max-height:calc(56vh / var(--ui,1))}
   .pn .grid{max-height:calc(76vh / var(--ui,1))}
   .co-sum{max-height:calc(62vh / var(--ui,1))}
@@ -881,14 +885,29 @@ a.g-sect{text-decoration:none}
  <div class="p-modal" id="pModal" hidden><div class="g-card"><button class="p-x" id="pX" aria-label="إغلاق">×</button><div id="gCard"></div></div></div>
 </div>
 <script>
-/* fit the interface to wide screens: scale relative to a 1366×760 layout, at most 1.6× (never on the «جوال» view) */
+/* fit the interface to wide screens: scale with the screen width (at most 1.6×, never on the «جوال» view);
+   the home page (--uig) is also kept short enough to fit the screen height without scrolling */
 (function () {
-  const fit = () => { const w = innerWidth, h = innerHeight, m = document.body && document.body.classList.contains("vw-m");
-    const z = m || w < 1440 ? 1 : Math.max(1, Math.min(1.6, w / 1366, h / 760));
-    document.documentElement.style.setProperty("--ui", z.toFixed(3)) };
-  addEventListener("resize", fit); window.pzFit = fit; fit();
-})();
-</script>
+  const root = document.documentElement.style;
+  const fit = () => {
+    const w = innerWidth, h = innerHeight, m = document.body && document.body.classList.contains("vw-m");
+    const z = m || w < 1440 ? 1 : Math.max(1, Math.min(1.6, w / 1366));
+    root.setProperty("--ui", z.toFixed(3));
+    let zg = z; const px = document.querySelector(".px"), home = document.getElementById("pHome");
+    if (!m && w >= 1024 && h >= 560 && px && home && !home.hidden && px.offsetParent !== null) {
+      for (let i = 0; i < 3; i++) {   // the page's height changes a little with its width, so settle in a few steps
+        root.setProperty("--uig", zg.toFixed(3)); px.style.minHeight = "0";
+        const bar = px.querySelector(".px-bar"), top = px.getBoundingClientRect().top;   // fit down to the bottom bar (the small footer may scroll)
+        const nat = ((bar ? bar.getBoundingClientRect().bottom + 14 * zg : px.getBoundingClientRect().bottom) - top) / zg; px.style.minHeight = "";
+        if (nat > 0) zg = Math.max(0.72, Math.min(z, (h - 2) / nat));
+      }
+    }
+    root.setProperty("--uig", zg.toFixed(3));
+  };
+  addEventListener("resize", fit); addEventListener("load", fit); window.pzFit = fit; fit();
+  const home = document.getElementById("pHome"), gate = document.getElementById("gate");
+  if (window.MutationObserver) { const mo = new MutationObserver(() => fit()); if (home) mo.observe(home, { attributes: true, attributeFilter: ["hidden"] }); if (gate) mo.observe(gate, { attributes: true, attributeFilter: ["hidden", "class", "style"] }) }
+})();</script>
 <script>
 /* ---------- welcome screen: accounts kept on this device (name + password), each with its own progress ---------- */
 const ACC_LIST = "rm_profiles", ACC_CUR = "rm_profile", ACC_IN = "rm_entered";
