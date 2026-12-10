@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612101136"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612101318"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -806,6 +806,48 @@ a.g-sect{text-decoration:none}
   .pn .grid{max-height:calc(76vh / var(--ui,1))}
   .co-sum{max-height:calc(62vh / var(--ui,1))}
 }
+/* «⚔️ التحديات» (challenges page inside the gate + the bell) */
+#toast{z-index:1000}   /* messages show above the home page and the portals too */
+.pp-ch{margin-top:12px}
+.ch-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.ch-tab{border:1px solid rgba(226,176,69,.45);background:#15120c;color:#f3ead6;border-radius:999px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.ch-tab.on{background:linear-gradient(180deg,#F8D88A,#D9A23A);color:#1a1408;border-color:transparent}
+.ch-body{display:grid;gap:12px}
+.ch-card{border:1px solid rgba(226,176,69,.45);border-radius:16px;padding:16px;background:linear-gradient(180deg,#1d1912,#100e0b);color:#f3ead6;display:grid;gap:10px}
+.ch-card.hot{border-color:#F8D88A;box-shadow:0 0 0 1px rgba(248,216,138,.3),0 8px 24px rgba(226,176,69,.12)}
+.ch-h{display:flex;gap:12px;align-items:center}.ch-h .ic{font-size:1.7rem;flex:none}.ch-h>span:last-child{display:grid;gap:2px}.ch-h b{font-size:1.08rem}.ch-h small{color:#cbbb98}
+.ch-meta{display:flex;flex-wrap:wrap;gap:6px}.ch-meta span{background:#15120c;border:1px solid rgba(226,176,69,.3);border-radius:999px;padding:4px 10px;font-size:.82rem;color:#e8dcc0}
+.ch-msg{margin:0;color:#e8dcc0;background:rgba(226,176,69,.08);border-radius:10px;padding:8px 10px}
+.ch-done{color:#8fd19e;font-weight:700;align-self:center;flex:1}
+.ch-del{flex:0 0 auto!important;min-width:0!important}
+.ch-prog{display:grid;gap:4px}.ch-prog small{color:#cbbb98}
+.ch-empty{text-align:center;color:#cbbb98;line-height:2.1;padding:22px;border:1px dashed rgba(226,176,69,.4);border-radius:16px}
+.ch-empty .st-b{margin-top:8px;max-width:260px}
+.ch-none,.ch-note{color:#cbbb98;margin:0;font-size:.9rem;line-height:1.8}
+.ch-err{color:#f0a18f;margin:0;min-height:1.2em;font-weight:700}
+.ch-form .fld{display:grid;gap:6px}.ch-form label{font-weight:700;color:#F8D88A}
+.ch-form input,.ch-form select{width:100%;box-sizing:border-box;background:#0d0b08;color:#f3ead6;border:1px solid rgba(226,176,69,.45);border-radius:10px;padding:10px 12px;font:inherit}
+.ch-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ch-sel{display:flex;flex-wrap:wrap;gap:6px;min-height:30px;align-items:center}
+.ch-chip{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#F8D88A,#D9A23A);color:#1a1408;border-radius:999px;padding:4px 6px 4px 12px;font-weight:700;font-size:.88rem}
+.ch-chip button{border:0;background:rgba(0,0,0,.15);color:#1a1408;border-radius:50%;width:22px;height:22px;cursor:pointer;font-weight:800;line-height:1}
+.ch-code{display:flex;gap:8px}.ch-code input{flex:1;text-transform:uppercase;letter-spacing:.2em}.ch-code .st-b{flex:0 0 auto}
+.ch-dir{display:flex;flex-wrap:wrap;gap:8px;max-height:230px;overflow:auto;padding:2px}
+.ch-u{border:1px solid rgba(226,176,69,.4);background:#15120c;color:#f3ead6;border-radius:12px;padding:8px 12px;font:inherit;cursor:pointer}
+.ch-u.on{background:rgba(226,176,69,.25);border-color:#F8D88A;font-weight:700}
+.ch-rank{display:grid;gap:6px}
+.ch-row{display:grid;grid-template-columns:44px 1fr auto auto;gap:10px;align-items:center;background:#15120c;border:1px solid rgba(226,176,69,.25);border-radius:12px;padding:8px 12px}
+.ch-row.me{border-color:#F8D88A;background:rgba(226,176,69,.12)}
+.ch-pos{font-size:1.3rem;text-align:center;font-weight:800}.ch-sc{font-weight:800;color:#F8D88A}.ch-tm{color:#cbbb98;font-size:.85rem}
+.ch-mycode{font-size:2rem;font-weight:800;letter-spacing:.3em;text-align:center;color:#F8D88A;background:#0d0b08;border:1px dashed rgba(226,176,69,.6);border-radius:12px;padding:10px}
+.ch-tg{display:flex;gap:10px;align-items:flex-start;cursor:pointer}.ch-tg input{width:20px;height:20px;margin-top:3px;accent-color:#D9A23A;flex:none}.ch-tg span{display:grid;gap:2px}.ch-tg small{color:#cbbb98}
+.ch-bell{display:grid;gap:6px;margin:0 0 12px;text-align:start}
+.ch-bh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ch-mute{border:1px solid rgba(226,176,69,.45);background:#15120c;color:#f3ead6;border-radius:999px;padding:4px 10px;font:inherit;font-size:.8rem;cursor:pointer}
+.ch-ni{display:grid;gap:2px;text-align:start;border:1px solid rgba(226,176,69,.3);background:#15120c;color:#f3ead6;border-radius:12px;padding:8px 10px;font:inherit;cursor:pointer}
+.ch-ni.new{border-color:#F8D88A;box-shadow:0 0 0 1px rgba(248,216,138,.35)}
+.ch-ni small{color:#a99d84;font-size:.75rem}
+@media (max-width:600px){.ch-2{grid-template-columns:1fr}.ch-row{grid-template-columns:36px 1fr auto}.ch-tm{grid-column:2/4}.ch-code{flex-wrap:wrap}}
 </style>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Panther – منصة تعليمية متكاملة" hidden>
@@ -942,6 +984,25 @@ if (PZ_FB) {
 // may this account open a portal / a track? (the server rules enforce the same split on the questions themselves)
 function pzCan(p) { if (!PZ_FB || !PROFILE) return true; const a = PROFILE.portal || "all"; return a === "all" || a === p }
 function pzTrackOk(id) { return pzCan(/^stu/.test(id) ? "stu" : "teach") }
+function chCode() { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s }
+function chId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8) }
+// notifications: a soft two-note chime made in the browser (no sound file); «pz_mute» = muted by the member
+window.pzMuted = () => { try { return localStorage.getItem("pz_mute") === "1" } catch (e) { return false } };
+window.pzDing = force => {
+  if (!force && window.pzMuted()) return;
+  try {
+    const A = window.__pzAC || (window.__pzAC = new (window.AudioContext || window.webkitAudioContext)());
+    if (A.state === "suspended") A.resume();
+    const t = A.currentTime + 0.02;
+    [[784, 0], [1175, 0.13]].forEach(([f, d]) => {
+      const o = A.createOscillator(), g = A.createGain(); o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(0.09, t + d + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.45);
+      o.connect(g); g.connect(A.destination); o.start(t + d); o.stop(t + d + 0.5);
+    });
+  } catch (e) {}
+};
+// browsers play sound only after the visitor has touched the page once: wake the sound up on the first touch / click
+document.addEventListener("pointerdown", () => { try { const A = window.__pzAC || (window.__pzAC = new (window.AudioContext || window.webkitAudioContext)()); if (A.state === "suspended") A.resume() } catch (e) {} }, { once: true, capture: true });
 const PZC = (() => {
   if (!PZ_FB) return null;
   const FS = "https://firestore.googleapis.com/v1/projects/" + PZ_FB.projectId + "/databases/(default)/documents/";
@@ -981,8 +1042,10 @@ const PZC = (() => {
     const mask = Object.keys(obj).map(k => "updateMask.fieldPaths=" + encodeURIComponent(k)).join("&");
     return call(FS + path + "?" + mask, { method: "PATCH", headers: await auth({ "Content-Type": "application/json" }), body: JSON.stringify({ fields: enc(obj) }) });
   }
-  const enc = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === "boolean" ? { booleanValue: v } : typeof v === "number" ? { integerValue: String(v) } : { stringValue: String(v) }]));
-  const str = d => d && d.fields ? Object.fromEntries(Object.entries(d.fields).map(([k, v]) => [k, v.stringValue != null ? v.stringValue : v.integerValue != null ? +v.integerValue : v.booleanValue != null ? v.booleanValue : v.timestampValue != null ? Date.parse(v.timestampValue) : null])) : null;
+  const encV = v => Array.isArray(v) ? { arrayValue: { values: v.map(encV) } } : typeof v === "boolean" ? { booleanValue: v } : typeof v === "number" ? { integerValue: String(v) } : { stringValue: String(v) };
+  const enc = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, encV(v)]));
+  const dec = v => v.stringValue != null ? v.stringValue : v.integerValue != null ? +v.integerValue : v.booleanValue != null ? v.booleanValue : v.timestampValue != null ? Date.parse(v.timestampValue) : v.doubleValue != null ? v.doubleValue : v.arrayValue ? (v.arrayValue.values || []).map(dec) : null;
+  const str = d => d && d.fields ? Object.fromEntries(Object.entries(d.fields).map(([k, v]) => [k, dec(v)])) : null;
   async function list(col) {
     let out = [], pt = "";
     do {
@@ -1046,6 +1109,33 @@ const PZC = (() => {
         return (j || []).filter(x => x.document).map(x => str(x.document));
       }
     },
+    // challenges between members: chdir (opt-in name list), chcode (personal codes), chal/{id} + chal/{id}/res/{uid}
+    ch: (() => {
+      const nm = () => PZ.name || "", pt = () => PZ.portal || "all";
+      const del = async path => call(FS + path, { method: "DELETE", headers: await auth() });
+      async function q(col, field, op, val) {
+        const j = await call(FS.slice(0, -1) + ":runQuery", { method: "POST", headers: await auth({ "Content-Type": "application/json" }),
+          body: JSON.stringify({ structuredQuery: { from: [{ collectionId: col }], where: { fieldFilter: { field: { fieldPath: field }, op, value: { stringValue: val } } }, limit: 100 } }) });
+        return (j || []).filter(x => x.document).map(x => Object.assign({ id: x.document.name.split("/").pop() }, str(x.document)));
+      }
+      return {
+        dirList: () => list("chdir"),
+        dirMine: async () => str(await get("chdir/" + PZ.uid)),
+        dirSet: (on, code) => on ? put("chdir/" + PZ.uid, { uid: PZ.uid, name: nm(), p: pt(), code, t: Date.now() }) : del("chdir/" + PZ.uid),
+        async myCode() {
+          const mine = await q("chcode", "uid", "EQUAL", PZ.uid); if (mine.length) return mine[0].id;
+          for (let i = 0; i < 6; i++) { const c = chCode(); try { await put("chcode/" + c, { uid: PZ.uid, name: nm(), p: pt(), t: Date.now() }); return c } catch (e) { if (e.status !== 403) throw e } }
+          throw fail("CODE", "تعذّر إنشاء الرمز، حاول مرة أخرى");
+        },
+        byCode: async c => str(await get("chcode/" + c)),
+        async create(o) { const id = chId(); await put("chal/" + id, Object.assign({}, o, { from: PZ.uid, fromName: nm() })); return id },
+        inbox: () => q("chal", "to", "ARRAY_CONTAINS", PZ.uid),
+        sent: () => q("chal", "from", "EQUAL", PZ.uid),
+        results: id => list("chal/" + id + "/res"),
+        submit: (id, o) => put("chal/" + id + "/res/" + PZ.uid, Object.assign({}, o, { uid: PZ.uid, name: nm() })),
+        remove: id => del("chal/" + id)
+      };
+    })(),
     async saveProgress(s) { return put("progress/" + PZ.uid, { s, t: Date.now() }) },
     // home-page info anyone may read (no sign-in): subscriber count, contacts, announcement
     async pub() { try { return str(await call(FS + "public/site?key=" + PZ_FB.apiKey, {})) } catch (e) { return null } },
@@ -1189,6 +1279,12 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
         '</small></span><span class="pp-go">' + (dg ? "مهمة اليوم ‹" : "ابدأ ‹") + '</span></button>';
     } catch (x) { return "" }
   }
+  // «⚔️ التحديات»: challenges between members (the page itself is drawn by the app: window.pzChal)
+  function chalCard() {
+    if (!window.pzChal || !PROFILE) return "";
+    const n = window.pzChal.pending();
+    return '<button class="pp-coach pp-ch" data-pa="chal"><span class="ic">⚔️</span><span class="pp-ct"><b>التحديات</b><small>تحدَّ زملاءك في المنصة بأسئلة تختارها، وتنافسوا على لوحة الترتيب</small></span><span class="pp-go">' + (n ? n + " دعوة بانتظارك ‹" : "افتح ‹") + '</span></button>';
+  }
   function portalView(p) {
     const P = PP[p], ids = P.ids(), all = progOf(ids);
     try { sessionStorage.setItem("pz_portal", p) } catch (x) {}
@@ -1213,7 +1309,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       '<div class="pp-ring"><svg viewBox="0 0 120 120"><defs><linearGradient id="ppg"><stop offset="0" stop-color="#F8D88A"/><stop offset="1" stop-color="#D9A23A"/></linearGradient></defs><circle cx="60" cy="60" r="52" fill="none" stroke="#2a241a" stroke-width="10"/>' +
       '<circle cx="60" cy="60" r="52" fill="none" stroke="url(#ppg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - pc / 100)).toFixed(1) + '"/></svg><div><b>' + pc + '٪</b><small>نسبة الإنجاز</small></div></div>' +
       '<div class="pp-img ' + P.img + '" aria-hidden="true"></div></div>' +
-      coachCard(P.home) +
+      coachCard(P.home) + chalCard() +
       '<h2 class="px-title">الاختبارات</h2><div class="pp-grid' + (p === "stu" ? " sm" : "") + '">' + tests + '</div>' +
       '<h2 class="px-title">أدوات المراجعة</h2><div class="pp-grid sm">' + tools + '</div><p class="pp-msg" id="ppMsg"></p></section>';
     g("pHome").hidden = true; g("pPortal").hidden = false; closeM(); gate.scrollTo(0, 0);
@@ -1227,6 +1323,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   function restorePortal() {
     let pp = null; try { pp = sessionStorage.getItem("pz_portal") } catch (x) {}
     if (pp === "step" && PROFILE && pzCan("stu") && (!PZ_FB || window.PZ_APP) && typeof Q !== "undefined") return stepView();
+    if (pp === "chal" && PROFILE && (!PZ_FB || window.PZ_APP) && typeof Q !== "undefined" && window.pzChal) return window.pzChal.view();
     if (pp && PP[pp] && PROFILE && pzCan(pp) && (!PZ_FB || window.PZ_APP) && typeof Q !== "undefined") portalView(pp);
   }
   function ppAct(p, a) {
@@ -1239,6 +1336,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     if (a === "sim" || a === "simen") return enter(a === "simen" ? "stuen" : "edu", "sim");
     if (a === "stats") return enter(PP[p].home, "stats");
     if (a === "coach") return enter(PP[p].home, "coach");
+    if (a === "chal") return window.pzChal ? window.pzChal.view("in", p) : null;
     const set = { r: MIS, fl: FLAG, fv: FAV }[a], ids = PP[p].ids();
     const k = Q.findIndex((q, k) => q.q && ids.includes(q.tr) && set.has(k));
     if (k < 0) return msg({ r: "لا توجد أخطاء هنا بعد. أحسنت! 👏", fl: "لم تعلّم أي سؤال للمراجعة بعد. استخدم زر «⚑ مراجعة لاحقًا» أثناء الحل.", fv: "لم تحفظ أي سؤال في المفضلة بعد. استخدم زر «☆ حفظ للمفضلة» أثناء الحل." }[a]);
@@ -1257,15 +1355,19 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     const p = await PZC.pub(); if (!p) return;
     PUB = p; pubCount(p.n || 0);
     let seen = 0; try { seen = +(localStorage.getItem("pz_news_seen") || 0) } catch (x) {}
-    g("pDot").hidden = !(p.news && (p.newsAt || 0) > seen);
+    g("pDot").hidden = !((p.news && (p.newsAt || 0) > seen) || (window.pzChal && window.pzChal.newN() > 0) || (window.pzWeeklyNew && window.pzWeeklyNew()));
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden && !gate.hidden) loadPub() });
   function bellView() {
     const p = PUB || {}, wr = window.pzWeekly ? window.pzWeekly() : "";
     if (window.pzWeeklySeen) window.pzWeeklySeen();
-    card.innerHTML = '<h2>🔔 الإشعارات</h2>' + wr + (p.news
+    const ch = window.pzChal ? window.pzChal.bellHtml() : "";
+    if (window.pzChal) window.pzChal.bellSeen();
+    card.innerHTML = '<h2>🔔 الإشعارات</h2>' + ch + wr + (p.news
       ? '<div class="g-news">' + esc(p.news) + (p.newsAt ? '<small>' + new Date(p.newsAt).toLocaleDateString("ar-SA-u-ca-gregory", { day: "numeric", month: "long", year: "numeric" }) + '</small>' : "") + '</div>'
-      : '<p class="g-note" style="text-align:center;font-size:.95rem;margin:4px 0 6px">لا توجد إشعارات جديدة. تُضاف الأسئلة والأقسام الجديدة باستمرار، فتابعنا.</p>');
+      : (window.pzChal && window.pzChal.count() ? "" : '<p class="g-note" style="text-align:center;font-size:.95rem;margin:4px 0 6px">لا توجد إشعارات جديدة. تُضاف الأسئلة والأقسام الجديدة باستمرار، فتابعنا.</p>'));
+    card.querySelectorAll("[data-chgo]").forEach(b => b.onclick = () => window.pzChal.view(b.dataset.chgo));
+    card.querySelectorAll("[data-chmute]").forEach(b => b.onclick = () => { try { localStorage.setItem("pz_mute", window.pzMuted() ? "0" : "1") } catch (x) {} if (!window.pzMuted()) window.pzDing(true); bellView() });
     openM(); try { localStorage.setItem("pz_news_seen", String(p.newsAt || 0)) } catch (x) {} g("pDot").hidden = true;
   }
   function contactView() {
@@ -1578,10 +1680,12 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     if (!g("pPortal").hidden) homePage();
   });
   window.pzBack = () => { if (history.state && history.state.pz === "app") history.back(); else showGate() };
+  window.pzPortalView = p => portalView(p); window.pzEnter = (id, how) => enter(id, how); window.pzCloseM = () => closeM(); window.pzNav = st => navPush(st);
   function show() {
     gate.hidden = false; document.body.classList.add("gated"); paintHome();
     if (!pubLoaded) { pubLoaded = true; loadPub() }
     if (window.pzWeeklyNew && window.pzWeeklyNew()) g("pDot").hidden = false;   // a new weekly report waits in the bell
+    if (window.pzChal) { if (window.pzChal.newN() > 0) g("pDot").hidden = false; window.pzChal.poll() }
     restorePortal();
   }
   function hide() { gate.hidden = true; document.body.classList.remove("gated"); window.scrollTo(0, 0) }
@@ -2368,7 +2472,8 @@ setInterval(() => {
     if (s.dur && s.el >= s.dur) { closeModal(); toast("انتهى الوقت، وتم تسليم الاختبار تلقائيًا"); submitSim(); return }
   } else if (view === "run" && S.co && S.co.runs && S.co.runs[S.co.cur] && !S.co.runs[S.co.cur].done) {
     const r = S.co.runs[S.co.cur]; r.el = (r.el || 0) + 1;
-    if (r.kind === "wk") { const pl = $("mn").querySelector(".prog .pl span:last-child"); if (pl) pl.textContent = pl.textContent.replace(/الوقت [\d:]+/, "الوقت " + fmt(r.el)) }
+    if (r.kind === "wk" || r.kind === "ch") { const pl = $("mn").querySelector(".prog .pl span:last-child"); if (pl) pl.textContent = pl.textContent.replace(/الوقت [\d:]+/, "الوقت " + fmt(r.el)) }
+    if (r.kind === "ch" && r.lim && r.el >= r.lim * 60) { coFinish(r); persist(true); render(); toast("⏱ انتهى وقت التحدي، وأُرسلت نتيجتك") }
   } else if (S.mode === "prac" && view === "q") {
     const k = S.p.i; S.p.t[k] = (S.p.t[k] || 0) + 1;
   } else return;
@@ -3701,8 +3806,8 @@ function renderRun() {
   if (r.done || r.i >= r.qs.length) return renderRunEnd(r);
   const k = r.qs[r.i], q = Q[k], a = r.A[r.i], shown = a !== null && a !== undefined;
   const done = r.A.filter(x => x !== null && x !== undefined).length, ok = r.qs.filter((x, i) => r.A[i] === Q[x].a).length;
-  let h = '<div class="vh"><h2>' + esc(r.title) + '</h2><button class="btn" id="cBack">→ مدربي</button></div>' +
-    '<div class="prog"><div class="pg"><i style="width:' + pct(done, r.qs.length) + '%"></i></div><div class="pl"><span>السؤال ' + (r.i + 1) + ' من ' + r.qs.length + '</span><span>صحيحة: ' + ok + (r.kind === "wk" ? " · الوقت " + fmt(r.el) : "") + '</span></div></div>' +
+  let h = '<div class="vh"><h2>' + esc(r.title) + '</h2><button class="btn" id="cBack">' + (r.kind === "ch" ? "→ التحديات" : "→ مدربي") + '</button></div>' +
+    '<div class="prog"><div class="pg"><i style="width:' + pct(done, r.qs.length) + '%"></i></div><div class="pl"><span>السؤال ' + (r.i + 1) + ' من ' + r.qs.length + '</span><span>صحيحة: ' + ok + (r.kind === "wk" || r.kind === "ch" ? " · الوقت " + fmt(r.el) + (r.lim ? " من " + fmt(r.lim * 60) : "") : "") + '</span></div></div>' +
     '<div class="qbox"><div class="chips"><span class="chip src">' + esc(q.s) + '</span>' + (c.srs[k] ? '<span class="chip">🔁 مراجعة</span>' : "") + '</div><div class="qt" dir="auto">' + esc(q.q) + "</div>" + qTable(q.t) + qAudio(k, shown) + "</div>";
   h += '<div class="opts" role="radiogroup">' + q.o.map((o, i) => {
     let cl = "", mk = L[i] || i + 1, tag = "";
@@ -3720,10 +3825,10 @@ function renderRun() {
     coAnswered(k, ch === q.a, true); persist(true); render();
     const fb = $("mn").querySelector(".fb"); if (fb) fb.scrollIntoView({ block: "nearest" });
   });
-  $("cBack").onclick = () => { view = "coach"; render() };
+  $("cBack").onclick = () => { if (r.kind === "ch") return chView("in"); view = "coach"; render() };
   if ($("cNext")) $("cNext").onclick = () => { r.i++; if (r.i >= r.qs.length) coFinish(r); persist(true); render(); window.scrollTo(0, 0) };
   if ($("cStory")) $("cStory").onclick = () => { const b = $("stBox"); b.hidden = !b.hidden; if (!b.hidden) b.scrollIntoView({ block: "nearest" }) };
-  $("cStop").onclick = () => { if (!done) { view = "coach"; return render() } coFinish(r); persist(true); render() };
+  $("cStop").onclick = () => { if (!done) { if (r.kind === "ch") return chView("in"); view = "coach"; return render() } coFinish(r); persist(true); render() };
   paint();
 }
 function coFinish(r) {
@@ -3731,6 +3836,7 @@ function coFinish(r) {
   const c = CO(), n = r.A.filter(x => x !== null && x !== undefined).length, ok = r.qs.filter((x, i) => r.A[i] === Q[x].a).length;
   if (r.kind === "plan" && n >= r.qs.length && c.planD !== r.d) { c.planN++; c.planD = r.d }
   if (r.kind === "diag") c.diag[r.tr] = { at: Date.now(), c: ok, n };
+  if (r.kind === "ch") chSubmit(r);
   if (r.kind === "wk" && n) {
     const id = r.tr + "-" + r.w; c.wk[id] = { c: ok, n: r.qs.length, el: Math.round(r.el) };
     if (c.alias && PZC && PZ && PZC.board) PZC.board.submit(id, c.alias, ok, r.qs.length, Math.round(r.el)).then(() => { c.wk[id].sent = 1; persist(true) }).catch(() => {});
@@ -3738,15 +3844,16 @@ function coFinish(r) {
   coBadges();
 }
 function renderRunEnd(r) {
-  const n = r.A.filter(x => x !== null && x !== undefined).length, ok = r.qs.filter((x, i) => r.A[i] === Q[x].a).length, p = pct(ok, n);
+  const n = r.kind === "ch" ? (r.n || r.qs.length) : r.A.filter(x => x !== null && x !== undefined).length, ok = r.qs.filter((x, i) => r.A[i] === Q[x].a).length, p = pct(ok, n);   // a challenge counts every question
   const dom = {}; r.qs.forEach((k, i) => { if (r.A[i] === null || r.A[i] === undefined) return; const s = coShort(Q[k].s); dom[s] = dom[s] || [0, 0]; dom[s][1]++; if (r.A[i] === Q[k].a) dom[s][0]++ });
   const wr = r.qs.filter((k, i) => r.A[i] !== null && r.A[i] !== undefined && r.A[i] !== Q[k].a);
-  const msg = r.kind === "diag" ? "صار مدربك يعرف مستواك في كل معيار، وستُبنى مهمتك اليومية على نقاط ضعفك." : r.kind === "plan" ? "أحسنت! أنجزت مهمة اليوم. عُد غدًا لمهمة جديدة وحافظ على سلسلتك 🔥" : r.kind === "rev" ? "الأسئلة التي أجبتها صحيحة ستعود لك بعد مدة أطول، والخاطئة تعود غدًا." : r.kind === "wk" ? "نتيجتك محفوظة. تحدٍّ جديد يبدأ كل أحد." : "";
-  $("mn").innerHTML = '<div class="vh"><h2>' + esc(r.title) + ' · النتيجة</h2><button class="btn" id="cBack">→ مدربي</button></div>' +
+  const msg = r.kind === "diag" ? "صار مدربك يعرف مستواك في كل معيار، وستُبنى مهمتك اليومية على نقاط ضعفك." : r.kind === "plan" ? "أحسنت! أنجزت مهمة اليوم. عُد غدًا لمهمة جديدة وحافظ على سلسلتك 🔥" : r.kind === "rev" ? "الأسئلة التي أجبتها صحيحة ستعود لك بعد مدة أطول، والخاطئة تعود غدًا." : r.kind === "wk" ? "نتيجتك محفوظة. تحدٍّ جديد يبدأ كل أحد." : r.kind === "ch" ? "أُرسلت نتيجتك إلى لوحة ترتيب التحدي، وتصل زملاءك في الإشعارات. شاهد ترتيبك الآن!" : "";
+  $("mn").innerHTML = '<div class="vh"><h2>' + esc(r.title) + ' · النتيجة</h2><button class="btn" id="cBack">' + (r.kind === "ch" ? "→ التحديات" : "→ مدربي") + '</button></div>' +
     '<div style="text-align:center;padding:8px 0 14px"><div class="big">' + ok + " / " + n + '</div><div>' + p + "٪" + (r.kind === "wk" ? " · الوقت " + fmt(r.el) : "") + '</div><p class="note">' + msg + "</p></div>" +
     '<div class="sec-t">حسب المعيار</div>' + bars(dom) + lst("أسئلة أخطأت فيها (ستعود لك في المراجعة الذكية)", wr, "×") +
-    '<div class="act"><button class="btn pri" id="cHome">العودة إلى مدربي</button>' + (r.kind === "wk" ? '<button class="btn" id="cBoard">🏆 لوحة الترتيب</button>' : "") + "</div>";
-  $("cBack").onclick = $("cHome").onclick = () => { view = "coach"; render() };
+    '<div class="act">' + (r.kind === "ch" ? '<button class="btn pri" id="cChB">🏆 ترتيب التحدي</button><button class="btn" id="cHome">العودة إلى التحديات</button>' : '<button class="btn pri" id="cHome">العودة إلى مدربي</button>') + (r.kind === "wk" ? '<button class="btn" id="cBoard">🏆 لوحة الترتيب</button>' : "") + "</div>";
+  $("cBack").onclick = $("cHome").onclick = () => { if (r.kind === "ch") return chView("in"); view = "coach"; render() };
+  if ($("cChB")) $("cChB").onclick = () => { chBid = r.id; chView("board") };
   if ($("cBoard")) $("cBoard").onclick = coBoard;
   $("mn").querySelectorAll(".rw").forEach(b => b.onclick = () => { S.mode = "prac"; S.p.sect = "all"; $("sect").value = "all"; view = "q"; go(+b.dataset.k) });
   paint();
@@ -3854,6 +3961,283 @@ function coTour() {
   show();
 }
 
+/* ---------- «⚔️ التحديات»: a member picks questions and invites other members; everyone answers the same questions
+   and sees one leaderboard. Invites and results reach the members in the bell 🔔 with a soft sound (can be muted). ---------- */
+const CH = (PZC && PZC.ch) ? PZC.ch : (() => {
+  // local accounts (offline copy / private preview): the challenges are kept on this device, so its accounts can challenge each other
+  const KEY = "pz_ch_db", me = () => PROFILE || { id: "?", name: "" };
+  const D = () => { let d = {}; try { d = JSON.parse(localStorage.getItem(KEY) || "{}") || {} } catch (e) {} ["dir", "codes", "chal", "res"].forEach(k => d[k] = d[k] || {}); return d };
+  const save = d => { try { localStorage.setItem(KEY, JSON.stringify(d)) } catch (e) {} };
+  return {
+    async dirList() { return Object.values(D().dir) },
+    async dirMine() { return D().dir[me().id] || null },
+    async dirSet(on, code) { const d = D(); if (on) d.dir[me().id] = { uid: me().id, name: me().name, p: "all", code, t: Date.now() }; else delete d.dir[me().id]; save(d) },
+    async myCode() { const d = D(); let c = Object.keys(d.codes).find(k => d.codes[k].uid === me().id); if (!c) { do c = chCode(); while (d.codes[c]); d.codes[c] = { uid: me().id, name: me().name, p: "all", t: Date.now() }; save(d) } return c },
+    async byCode(c) { return D().codes[c] || null },
+    async create(o) { const d = D(), id = chId(); d.chal[id] = Object.assign({}, o, { id, from: me().id, fromName: me().name }); save(d); return id },
+    async inbox() { return Object.values(D().chal).filter(x => x.to.includes(me().id)) },
+    async sent() { return Object.values(D().chal).filter(x => x.from === me().id) },
+    async results(id) { return Object.values(D().res[id] || {}) },
+    async submit(id, o) { const d = D(); d.res[id] = d.res[id] || {}; if (d.res[id][me().id]) throw Object.assign(new Error("done"), { code: "PERMISSION_DENIED" }); d.res[id][me().id] = Object.assign({}, o, { uid: me().id, name: me().name }); save(d) },
+    async remove(id) { const d = D(); delete d.chal[id]; delete d.res[id]; save(d) }
+  };
+})();
+const CHS = { inbox: [], sent: [], res: {}, dir: null, at: 0, busy: null };
+const CH_DAYS = 14;                                   // a challenge stays open two weeks
+let chTab = "in", chP = null, chF = null, chBid = null;
+const chUid = () => PROFILE ? PROFILE.id : "";
+const chMyName = () => PZ_FB ? (PZ && PZ.name || "") : (PROFILE ? PROFILE.name : "");
+const chLive = x => x && Array.isArray(x.to) && Array.isArray(x.qs) && Date.now() - (x.t || 0) < CH_DAYS * 864e5;
+const chMine = id => { const c = CO(); return c.chd && c.chd[id] };
+const chTrName = id => id === "edu" ? "الاختبار التربوي" : SPECS[id] ? SPECS[id].name : id;
+const chPortalOk = (p, tr) => !p || p === "all" || (p === "stu") === !!(SPECS[tr] && SPECS[tr].stu);
+const chAgo = t => { const m = Math.max(0, Math.round((Date.now() - t) / 60000)); return m < 1 ? "الآن" : m < 60 ? "قبل " + m + " دقيقة" : m < 1440 ? "قبل " + Math.round(m / 60) + " ساعة" : "قبل " + Math.round(m / 1440) + " يوم" };
+const chSeenK = () => "pz_ch_seen_" + chUid();
+const chSeen = () => { try { return JSON.parse(localStorage.getItem(chSeenK()) || "{}") } catch (e) { return {} } };
+const chSeenSet = s => { try { localStorage.setItem(chSeenK(), JSON.stringify(s)) } catch (e) {} };
+// question numbers saved before a built-in question was removed are shifted, like saved answers
+function chShift(qs, dv) { let a = qs.slice(); for (let i = dv || 0; i < DEL.length; i++) { const d = DEL[i]; a = a.filter(k => k !== d).map(k => k > d ? k - 1 : k) } return a }
+async function chPoll(force) {
+  if (!PROFILE) return;
+  if (CHS.busy) return CHS.busy;
+  if (!force && Date.now() - CHS.at < 45000) return;
+  CHS.busy = (async () => {
+    try {
+      const [inb, snt] = await Promise.all([CH.inbox(), CH.sent()]);
+      CHS.inbox = inb.filter(chLive).sort((a, b) => b.t - a.t); CHS.sent = snt.filter(chLive).sort((a, b) => b.t - a.t);
+      const want = CHS.sent.slice(0, 8), rs = await Promise.all(want.map(x => CH.results(x.id).catch(() => null)));
+      want.forEach((x, i) => { if (rs[i]) CHS.res[x.id] = rs[i] });
+      CHS.at = Date.now(); chNotify();
+    } catch (e) {} finally { CHS.busy = null }
+  })();
+  return CHS.busy;
+}
+// what the bell shows: invitations not answered yet, and who finished my challenges
+function chNews() {
+  const s = chSeen(), out = [];
+  CHS.inbox.forEach(x => { if (!chMine(x.id)) out.push({ kind: "in", x, isNew: !(s.i || {})[x.id] }) });
+  CHS.sent.forEach(x => { const r = (CHS.res[x.id] || []).filter(y => y.uid !== chUid()); if (r.length) out.push({ kind: "res", x, r, isNew: r.length > ((s.r || {})[x.id] || 0) }) });
+  return out;
+}
+const chNewN = () => chNews().filter(n => n.isNew).length;
+function chNotify() {
+  const fresh = chNews().filter(n => n.isNew), s = chSeen(), sig = fresh.map(n => n.kind + n.x.id + (n.r ? n.r.length : "")).join(",");
+  const dot = document.getElementById("pDot"); if (dot && fresh.length) dot.hidden = false;
+  if (fresh.length && sig !== s.rang) {
+    s.rang = sig; chSeenSet(s); window.pzDing && window.pzDing();
+    const f = fresh[0]; toast(f.kind === "in" ? "⚔️ وصلك تحدٍّ جديد من " + (f.x.fromName || "عضو") + " · افتح الإشعارات 🔔" : "🏆 نتيجة جديدة في تحديك «" + f.x.title + "»: " + (f.r[f.r.length - 1].name || "عضو") + " " + f.r[f.r.length - 1].c + " / " + f.r[f.r.length - 1].n);
+  }
+  const pp = document.getElementById("pPortal"), gate = document.getElementById("gate");
+  if (pp && !pp.hidden && gate && !gate.hidden && pp.querySelector(".ch")) chRender();
+}
+function chBellHtml() {
+  const ns = chNews().slice(0, 8), mute = window.pzMuted && window.pzMuted();
+  return '<div class="ch-bell"><div class="ch-bh"><b>⚔️ التحديات</b><button class="ch-mute" data-chmute="1">' + (mute ? "🔕 الصوت مكتوم · تشغيل" : "🔔 الصوت يعمل · كتم") + '</button></div>' +
+    (ns.length ? ns.map(n => '<button class="ch-ni' + (n.isNew ? " new" : "") + '" data-chgo="' + (n.kind === "in" ? "in" : "sent") + '"><span>' +
+      (n.kind === "in" ? '⚔️ <b>' + esc(n.x.fromName || "عضو") + '</b> يتحداك: «' + esc(n.x.title) + '» · ' + n.x.n + ' سؤالًا'
+        : '🏆 نتائج تحديك «' + esc(n.x.title) + '»: وصلت ' + n.r.length + ' من ' + n.x.to.length) + '</span><small>' + (n.isNew ? "جديد · " : "") + chAgo(n.kind === "in" ? n.x.t : Math.max(...n.r.map(y => y.t || 0))) + '</small></button>').join("")
+      : '<p class="ch-none">لا توجد تحديات جديدة. تحدَّ زملاءك من «⚔️ التحديات» في بوابتك.</p>') + '</div>';
+}
+function chBellSeen() { const s = chSeen(); s.i = s.i || {}; s.r = s.r || {}; CHS.inbox.forEach(x => s.i[x.id] = 1); CHS.sent.forEach(x => s.r[x.id] = (CHS.res[x.id] || []).filter(y => y.uid !== chUid()).length); chSeenSet(s) }
+// the challenges page (inside the gate, like the portals)
+function chView(tab, p) {
+  if (tab) chTab = tab; if (p) chP = p;
+  if (!chP) chP = PROFILE && PROFILE.portal === "stu" ? "stu" : "teach";
+  try { sessionStorage.setItem("pz_portal", "chal") } catch (e) {}
+  const gate = document.getElementById("gate");
+  if (gate.hidden && window.showGate) { window.showGate(); return }      // showing the gate opens this page again (restorePortal)
+  document.getElementById("pHome").hidden = true; document.getElementById("pPortal").hidden = false;
+  window.pzCloseM && window.pzCloseM(); window.pzNav && window.pzNav("portal");
+  chRender(); gate.scrollTo(0, 0);
+  chPoll(true);
+}
+function chRender() {
+  const pp = document.getElementById("pPortal"), inN = CHS.inbox.filter(x => !chMine(x.id)).length;
+  const tabs = [["in", "📨 الدعوات" + (inN ? " (" + inN + ")" : "")], ["sent", "📤 تحدياتي"], ["new", "➕ تحدٍّ جديد"], ["me", "⚙️ إعداداتي"]];
+  const cur = chTab === "board" ? "" : chTab;
+  pp.innerHTML = '<section class="pp ch"><button class="pp-back" data-chb="1">→ ' + (chP === "stu" ? "بوابة الطلاب" : "بوابة المعلمين") + '</button>' +
+    '<div class="st-top"><h1>⚔️ التحديات</h1><p>تحدَّ زملاءك في المنصة: اختر الأسئلة وادعُ من تريد، فيحل الجميع الأسئلة نفسها، ثم تظهر لوحة ترتيب واحدة للمتحدين.</p></div>' +
+    '<div class="ch-tabs">' + tabs.map(t => '<button class="ch-tab' + (cur === t[0] ? " on" : "") + '" data-cht="' + t[0] + '">' + t[1] + '</button>').join("") + '</div>' +
+    '<div class="ch-body" id="chBody"></div></section>';
+  pp.querySelector("[data-chb]").onclick = () => { try { sessionStorage.setItem("pz_portal", chP) } catch (e) {} window.pzPortalView && window.pzPortalView(chP) };
+  pp.querySelectorAll("[data-cht]").forEach(b => b.onclick = () => { chTab = b.dataset.cht; chRender() });
+  const el = document.getElementById("chBody");
+  if (!CHS.at && (chTab === "in" || chTab === "sent")) { el.innerHTML = '<p class="ch-none">جاري التحميل…</p>'; return }
+  ({ in: chIn, sent: chSent, new: chNew, me: chMe, board: chBoard })[chTab](el);
+}
+function chWire(el) {
+  el.querySelectorAll("[data-chplay]").forEach(b => b.onclick = () => chPlay(b.dataset.chplay));
+  el.querySelectorAll("[data-chboard]").forEach(b => b.onclick = () => { chBid = b.dataset.chboard; chTab = "board"; chRender(); document.getElementById("gate").scrollTo(0, 0) });
+  el.querySelectorAll("[data-cht2]").forEach(b => b.onclick = () => { chTab = b.dataset.cht2; chRender() });
+  el.querySelectorAll("[data-chdel]").forEach(b => b.onclick = async () => {
+    if (b.dataset.sure !== "1") { b.dataset.sure = "1"; b.textContent = "اضغط مرة أخرى للتأكيد"; return }
+    b.disabled = true;
+    try { await CH.remove(b.dataset.chdel); CHS.sent = CHS.sent.filter(x => x.id !== b.dataset.chdel); toast("حُذف التحدي"); chRender() }
+    catch (e) { b.disabled = false; toast("تعذّر الحذف: " + (PZC ? PZC.msgOf(e) : e.message)) }
+  });
+}
+const chCardHead = (x, sub) => '<div class="ch-h"><span class="ic">⚔️</span><span><b>' + esc(x.title) + '</b><small>' + sub + '</small></span></div>' +
+  '<div class="ch-meta"><span>📚 ' + esc(chTrName(x.tr)) + (x.sect ? ' · ' + esc(x.sect) : "") + '</span><span>❓ ' + x.n + ' سؤالًا</span><span>⏱ ' + (x.lim ? x.lim + ' دقيقة' : 'بدون وقت') + '</span><span>👥 ' + (x.to.length + 1) + ' متحدين</span></div>' +
+  (x.msg ? '<p class="ch-msg">💬 ' + esc(x.msg) + '</p>' : "");
+function chIn(el) {
+  if (!CHS.inbox.length) { el.innerHTML = '<div class="ch-empty">📭 لا توجد دعوات بعد.<br>عندما يتحداك أحد زملائك تظهر دعوته هنا وفي الإشعارات 🔔<br><button class="st-b pri" data-cht2="new">➕ ابدأ أنت بتحدٍّ</button></div>'; return chWire(el) }
+  el.innerHTML = CHS.inbox.map(x => { const m = chMine(x.id), ok = pzTrackOk(x.tr);
+    return '<div class="ch-card' + (m ? "" : " hot") + '">' + chCardHead(x, 'من <b>' + esc(x.fromName || "عضو") + '</b> · ' + chAgo(x.t)) +
+      '<div class="st-act">' + (m ? '<span class="ch-done">✓ نتيجتك ' + m.c + ' / ' + m.n + ' · ⏱ ' + fmt(m.el) + '</span>' : ok ? '<button class="st-b pri" data-chplay="' + x.id + '">⚔️ ابدأ التحدي</button>' : '<span class="ch-done">أسئلة هذا التحدي من بوابة غير متاحة لحسابك</span>') +
+      '<button class="st-b" data-chboard="' + x.id + '">🏆 الترتيب</button></div></div>' }).join("");
+  chWire(el);
+}
+function chSent(el) {
+  if (!CHS.sent.length) { el.innerHTML = '<div class="ch-empty">لم ترسل أي تحدٍّ بعد.<br><button class="st-b pri" data-cht2="new">➕ أنشئ تحديك الأول</button></div>'; return chWire(el) }
+  el.innerHTML = CHS.sent.map(x => { const r = CHS.res[x.id] || [], m = chMine(x.id), others = r.filter(y => y.uid !== chUid()).length;
+    return '<div class="ch-card">' + chCardHead(x, 'إلى ' + esc((x.toN || []).join("، ") || "—") + ' · ' + chAgo(x.t)) +
+      '<div class="ch-prog"><span class="pp-bar"><i style="width:' + pct(others, x.to.length) + '%"></i></span><small>وصلت نتائج ' + others + ' من ' + x.to.length + '</small></div>' +
+      '<div class="st-act">' + (m ? '<span class="ch-done">✓ نتيجتك ' + m.c + ' / ' + m.n + '</span>' : '<button class="st-b pri" data-chplay="' + x.id + '">⚔️ العب أنت أيضًا</button>') +
+      '<button class="st-b" data-chboard="' + x.id + '">🏆 الترتيب</button><button class="st-b ch-del" data-chdel="' + x.id + '">🗑 حذف</button></div></div>' }).join("");
+  chWire(el);
+}
+async function chBoard(el) {
+  const x = CHS.inbox.concat(CHS.sent).find(y => y.id === chBid);
+  if (!x) { el.innerHTML = '<div class="ch-empty">هذا التحدي لم يعد موجودًا (ربما حذفه صاحبه أو انتهت مدته).<br><button class="st-b" data-cht2="in">→ رجوع</button></div>'; return chWire(el) }
+  el.innerHTML = '<p class="ch-none">جاري تحميل الترتيب…</p>';
+  let rs; try { rs = await CH.results(x.id) } catch (e) { el.innerHTML = '<div class="ch-empty">تعذّر تحميل الترتيب. تأكد من الاتصال ثم حاول مرة أخرى.<br><button class="st-b" data-cht2="in">→ رجوع</button></div>'; return chWire(el) }
+  if (x.from === chUid()) CHS.res[x.id] = rs;
+  rs = rs.slice().sort((a, b) => b.c - a.c || a.el - b.el);
+  const ids = [x.from].concat(x.to), names = [x.fromName].concat(x.toN || []);
+  const waiting = ids.filter(u => !rs.some(r => r.uid === u)).map(u => u === chUid() ? "أنت" : (names[ids.indexOf(u)] || "عضو"));
+  const medal = i => ["🥇", "🥈", "🥉"][i] || String(i + 1);
+  el.innerHTML = '<div class="ch-card"><div class="ch-h"><span class="ic">🏆</span><span><b>' + esc(x.title) + '</b><small>من ' + esc(x.fromName || "عضو") + ' · ' + x.n + ' سؤالًا · ' + chAgo(x.t) + '</small></span></div>' +
+    (rs.length ? '<div class="ch-rank">' + rs.map((r, i) => '<div class="ch-row' + (r.uid === chUid() ? " me" : "") + '"><span class="ch-pos">' + medal(i) + '</span><span class="ch-nm">' + esc(r.name || "عضو") + (r.uid === chUid() ? " (أنت)" : "") + '</span><span class="ch-sc">' + r.c + ' / ' + r.n + '</span><span class="ch-tm">⏱ ' + fmt(r.el) + '</span></div>').join("") + '</div>'
+      : '<p class="ch-none">لم تصل أي نتيجة بعد. كن الأول! 💪</p>') +
+    (waiting.length ? '<p class="ch-note">⏳ لم تصل نتيجتهم بعد: ' + waiting.map(esc).join("، ") + '</p>' : "") +
+    '<p class="ch-note">الترتيب حسب عدد الإجابات الصحيحة، ثم الأسرع عند التعادل.</p>' +
+    '<div class="st-act">' + (!chMine(x.id) && pzTrackOk(x.tr) ? '<button class="st-b pri" data-chplay="' + x.id + '">⚔️ ابدأ التحدي</button>' : "") +
+    '<button class="st-b" data-cht2="' + (x.from === chUid() ? "sent" : "in") + '">→ رجوع</button></div></div>';
+  chWire(el);
+}
+// the tracks / sections a member may build a challenge from (built-in questions only, never imported ones)
+function chTrs() { const out = []; ["edu"].concat(Object.keys(SPECS)).forEach(id => { if (pzTrackOk(id) && Q.some((q, k) => k < BN && q.q && q.tr === id)) out.push({ id, nm: chTrName(id) }) }); return out }
+function chSects(tr) {
+  const ks = []; for (let k = 0; k < BN; k++) if (Q[k].q && Q[k].tr === tr) ks.push(k);
+  const out = [{ v: "all", l: "كل الأسئلة", ks }], sp = SPECS[tr];
+  if (sp && sp.domains) sp.domains.forEach((d, i) => {
+    const st = d[2].map(stdName), dk = ks.filter(k => st.includes(Q[k].s)); if (!dk.length) return;
+    if (d[2].length > 1) out.push({ v: "part:" + i, l: domLbl(d), ks: dk });
+    d[2].forEach(s => { const nm = stdName(s), sk = ks.filter(k => Q[k].s === nm); if (sk.length) out.push({ v: nm, l: (d[2].length > 1 ? "— " : "") + nm, ks: sk }) });
+  });
+  else { const ss = [...new Set(ks.map(k => Q[k].s))]; if (tr === "edu") ss.sort((a, b) => (coNo(a) || 99) - (coNo(b) || 99)); ss.forEach(s => out.push({ v: s, l: s, ks: ks.filter(k => Q[k].s === s) })) }
+  return out;
+}
+async function chNew(el) {
+  const trs = chTrs(); if (!trs.length) { el.innerHTML = '<div class="ch-empty">لا توجد أسئلة متاحة لحسابك بعد.</div>'; return }
+  const F = chF || (chF = { tr: (trs.find(t => t.id === (chP === "stu" ? "stuen" : "edu")) || trs[0]).id, sv: "all", n: 10, lim: 10, msg: "", title: "", sel: {}, q: "" });
+  if (!trs.some(t => t.id === F.tr)) F.tr = trs[0].id;
+  const ss = chSects(F.tr); if (!ss.some(s => s.v === F.sv)) F.sv = "all";
+  const S0 = ss.find(s => s.v === F.sv), pool = S0.ks, mx = Math.min(50, pool.length), sel = Object.values(F.sel);
+  el.innerHTML = '<div class="ch-card ch-form">' +
+    '<div class="fld"><label>1. المجال</label><select id="chTr">' + trs.map(t => '<option value="' + t.id + '"' + (t.id === F.tr ? " selected" : "") + '>' + esc(t.nm) + '</option>').join("") + '</select></div>' +
+    '<div class="fld"><label>2. الأسئلة من</label><select id="chSv">' + ss.map(s => '<option value="' + esc(s.v) + '"' + (s.v === F.sv ? " selected" : "") + '>' + esc(s.l) + ' (' + s.ks.length + ')</option>').join("") + '</select></div>' +
+    '<div class="ch-2"><div class="fld"><label>3. عدد الأسئلة (3 إلى ' + mx + ')</label><input id="chN" type="number" inputmode="numeric" min="3" max="' + mx + '" value="' + Math.min(F.n, mx) + '"></div>' +
+    '<div class="fld"><label>4. الوقت بالدقائق (0 = بدون وقت)</label><input id="chLim" type="number" inputmode="numeric" min="0" max="180" value="' + F.lim + '"></div></div>' +
+    '<div class="fld"><label>5. اسم التحدي</label><input id="chTitle" maxlength="60" placeholder="مثال: تحدي ' + esc(S0.v === "all" ? chTrName(F.tr) : S0.l.replace(/^— /, "").slice(0, 30)) + '" value="' + esc(F.title) + '"></div>' +
+    '<div class="fld"><label>رسالة قصيرة للمتحدَّين (اختياري)</label><input id="chMsg" maxlength="140" placeholder="مثال: من يتفوّق اليوم؟ 😄" value="' + esc(F.msg) + '"></div>' +
+    '<div class="fld"><label>6. من تريد أن تتحدى؟ (حتى 20 زميلًا)</label><div class="ch-sel">' + (sel.length ? sel.map(u => '<span class="ch-chip">' + esc(u.name || "عضو") + '<button data-chun="' + esc(u.uid) + '" aria-label="إزالة">×</button></span>').join("") : '<small class="ch-none">لم تختر أحدًا بعد</small>') + '</div>' +
+    '<div class="ch-code"><input id="chCodeIn" maxlength="6" placeholder="رمز زميلك (6 أحرف)" dir="ltr" autocomplete="off"><button class="st-b" id="chCodeAdd">➕ إضافة بالرمز</button></div>' +
+    '<input id="chQ" placeholder="🔍 ابحث في قائمة الأعضاء…" value="' + esc(F.q) + '"><div class="ch-dir" id="chDir"><p class="ch-none">جاري تحميل قائمة الأعضاء…</p></div></div>' +
+    '<p class="ch-err" id="chErr"></p><div class="st-act"><button class="st-b pri" id="chSend">⚔️ إرسال التحدي</button></div></div>';
+  const $c = id => el.querySelector("#" + id), err = m => { $c("chErr").textContent = m };
+  const keep = () => { F.n = parseInt($c("chN").value, 10) || F.n; F.lim = Math.max(0, parseInt($c("chLim").value, 10) || 0); F.title = $c("chTitle").value; F.msg = $c("chMsg").value; F.q = $c("chQ").value };
+  $c("chTr").onchange = e => { keep(); F.tr = e.target.value; F.sv = "all"; F.sel = Object.fromEntries(Object.entries(F.sel).filter(([, u]) => chPortalOk(u.p, F.tr))); chRender() };
+  $c("chSv").onchange = e => { keep(); F.sv = e.target.value; chRender() };
+  el.querySelectorAll("[data-chun]").forEach(b => b.onclick = () => { keep(); delete F.sel[b.dataset.chun]; chRender() });
+  const paintDir = () => {
+    const box = $c("chDir"); if (!box) return;
+    const q = $c("chQ").value.trim().toLowerCase();
+    const us = (CHS.dir || []).filter(u => u.uid !== chUid() && chPortalOk(u.p, F.tr) && (!q || String(u.name || "").toLowerCase().includes(q)));
+    box.innerHTML = us.length ? us.slice(0, 80).map(u => '<button class="ch-u' + (F.sel[u.uid] ? " on" : "") + '" data-chu="' + esc(u.uid) + '">' + (F.sel[u.uid] ? "✓ " : "") + esc(u.name || "عضو") + '</button>').join("")
+      : '<p class="ch-none">' + ((CHS.dir || []).length ? "لا يوجد عضو بهذا الاسم في القائمة." : "لا يوجد أحد في قائمة التحديات بعد.") + ' يظهر في القائمة من فعّل «أظهر اسمي في قائمة التحديات» من ⚙️ إعداداتي، ويمكنك إضافة أي زميل برمزه.</p>';
+    box.querySelectorAll("[data-chu]").forEach(b => b.onclick = () => {
+      keep(); const u = CHS.dir.find(x => x.uid === b.dataset.chu); if (!u) return;
+      if (F.sel[u.uid]) delete F.sel[u.uid]; else { if (Object.keys(F.sel).length >= 20) return err("الحد الأقصى 20 زميلًا في التحدي الواحد"); F.sel[u.uid] = { uid: u.uid, name: u.name, p: u.p } }
+      chRender();
+    });
+  };
+  $c("chQ").oninput = () => { F.q = $c("chQ").value; paintDir() };
+  $c("chCodeAdd").onclick = async () => {
+    keep(); const c = $c("chCodeIn").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+    if (c.length !== 6) return err("اكتب رمز زميلك كاملًا (6 أحرف وأرقام)");
+    $c("chCodeAdd").disabled = true;
+    try {
+      const u = await CH.byCode(c);
+      if (!u) return err("لا يوجد عضو بهذا الرمز. تأكد منه واكتبه مرة أخرى.");
+      if (u.uid === chUid()) return err("هذا رمزك أنت 😊");
+      if (!chPortalOk(u.p, F.tr)) return err("هذا الزميل لا يستطيع فتح أسئلة «" + chTrName(F.tr) + "». اختر مجالًا آخر.");
+      if (Object.keys(F.sel).length >= 20 && !F.sel[u.uid]) return err("الحد الأقصى 20 زميلًا في التحدي الواحد");
+      F.sel[u.uid] = { uid: u.uid, name: u.name, p: u.p }; chRender(); toast("أُضيف " + (u.name || "زميلك") + " إلى التحدي");
+    } catch (e) { err("تعذّر البحث عن الرمز: " + (PZC ? PZC.msgOf(e) : e.message)) }
+    finally { const b = $c("chCodeAdd"); if (b) b.disabled = false }
+  };
+  $c("chSend").onclick = async () => {
+    keep(); const to = Object.values(F.sel);
+    if (pool.length < 3) return err("هذا القسم فيه أقل من 3 أسئلة. اختر قسمًا آخر.");
+    if (!to.length) return err("اختر زميلًا واحدًا على الأقل من القائمة أو أضفه برمزه.");
+    const n = Math.max(3, Math.min(mx, F.n)), lim = Math.min(180, F.lim);
+    const label = S0.v === "all" ? "" : S0.l.replace(/^— /, "");
+    const title = (F.title.trim() || ("تحدي " + (label || chTrName(F.tr)))).slice(0, 60);
+    const o = { from: chUid(), fromName: chMyName(), to: to.map(u => u.uid), toN: to.map(u => String(u.name || "عضو").slice(0, 40)), title, tr: F.tr, sect: label.slice(0, 120),
+      qs: shuffled(pool, Date.now() % 2147483647).slice(0, n), n, lim, dv: DEL.length, msg: F.msg.trim().slice(0, 140), t: Date.now() };
+    const b = $c("chSend"); b.disabled = true; b.textContent = "جاري الإرسال…";
+    try {
+      const id = await CH.create(o);
+      CHS.sent.unshift(Object.assign({ id }, o)); chF = null; chTab = "sent"; chRender();
+      toast("✅ أُرسل التحدي إلى " + to.length + (to.length === 1 ? " زميل" : " زملاء") + "، وسيصلهم في الإشعارات 🔔");
+    } catch (e) { b.disabled = false; b.textContent = "⚔️ إرسال التحدي"; err("تعذّر إرسال التحدي: " + (PZC ? PZC.msgOf(e) : e.message)) }
+  };
+  paintDir();
+  if (!CHS.dir) { try { CHS.dir = await CH.dirList() } catch (e) { CHS.dir = [] } paintDir() }
+}
+async function chMe(el) {
+  el.innerHTML = '<p class="ch-none">جاري التحميل…</p>';
+  let code = "", mine = null;
+  try { [code, mine] = await Promise.all([CH.myCode(), CH.dirMine()]) }
+  catch (e) { el.innerHTML = '<div class="ch-empty">تعذّر التحميل. تأكد من الاتصال ثم حاول مرة أخرى.</div>'; return }
+  el.innerHTML = '<div class="ch-card"><div class="ch-h"><span class="ic">🔑</span><span><b>رمزك في التحديات</b><small>أعطه لزملائك ليضيفوك إلى تحدياتهم، حتى لو لم يظهر اسمك في القائمة.</small></span></div><div class="ch-mycode" dir="ltr">' + esc(code) + '</div><div class="st-act"><button class="st-b" id="chCopy">📋 نسخ الرمز</button></div></div>' +
+    '<div class="ch-card"><label class="ch-tg"><input type="checkbox" id="chDirOn"' + (mine ? " checked" : "") + '><span><b>أظهر اسمي في قائمة التحديات</b><small>يرى أعضاء المنصة اسمك في قائمة اختيار المتحدَّين فقط، ليستطيعوا دعوتك. يمكنك إيقافه في أي وقت.</small></span></label></div>' +
+    '<div class="ch-card"><label class="ch-tg"><input type="checkbox" id="chSnd"' + (window.pzMuted && window.pzMuted() ? "" : " checked") + '><span><b>صوت الإشعارات</b><small>نغمة خفيفة عند وصول تحدٍّ جديد أو نتيجة. أزل العلامة لكتم الصوت.</small></span></label><div class="st-act"><button class="st-b" id="chTest">🔊 تجربة النغمة</button></div></div>';
+  el.querySelector("#chCopy").onclick = () => { try { navigator.clipboard.writeText(code).then(() => toast("نُسخ الرمز " + code)) } catch (e) { toast("رمزك: " + code) } };
+  el.querySelector("#chDirOn").onchange = async e => {
+    const on = e.target.checked; e.target.disabled = true;
+    try { await CH.dirSet(on, code); CHS.dir = null; toast(on ? "✅ صار اسمك ظاهرًا في قائمة التحديات" : "أُخفي اسمك من قائمة التحديات") }
+    catch (x) { e.target.checked = !on; toast("تعذّر الحفظ: " + (PZC ? PZC.msgOf(x) : x.message)) }
+    finally { e.target.disabled = false }
+  };
+  el.querySelector("#chSnd").onchange = e => { try { localStorage.setItem("pz_mute", e.target.checked ? "0" : "1") } catch (x) {} if (e.target.checked) window.pzDing(true); toast(e.target.checked ? "🔔 صوت الإشعارات يعمل" : "🔕 كُتم صوت الإشعارات") };
+  el.querySelector("#chTest").onclick = () => window.pzDing(true);
+}
+// play: the challenge's questions as a run (answer shown after each question, like «مدربي»), timed; the result is sent once
+function chPlay(id) {
+  const x = CHS.inbox.concat(CHS.sent).find(y => y.id === id); if (!x) return;
+  if (chMine(id)) { chBid = id; chTab = "board"; return chRender() }
+  if (!pzTrackOk(x.tr)) return toast("أسئلة هذا التحدي من بوابة غير متاحة لحسابك");
+  const c = CO(), key = "ch:" + id;
+  if (!c.runs[key]) {
+    const qs = chShift(x.qs, x.dv).filter(k => k < BN && Q[k] && Q[k].q);
+    if (!qs.length) return toast("أسئلة هذا التحدي غير متاحة على حسابك");
+    c.runs[key] = { kind: "ch", id, tr: x.tr, qs, A: [], i: 0, el: 0, title: "⚔️ " + x.title, lim: x.lim || 0, n: x.n };
+  }
+  persist(true); window.pzEnter(x.tr, key);
+}
+function chSubmit(r) {
+  const c = CO(), ok = r.qs.filter((x, i) => r.A[i] === Q[x].a).length, n = r.n || r.qs.length;
+  c.chd = c.chd || {}; c.chd[r.id] = { c: Math.min(ok, n), n, el: Math.round(r.el), t: Date.now() };
+  CH.submit(r.id, { c: Math.min(ok, n), n, el: Math.round(r.el), t: Date.now() })
+    .then(() => { c.chd[r.id].sent = 1; persist(true); toast("🏆 أُرسلت نتيجتك إلى لوحة ترتيب التحدي") })
+    .catch(e => { if (/PERMISSION/.test(e.code || "")) toast("سبق أن شاركت في هذا التحدي، فتبقى نتيجتك الأولى في الترتيب"); else toast("تعذّر إرسال نتيجتك الآن: " + (PZC ? PZC.msgOf(e) : e.message)) });
+}
+window.pzChal = { view: chView, poll: chPoll, bellHtml: chBellHtml, bellSeen: chBellSeen, newN: chNewN, count: () => chNews().length, pending: () => CHS.inbox.filter(x => !chMine(x.id)).length };
+setInterval(() => { if (!document.hidden) chPoll() }, 120000);       // new invitations and results every two minutes while the page is open
+document.addEventListener("visibilitychange", () => { if (!document.hidden) chPoll() });
+chPoll(true);
 /* ---------- report a question ---------- */
 function reportQ(k) {
   modal("<h3>الإبلاغ عن السؤال " + dn(k) + '</h3><p class="note">' + esc(Q[k].q.slice(0, 120)) + "…</p>" +
@@ -4363,12 +4747,13 @@ window.enterTrack = (id, how) => {
   if (how === "stats") view = "stats";
   if ($("mod") && !$("mod").hidden) closeModal();   // a window left open in another section does not follow you
   if (how === "coach") view = "coach";
+  if (/^ch:/.test(how || "") && S.co && S.co.runs && S.co.runs[how]) { S.co.cur = how; view = "run" }
   if (how === "allq") S.p.sect = "all";
   if (/^part:\d+$/.test(how || "")) { S.p.sect = how; const ks = sectKeys(how); S.p.i = ks.find(k => S.p.A[k] === null || S.p.A[k] === undefined) ?? ks[0] }
   fillSects(); persist(false); render(); window.scrollTo(0, 0);
   if (/^psim:\d+$/.test(how || "")) setTimeout(() => simSetup("part:" + how.slice(5)), 60);
   if (how === "stepsim") setTimeout(() => simSetup("step"), 60);
-  if (!/sim/.test(how || "")) setTimeout(coTour, 400);
+  if (!/sim|^ch:/.test(how || "")) setTimeout(coTour, 400);
   if (how === "sim") setTimeout(() => { const b = document.getElementById("mSim"); b && b.click() }, 60);
 };
 
