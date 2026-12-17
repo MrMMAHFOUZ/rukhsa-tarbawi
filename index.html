@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612171109"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612171120"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -1404,8 +1404,8 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   /* ---------- English (STEP): the four parts of the test, each with practice and a timed test ---------- */
   const STEP_UI = [
     { ic: "🎧", ar: "الاستماع", d: "فهم المحادثات والمقاطع المسموعة" },
-    { ic: "📖", ar: "القراءة والاستيعاب", d: "فهم النصوص والمفردات في السياق" },
-    { ic: "🧩", ar: "التراكيب والقواعد", d: "الأزمنة وبناء الجملة وأقسام الكلام" },
+    { ic: "📖", ar: "القراءة والاستيعاب", d: "قطع للقراءة والأسئلة عليها" },
+    { ic: "🧩", ar: "التراكيب والقواعد", d: "الأزمنة وبناء الجملة وأقسام الكلام والمفردات" },
     { ic: "✍️", ar: "التحليل الكتابي", d: "تحديد الأخطاء وترتيب الجمل وأدوات الربط" }];
   function stepView() {
     if (!pzTrackOk("stuen")) return lockedView("stu");
@@ -1895,12 +1895,12 @@ const SPECS = {
     ["Listening comprehension – الاستماع", 20, [
       ["S.EN.7", "Listening comprehension"]]],
     ["Reading comprehension – القراءة والاستيعاب", 40, [
-      ["S.EN.5", "Reading comprehension"],
-      ["S.EN.4", "Vocabulary in context"]]],
+      ["S.EN.5", "Reading comprehension"]]],
     ["Structure – التراكيب والقواعد", 30, [
       ["S.EN.1", "Tenses and verb forms"],
       ["S.EN.2", "Sentence structure"],
-      ["S.EN.3", "Word classes and grammar words"]]],
+      ["S.EN.3", "Word classes and grammar words"],
+      ["S.EN.4", "Vocabulary in context"]]],
     ["Compositional Analysis – التحليل الكتابي", 10, [
       ["S.EN.6", "Writing and compositional analysis"]]]
   ] }
@@ -2002,6 +2002,7 @@ function ctx() {
   const s = sim();
   if (s) return { sim: true, done: s.done, list: s.qs, A: s.A, flag: new Set(s.flag), cur: s.qs[s.i] ?? s.qs[0] };
   let list = []; for (let k = 0; k < N; k++) if (Q[k].tr === TRACK && inSect(k, S.p.sect)) list.push(k);
+  list = psFirst(list, S.p.sect);
   const sd = mixSeed(); if (sd) list = shuffled(list, sd);
   if (!list.includes(S.p.i)) S.p.i = list[0];
   return { sim: false, done: false, list, A: S.p.A, flag: FLAG, cur: S.p.i };
@@ -2094,7 +2095,8 @@ $("sectUnmix").onclick = () => {
   if (S.p.mix) delete S.p.mix[S.p.sect];
   sel = null; view = "q"; persist(true); render(); toast("رجعت الأسئلة والإجابات لترتيبها الأصلي");
 };
-const sectKeys = s => { const ks = []; for (let k = 0; k < N; k++) if (Q[k].q && inSect(k, s) && (s !== "step" || Q[k].tr === TRACK)) ks.push(k); return ks };
+const psFirst = (ks, s) => s === "all" || s === "step" ? ks : ks.filter(k => Q[k].ps).concat(ks.filter(k => !Q[k].ps));
+const sectKeys = s => { const ks = []; for (let k = 0; k < N; k++) if (Q[k].q && inSect(k, s) && (s !== "step" || Q[k].tr === TRACK)) ks.push(k); return psFirst(ks, s) };
 // review page: every question of the section with its correct answer, explanation and story (saved answers are untouched)
 $("sectSolve").onclick = () => { view = "review"; render(); window.scrollTo(0, 0); if (narrow()) { drawer = false; applySide() } };
 function renderReview() {
