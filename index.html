@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612101318"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612171109"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -661,6 +661,7 @@ body.gated{overflow:hidden}
 .ad-qp{flex:none;min-width:72px;font-weight:800;color:#e0b04a;font-size:.9rem}
 .ad-qt{flex:1;display:grid;gap:2px;min-width:0}.ad-qt b{color:#f6efdf;font-size:.88rem;font-weight:600}.ad-qt small{color:#a99a7a;font-size:.76rem}
 .ad-scroll{overflow-x:auto}.ad-tbl{width:100%;border-collapse:collapse;font-size:.84rem;color:#e9dcc0}.ad-tbl th,.ad-tbl td{border-bottom:1px solid #3a3122;padding:6px 8px;text-align:start;white-space:nowrap}.ad-tbl th{color:#b9a985;font-weight:700}
+.ps{margin:6px 0 12px;border:1px solid var(--bd);border-inline-start:4px solid #D9A23A;border-radius:12px;background:var(--soft);padding:10px 14px}.ps summary{cursor:pointer;font-weight:800}.ps summary small{font-weight:400;color:var(--mut);margin-inline-start:6px}.ps-x{margin-top:8px;line-height:1.85;text-align:left;max-height:46vh;overflow:auto;padding-inline-end:6px}.ps-x p{margin:0 0 8px}.ps-b{max-height:none}
 .au{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 4px;padding:10px 12px;border:1px dashed var(--bd);border-radius:12px;background:var(--soft)}.au-n{color:var(--mut);font-size:.88rem}.au-tx{flex-basis:100%;margin-top:4px}.au-tx summary{cursor:pointer;font-weight:700}.au-tx div{margin-top:6px;line-height:1.8;text-align:left}
 .st-top{margin:14px 0 16px;color:#f3ead6}.st-top h1{margin:0 0 6px;font-size:1.7rem;color:#F8D88A}.st-top p{margin:0 0 10px;color:#cbbb98}
 .st-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -2100,7 +2101,7 @@ function renderReview() {
   const sect = S.p.sect, ks = sectKeys(sect);
   $("mn").innerHTML = '<div class="vh rv-h"><h2>📖 ' + esc(sectLbl(sect)) + ' – محلول (' + ks.length + ' سؤالًا)</h2><button class="btn" id="rvPdf">⬇ تحميل PDF</button><button class="btn" id="rvBack">العودة للأسئلة</button></div>' +
     '<p class="note">صفحة مراجعة فقط: تعرض كل أسئلة القسم بإجاباتها الصحيحة، ولا تغيّر إجاباتك المحفوظة.</p>' +
-    ks.map((k, i) => { const q = Q[k]; return '<div class="rv"><div class="rv-n">' + (i + 1) + ' / ' + ks.length + ' · رقم ' + dn(k) + ' في البنك</div><div class="rv-q">' + esc(q.q) + "</div>" + qTable(q.t) + qAudio(k, true) +
+    ks.map((k, i) => { const q = Q[k]; return qPassOnce(ks, i) + '<div class="rv"><div class="rv-n">' + (i + 1) + ' / ' + ks.length + ' · رقم ' + dn(k) + ' في البنك</div><div class="rv-q">' + esc(q.q) + "</div>" + qTable(q.t) + qAudio(k, true) +
       "<ol>" + q.o.map((o, j) => '<li' + (j === q.a ? ' class="ok"' : "") + ">" + (j === q.a ? "✓ " : "") + L[j] + ") " + esc(o) + "</li>").join("") + "</ol>" +
       (q.f ? '<div class="rv-f">💡 ' + esc(q.f) + "</div>" : "") +
       (q.k ? '<details><summary>📖 أحكيلك</summary><div class="stx">' + esc(q.k) + "</div></details>" : "") + "</div>" }).join("") +
@@ -2132,7 +2133,7 @@ function pdfAsk() {
 function printSection(sect, m, key, story) {
   const ks = sectKeys(sect), solved = m !== "q";
   let h = '<div class="ph"><h1>' + esc(sectLbl(sect)) + '</h1><p>Panther · الرخصة المهنية للمعلمين · ' + ks.length + ' سؤالًا · ' + (solved ? (m === "f" ? "محلولة مع الشرح" : "محلولة") : "بدون حل") + '</p><p>إعداد وتنفيذ: محمد محفوظ · ' + esc(location.host + location.pathname) + "</p></div>";
-  h += ks.map((k, i) => { const q = Q[k]; return '<div class="pq"><b class="pn">' + (i + 1) + ")</b> " + esc(q.q) + qTable(q.t) + auScript(q) +
+  h += ks.map((k, i) => { const q = Q[k]; return qPassOnce(ks, i) + '<div class="pq"><b class="pn">' + (i + 1) + ")</b> " + esc(q.q) + qTable(q.t) + auScript(q) +
     "<ol>" + q.o.map((o, j) => "<li" + (solved && j === q.a ? ' class="ok"' : "") + ">" + (solved && j === q.a ? "✓ " : "") + L[j] + ") " + esc(o) + "</li>").join("") + "</ol>" +
     (m === "f" && q.f ? '<div class="pf">💡 ' + esc(q.f) + "</div>" : "") + (story && q.k ? '<div class="pf">📖 ' + esc(q.k) + "</div>" : "") + "</div>" }).join("");
   if (key) {
@@ -2278,7 +2279,7 @@ function render() {
     '<div class="prog hide-focus-not"><div class="pg"><i style="width:' + pct(answered, c.list.length) + '%"></i></div><div class="pl"><span>تمت الإجابة: ' + answered + ' / ' + c.list.length + '</span><span>' + pct(answered, c.list.length) + '٪</span></div></div>' +
     ((!c.sim || c.done) ? '<span class="score">الدرجة: ' + score + '</span>' : "") + "</div>";
   h += '<div class="qbox"><div class="chips"><span class="chip src">' + esc(q.n ? q.s + " – س" + q.n : q.s) + '</span><span class="chip">' + esc(trTag(q)) + '</span>' + (flagged ? '<span class="chip flag">⚑ للمراجعة لاحقًا</span>' : "") + (FAV.has(k) ? '<span class="chip">★ مفضلة</span>' : "") + "</div>";
-  h += '<div class="qt" dir="auto">' + esc(q.q) + "</div>" + qTable(q.t) + qAudio(k, showTruth) + "</div>";
+  h += qPass(q) + '<div class="qt" dir="auto">' + esc(q.q) + "</div>" + qTable(q.t) + qAudio(k, showTruth) + "</div>";
   h += '<div class="hint">' + (showTruth ? "" : c.sim ? "اختر إجابتك، وتُحفظ تلقائيًا. تظهر النتيجة بعد تسليم الاختبار:" : "اختر الإجابة الصحيحة، وستظهر النتيجة فورًا:") + "</div>";
   h += '<div class="opts" role="radiogroup">';
   const chosen = sel !== null ? sel : (c.sim && !c.done ? a : null);
@@ -3808,7 +3809,7 @@ function renderRun() {
   const done = r.A.filter(x => x !== null && x !== undefined).length, ok = r.qs.filter((x, i) => r.A[i] === Q[x].a).length;
   let h = '<div class="vh"><h2>' + esc(r.title) + '</h2><button class="btn" id="cBack">' + (r.kind === "ch" ? "→ التحديات" : "→ مدربي") + '</button></div>' +
     '<div class="prog"><div class="pg"><i style="width:' + pct(done, r.qs.length) + '%"></i></div><div class="pl"><span>السؤال ' + (r.i + 1) + ' من ' + r.qs.length + '</span><span>صحيحة: ' + ok + (r.kind === "wk" || r.kind === "ch" ? " · الوقت " + fmt(r.el) + (r.lim ? " من " + fmt(r.lim * 60) : "") : "") + '</span></div></div>' +
-    '<div class="qbox"><div class="chips"><span class="chip src">' + esc(q.s) + '</span>' + (c.srs[k] ? '<span class="chip">🔁 مراجعة</span>' : "") + '</div><div class="qt" dir="auto">' + esc(q.q) + "</div>" + qTable(q.t) + qAudio(k, shown) + "</div>";
+    '<div class="qbox"><div class="chips"><span class="chip src">' + esc(q.s) + '</span>' + (c.srs[k] ? '<span class="chip">🔁 مراجعة</span>' : "") + '</div>' + qPass(q) + '<div class="qt" dir="auto">' + esc(q.q) + "</div>" + qTable(q.t) + qAudio(k, shown) + "</div>";
   h += '<div class="opts" role="radiogroup">' + q.o.map((o, i) => {
     let cl = "", mk = L[i] || i + 1, tag = "";
     if (shown) { if (i === q.a) { cl = " ok"; mk = "✓"; tag = '<span class="tag">الإجابة الصحيحة</span>' } else if (i === a) { cl = " no"; mk = "×"; tag = '<span class="tag">إجابتك</span>' } }
@@ -4315,6 +4316,13 @@ document.addEventListener("click", e => {
   const b = e.target.closest("[data-au]"); if (b) { auPlay(+b.dataset.au, b); return }
   const r = e.target.closest("[data-aur]"); if (r) { auRate = auRate < 0.85 ? 0.9 : 0.7; r.textContent = auRate < 0.85 ? "🐢 بطيء" : "🔊 سرعة عادية"; if (auOn !== null) { const k = auOn, p = document.querySelector('[data-au="' + k + '"]'); auStop(); if (p) auPlay(k, p) } }
 });
+// reading comprehension: the passage (q.ps, title q.pt) shown above each of its questions; collapsing it is remembered
+let psShut = false;
+document.addEventListener("toggle", e => { const d = e.target; if (d && d.classList && d.classList.contains("ps") && d.dataset.live) psShut = !d.open }, true);
+const psBody = q => q.ps.split("\n").map(p => "<p>" + esc(p) + "</p>").join("");
+const qPass = q => q && q.ps ? '<details class="ps" data-live="1"' + (psShut ? "" : " open") + '><summary>📖 ' + esc(q.pt || "Reading passage") + '<small>اقرأ القطعة ثم أجب</small></summary><div class="ps-x" dir="ltr">' + psBody(q) + "</div></details>" : "";
+// in lists (solved review, print) the passage is written once, above the first of its questions
+const qPassOnce = (ks, i) => { const q = Q[ks[i]]; return q.ps && !(i && Q[ks[i - 1]].ps === q.ps) ? '<div class="ps"><b>📖 ' + esc(q.pt || "Reading passage") + '</b><div class="ps-x ps-b" dir="ltr">' + psBody(q) + "</div></div>" : "" };
 const auScript = q => q.au ? '<div class="pf" dir="ltr">🎧 ' + esc(q.au).replace(/\n/g, "<br>") + "</div>" : "";
 function qTable(t) {
   if (!t || !t.rows) return "";
@@ -4326,7 +4334,7 @@ const tableText = t => !t || !t.rows ? "" : "\n\n" + (t.caption || "جدول") +
 function aiPrompt(q, full) {
   const head = isStu(q.tr) ? "أنا طالب في المدارس السعودية أتدرّب على اللغة الإنجليزية (القواعد والمفردات والقراءة والكتابة، ونمط اختبار STEP). اشرح لي كما يشرح المعلم لطالبه.\n"
     : "أنا معلم أستعد لاختبار الرخصة المهنية للمعلمين في المملكة العربية السعودية (" + (q.tr && q.tr !== "edu" ? "تخصص " + SPECS[q.tr].name : "القسم العام التربوي") + ").\n";
-  const body = "\n\nالسؤال: " + q.q + tableText(q.t) + "\nالخيارات:\n" + q.o.map((o, i) => L[i] + ") " + o).join("\n");
+  const body = (q.ps ? "\n\nالقطعة (" + (q.pt || "Reading") + "):\n" + q.ps : "") + "\n\nالسؤال: " + q.q + tableText(q.t) + "\nالخيارات:\n" + q.o.map((o, i) => L[i] + ") " + o).join("\n");
   if (!full) return head + "لم أفهم هذا السؤال جيدًا. ساعدني على فهمه دون أن تذكر الإجابة الصحيحة أو تلمّح إليها مباشرة:\n" +
     "١) أعد صياغة المطلوب في السؤال بلغة بسيطة.\n٢) اشرح المصطلحات والمفاهيم التربوية الواردة فيه.\n٣) أعطني خطوات تفكير تساعدني على استبعاد الخيارات غير المناسبة والوصول إلى الإجابة بنفسي.\nاكتب بالعربية الفصحى المبسطة وبإيجاز." + body;
   return head + "اشرح لي هذا السؤال شرحًا وافيًا ومبسطًا:\n" +
