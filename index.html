@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612190220"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612190230"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -2099,7 +2099,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       </div>
       <div class="filt" id="filt"></div>
       <div class="misbar" id="misBar" hidden></div>
-      <div class="quick"><button id="qUn">أول سؤال غير محلول</button><button id="qFl">التالي للمراجعة ⚑</button><button id="qImp" class="imp">＋ استيراد أسئلتي</button></div>
+      <div class="quick"><button id="qUn">أول سؤال غير محلول</button><button id="qFl">التالي للمراجعة ⚑</button></div>
       <div class="gridh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>لوحة الأسئلة</div>
       <div class="grid" id="grid"></div>
       <div class="legend">
@@ -2126,8 +2126,7 @@ const DEL = [888,884];            // positions of removed built-in questions, in
 const REN = {"أسئلة المعيار الخامس":"المعيار الخامس: المعرفة بالمتعلم وكيفية تعلمه","أسئلة المعيار السابع":"المعيار السابع: المعرفة بطرق التدريس العامة"};            // renamed sections: { old name: new name }
 /* questions the viewer imported themselves: kept only in this browser, appended after the built-in bank */
 const IKEY = "rm_import_v1";
-let IMP = { sets: [] };
-try { const d = JSON.parse(localStorage.getItem(IKEY) || "null"); if (d && Array.isArray(d.sets)) IMP = d } catch (e) {}
+let IMP = { sets: [] };   // «استيراد أسئلتي» was removed (2026-12-19): imported sets are no longer loaded
 const ISIG = IMP.sets.map(s => s.id).join(",");
 const Q = BUILTIN.concat(...IMP.sets.map(st => st.items.map((it, j) => ({ s: "أسئلتي – " + st.name, n: j + 1, q: it.q, o: it.o, a: it.a, f: it.f || "", mine: st.id }))));
 const L = ["أ","ب","ج","د","هـ"];
@@ -4774,7 +4773,6 @@ $("bSet").onclick = () => {
     '<div class="fld"><label>خط الأسئلة والإجابات</label><div class="fonts" id="sFont">' + FONTS.map(x => '<button data-f="' + x.id + '" class="' + (fontId === x.id ? "on" : "") + '" style="font-family:\'' + x.css + '\',sans-serif"><b>' + x.sample + '</b><small>' + x.name + '</small></button>').join("") + '</div></div>' +
     '<div class="fld"><label>طريقة العرض</label><div class="seg" id="sView">' + Object.entries(VIEWS).map(([k, l]) => '<button data-v="' + k + '" class="' + (viewMode === k ? "on" : "") + '">' + l + '</button>').join("") + '</div><span class="note">«تلقائي» يختار حسب حجم الشاشة.</span></div>' +
     '<div class="fld"><label>سرعة الشرح بالذكاء الاصطناعي</label><div class="seg" id="sSpeed"><button data-s="fast" class="' + (aiFast() ? "on" : "") + '">سريع (ثوانٍ قليلة)</button><button data-s="accurate" class="' + (aiFast() ? "" : "on") + '">دقيق (أبطأ وأعمق)</button></div></div>' +
-    '<div class="fld"><label>أسئلتي المستوردة</label><div><button class="btn" id="sImp">إدارة أسئلتي المستوردة (' + IMP.sets.reduce((n, s) => n + s.items.length, 0) + ')</button></div></div>' +
     '<p class="note" style="margin-top:12px">يُحفظ تقدمك تلقائيًا على هذا الجهاز' + (db && uid ? "، وفي حسابك على Claude لتكمل من أي جهاز." : ".") + "</p>" +
     (window.APP_VER ? '<p class="note">الإصدار: ' + esc(window.APP_VER.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/, "$1-$2-$3 $4:$5")) + " · يتحدث تلقائيًا عند فتح التطبيق وأنت متصل بالإنترنت.</p>" : "") +
     '<p class="note">اختصارات لوحة المفاتيح: الأرقام 1–5 للإجابة مباشرة، أو الأسهم ↑↓ ثم Enter، و← و→ للتنقل بين الأسئلة.</p>' +
@@ -4783,7 +4781,6 @@ $("bSet").onclick = () => {
     '<div class="mact"><button class="btn pri" id="sOk">حفظ</button></div>',
     b => {
       b.querySelectorAll("#sTheme button").forEach(x => x.onclick = () => { S.theme = x.dataset.k; applyTheme(); b.querySelectorAll("#sTheme button").forEach(y => y.classList.toggle("on", y === x)) });
-      b.querySelector("#sImp").onclick = importsModal;
       loadFont(FONTS.map(x => x.id));   // previews
       b.querySelectorAll("#sFont button").forEach(x => x.onclick = () => { b.querySelectorAll("#sFont button").forEach(y => y.classList.toggle("on", y === x)); setFont(x.dataset.f) });
       b.querySelectorAll("#sView button").forEach(x => x.onclick = () => { b.querySelectorAll("#sView button").forEach(y => y.classList.toggle("on", y === x)); setView(x.dataset.v) });
@@ -4942,8 +4939,6 @@ $("fRev").onclick = () => {
   else toast("لا توجد أخطاء أو أسئلة معلّمة بعد. استمر في التدريب!");
   window.scrollTo(0, 0);
 };
-$("qImp").onclick = () => { if (narrow()) { drawer = false; applySide() } importsModal() };
-try { const done = sessionStorage.getItem("rm_after_import"); if (done) { sessionStorage.removeItem("rm_after_import"); setTimeout(() => { const s = "أسئلتي – " + done; if (SECTS.includes(s)) { S.p.sect = s; $("sect").value = s; filt = "all"; go(Q.findIndex(q => q.s === s)) } toast("تمت إضافة القسم «" + done + "»") }, 50) } } catch (e) {}
 
 /* ---------- keyboard ---------- */
 document.addEventListener("keydown", e => {
