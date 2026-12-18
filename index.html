@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612190211"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612190216"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -1473,12 +1473,12 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       '<textarea id="rvTx" maxlength="400" rows="3" placeholder="ما الذي أعجبك في المنصة؟ وما الذي تقترحه لتطويرها؟">' + esc(m ? m.text : "") + '</textarea>' +
       '<div class="rv-fr"><small id="rvCnt">' + (m ? m.text.length : 0) + ' / 400</small><small class="rv-err" id="rvErr"></small></div>' +
       '<div class="rv-fa">' + (m ? '<button class="ac-btn ghost" id="rvCancel">إلغاء</button>' : "") + '<button class="ac-btn" id="rvSend">' + (m ? "حفظ التعديل" : "إرسال رأيك") + '</button></div>' +
-      '<small class="rv-nt">يظهر رأيك باسمك وصورتك لكل المشتركين بعد موافقة إدارة المنصة' + (RV.local ? " (في هذه النسخة المحلية يظهر مباشرة)" : "") + '.</small></div>';
+      '<small class="rv-nt">يظهر رأيك باسمك وصورتك لزملائك في المنصة.</small></div>';
   }
   function rvMine(m) {
-    return '<div class="rv-form mine"><div class="rv-mh"><b>رأيك</b><span class="rv-stat ' + (m.ok ? "ok" : "wait") + '">' + (m.ok ? "✅ منشور" : "⏳ بانتظار موافقة الإدارة") + '</span></div>' + rvStars(m.stars) +
+    return '<div class="rv-form mine"><div class="rv-mh"><b>رأيك</b><span class="rv-stat ' + (m.ok ? "ok" : "wait") + '">' + (m.ok ? "✅ منشور" : "⏳ قيد النشر") + '</span></div>' + rvStars(m.stars) +
       '<p>' + esc(m.text) + '</p><div class="rv-fa"><button class="ac-btn ghost" id="rvDel">🗑 حذف</button><button class="ac-btn" id="rvEdit">✏️ تعديل</button></div>' +
-      (m.ok ? '<small class="rv-nt">تعديل رأيك يعيده إلى المراجعة قبل نشره من جديد.</small>' : "") + '</div>';
+      (m.ok ? '<small class="rv-nt">بعد تعديل رأيك يُنشر من جديد خلال وقت قصير.</small>' : "") + '</div>';
   }
   function rvRender() {
     const P = g("pPortal"); let pp = null; try { pp = sessionStorage.getItem("pz_portal") } catch (x) {}
@@ -1487,7 +1487,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     const l = (RVS.list || []).slice(); if (RVS.sort === "top") l.sort((a, b) => b.stars - a.stars || (b.t || 0) - (a.t || 0));
     const bars = [5, 4, 3, 2, 1].map(i => '<div class="rv-dr"><span>' + i + ' ★</span><span class="rv-db"><i style="width:' + (s.n ? Math.round(s.d[i] * 100 / s.n) : 0) + '%"></i></span><span>' + (s.d[i] || 0) + '</span></div>').join("");
     P.innerHTML = '<section class="pp rv"><button class="pp-back" id="rvBack">→ ' + (back ? (back === "stu" ? "بوابة الطلاب" : "بوابة المعلمين") : "الرئيسية") + '</button>' +
-      '<div class="st-top"><h1>💬 آراء المشتركين</h1><p>تجارب زملائك مع منصة Panther. شاركنا رأيك ليساعدنا على التطوير، ويظهر للجميع بعد مراجعة الإدارة.</p></div>' +
+      '<div class="st-top"><h1>💬 آراء المشتركين</h1><p>تجارب زملائك مع منصة Panther. شاركنا رأيك ليساعدنا على التطوير.</p></div>' +
       '<div class="rv-top"><div class="rv-sum"><b class="rv-avg">' + (s.n ? s.avg.toFixed(1) : "—") + '</b>' + rvStars(s.avg, "big") + '<small>' + (s.n ? rvN(s.n) : (RVS.list ? "لا توجد آراء منشورة بعد" : "جاري التحميل…")) + '</small></div><div class="rv-dist">' + bars + '</div></div>' +
       ((!mine || RVS.edit) ? rvForm(RVS.edit ? mine : null) : rvMine(mine)) +
       '<div class="rv-hd"><h2 class="px-title">ماذا يقول المشتركون</h2><div class="rv-sort"><button data-rs="new"' + (RVS.sort === "new" ? ' class="on"' : "") + '>الأحدث</button><button data-rs="top"' + (RVS.sort === "top" ? ' class="on"' : "") + '>الأعلى تقييمًا</button></div></div>' +
@@ -1522,7 +1522,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       g("rvSend").disabled = true; e.textContent = "";
       try {
         await RV.save(v, t.slice(0, 400)); RVS.edit = false; RVS.mine = await RV.mine(); if (RV.local) await rvLoad(true); rvRender();
-        if (window.toast) window.toast(RV.local ? "✅ نُشر رأيك" : "✅ شكرًا لك! وصل رأيك، ويظهر للجميع بعد موافقة الإدارة");
+        if (window.toast) window.toast(RV.local ? "✅ نُشر رأيك" : "✅ شكرًا لك! وصل رأيك، وسيظهر قريبًا");
       } catch (x) { g("rvSend").disabled = false; e.textContent = rvErr(x) }
     };
   }
