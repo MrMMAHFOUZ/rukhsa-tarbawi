@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612190241"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612221335"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -617,8 +617,8 @@ body.gated{overflow:hidden}
 .px-bic{width:44px;height:44px;color:var(--pg);flex:none}
 .px-bi b{display:block;font-family:var(--f-display);font-weight:800;font-size:1.05rem;color:#fff}
 .px-bi small{display:block;color:#cfc2a5;font-size:.88rem}
-.px-cnt span{text-align:center}
-.px-cnt b{font-family:"Segoe UI",Tahoma,sans-serif;font-size:2rem;color:var(--pg2);line-height:1.1;direction:ltr;font-variant-numeric:tabular-nums}
+.px-cnt span{text-align:center}.px-cnt.join .cn,.px-cnt:not(.join) .cj,.px-cnt.join>svg:last-child{display:none}.px-cnt.join .cj{text-align:start}
+.px-cnt .cn b{font-family:"Segoe UI",Tahoma,sans-serif;font-size:2rem;color:var(--pg2);line-height:1.1;direction:ltr;font-variant-numeric:tabular-nums}
 .px-contact{cursor:pointer;border-radius:18px 0 0 18px}
 .px-contact:hover b{color:var(--pg2)}
 .px-ar{width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid var(--pg);display:grid;place-items:center;color:var(--pg2)}
@@ -785,7 +785,7 @@ a.g-sect{text-decoration:none}
   .px-card h2{font-size:1.35rem;margin:4px 0}
   .px-card p{font-size:.92rem}
   .px-card .px-go{padding:9px 16px;font-size:.95rem;gap:8px}
-  .px-cnt b{font-size:1.6rem}
+  .px-cnt .cn b{font-size:1.6rem}
   .pp-grid{grid-template-columns:minmax(0,1fr)}
   .pp-grid.sm{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .pp-grid.sm .pp-sv{padding:14px 12px}
@@ -953,9 +953,10 @@ a.g-sect{text-decoration:none}
       <svg class="px-bic" viewBox="0 0 48 48" fill="currentColor"><path d="M14 6h20v4h8v5c0 6-4.4 10.6-10.3 11.4A10 10 0 0 1 26 31v5h6v4H16v-4h6v-5a10 10 0 0 1-5.7-4.6C10.4 25.6 6 21 6 15v-5h8zm-4 8v1c0 3.5 2.3 6.4 5.4 7.3A15 15 0 0 1 14 16v-2zm28 0h-4v2c0 2.3-.5 4.5-1.4 6.3 3.1-.9 5.4-3.8 5.4-7.3z"/><path d="m24 11 1.8 3.7 4 .6-2.9 2.8.7 4-3.6-1.9-3.6 1.9.7-4-2.9-2.8 4-.6z" fill="#120f0a"/></svg>
       <span><b>معاً .. نحقق المزيد من النجاح</b></span>
     </div>
-    <div class="px-bi px-cnt">
+    <div class="px-bi px-cnt join" id="pCnt">
       <svg class="px-bic" viewBox="0 0 48 48" fill="currentColor"><path d="M6 40h36v3H6z"/><path d="M9 30h6v8H9zm9-6h6v14h-6zm9-6h6v20h-6zm9-8h6v28h-6z" opacity=".9"/><path d="m8 24 10-8 7 4 13-11" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M33 6h8v8z"/></svg>
-      <span><small>عدد المشتركين الحالي:</small><b id="pCount">—</b></span>
+      <span class="cj"><b>انضم إلى أوائل المشتركين</b><small>مجتمع Panther يبدأ بك</small></span>
+      <span class="cn"><small>عدد المشتركين الحالي:</small><b id="pCount">—</b></span>
       <svg class="px-bic" viewBox="0 0 48 48" fill="currentColor"><circle cx="24" cy="14" r="6"/><circle cx="11" cy="17" r="4.5"/><circle cx="37" cy="17" r="4.5"/><path d="M13 38c0-7 4.9-12 11-12s11 5 11 12zM2 36c0-5 3-8.6 7.6-9A15 15 0 0 0 9.6 36zm44 0h-7.6a15 15 0 0 0 0-9c4.6.4 7.6 4 7.6 9z"/></svg>
     </div>
     <button class="px-bi px-rvb" data-go="reviews">
@@ -1624,8 +1625,11 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   }
   /* ---------- home-page info for everyone: subscriber count, contact, announcement ---------- */
   let PUB = {}, pubLoaded = false;
+  // the real number of active members; below COUNT_MIN the box invites visitors to join instead of showing it
+  const COUNT_MIN = 100;
   function pubCount(n) {
     const el = g("pCount"); if (!el || n == null || isNaN(n)) return;
+    g("pCnt").classList.toggle("join", n < COUNT_MIN); if (n < COUNT_MIN) return;
     const from = +(el.dataset.n || 0), t0 = performance.now(), d = 1400; el.dataset.n = n;
     const step = now => { const k = Math.min(1, (now - t0) / d); el.textContent = Math.round(from + (n - from) * (1 - Math.pow(1 - k, 3))).toLocaleString("en-US"); if (k < 1) requestAnimationFrame(step) };
     requestAnimationFrame(step);
@@ -1774,8 +1778,8 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       '<div><label class="ad-lbl">بريد التواصل</label><input class="ad-in" id="sMail" type="email" dir="ltr" value="' + esc(p.mail || "") + '"></div></div>' +
       '<label class="ad-lbl">إعلان يظهر للجميع في 🔔 الإشعارات (اتركه فارغًا لإخفائه)</label><textarea class="ad-in" id="sNews" rows="3" maxlength="600">' + esc(p.news || "") + '</textarea>' +
       '<div style="height:10px"></div><button class="g-btn" id="sGo">💾 حفظ</button><div class="ad-msg" id="sMsg"></div>' +
-      '<div class="ad-stats" style="margin-top:12px"><span>عدد المشتركين الظاهر في الصفحة الرئيسية: <b id="sN">' + (p.n != null ? p.n : "—") + '</b></span><button class="ad-sm" id="sCount">↻ إعادة الحساب الآن</button></div>' +
-      '<p class="g-note">العدد = الأعضاء المفعّلون (بدون حسابك)، ويتحدّث تلقائيًا عند إضافة عضو أو حذفه أو إيقافه.</p>';
+      '<div class="ad-stats" style="margin-top:12px"><span>عدد المشتركين الفعلي: <b id="sN">' + (p.n != null ? p.n : "—") + '</b></span><button class="ad-sm" id="sCount">↻ إعادة الحساب الآن</button></div>' +
+      '<p class="g-note">العدد = الأعضاء المفعّلون (بدون حسابك)، ويتحدّث تلقائيًا عند إضافة عضو أو حذفه أو إيقافه. يظهر للزوار في الصفحة الرئيسية عندما يصل إلى ' + COUNT_MIN + '، وقبل ذلك تظهر مكانه عبارة «انضم إلى أوائل المشتركين».</p>';
     g("sGo").onclick = async () => {
       const wa = g("sWa").value.replace(/[^\d]/g, ""), mail = g("sMail").value.trim(), news = g("sNews").value.trim(), m = g("sMsg");
       if (mail && !/^\S+@\S+\.\S+$/.test(mail)) { m.className = "ad-msg no"; m.textContent = "اكتب البريد بصيغة صحيحة"; return }
