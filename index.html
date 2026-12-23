@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612231120"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612231123"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -1145,8 +1145,12 @@ const PZC = (() => {
       try { await call(FS + "requests/" + encodeURIComponent(email) + "?currentDocument.exists=false&key=" + PZ_FB.apiKey, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: enc({ name, email, portal, t: Date.now() }) }) }) }
       catch (e) { if (e.status !== 403 && e.status !== 409) throw e }
     },
-    // Firebase itself e-mails a link to choose the password (page password.html; text set by «node admin.js mail»)
-    sendPassLink: email => call(IDT + "sendOobCode?key=" + PZ_FB.apiKey, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ requestType: "PASSWORD_RESET", email }) }),
+    // Firebase itself e-mails a link to choose the password, in Arabic (sender and reply address: «node admin.js mail»);
+    // continueUrl = the button back to the platform on Firebase's page
+    async sendPassLink(email) {
+      const go = extra => call(IDT + "sendOobCode?key=" + PZ_FB.apiKey, { method: "POST", headers: { "Content-Type": "application/json", "X-Firebase-Locale": "ar" }, body: JSON.stringify(Object.assign({ requestType: "PASSWORD_RESET", email }, extra)) });
+      try { return await go({ continueUrl: "https://pantheredu.com/" }) } catch (e) { if (!/CONTINUE_URI|UNAUTHORIZED_DOMAIN/.test(e.code)) throw e; return go() }
+    },
     // the member's own password: checked with the current one first; Firebase then ends the sessions on other devices
     async changePass(cur, next) {
       const H = { method: "POST", headers: { "Content-Type": "application/json" } };
@@ -1351,7 +1355,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       go.disabled = true; go.textContent = "جاري الإرسال…"; err.textContent = "";
       try {
         await PZC.request(name, email, po.value);
-        card.innerHTML = '<h2>✅ وصل طلبك</h2><p class="g-hello" style="text-align:center;font-size:1.05rem;margin:6px 0 14px">أهلًا بك في Panther. عند تفعيل حسابك تصلك رسالة الدخول على بريدك:<br><b dir="ltr">' + esc(email) + '</b></p>' +
+        card.innerHTML = '<h2>✅ وصل طلبك</h2><p class="g-hello" style="text-align:center;font-size:1.05rem;margin:6px 0 14px">أهلًا بك في Panther. عند تفعيل حسابك تصلك رسالة من Panther فيها رابط لضبط كلمة المرور:<br><b dir="ltr">' + esc(email) + '</b></p>' +
           '<p class="g-note" style="text-align:center">تفقد أيضًا الرسائل غير المرغوبة (Spam).</p><button class="g-btn" id="jOk">حسنًا</button>';
         g("jOk").onclick = closeM;
       } catch (x) { err.textContent = PZC.msgOf(x); go.disabled = false; go.textContent = "إرسال طلب الاشتراك" }
@@ -1670,7 +1674,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
         let why = "";
         if (auto) try {
           await PZC.sendPassLink(email); PZC.owner.set(uid, { tmp: false }).catch(() => {});      // the member chooses the password from the link: nothing temporary to change
-          el.innerHTML = '<div class="ad-msg ok">✅ تم تفعيل حساب <bdi dir="ltr">' + esc(email) + '</bdi> وأُرسلت له رسالة فيها رابط لاختيار كلمة المرور. إذا لم تصله، فليبحث في Spam أو يضغط «نسيت كلمة المرور؟» في شاشة الدخول.</div>'; return;
+          el.innerHTML = '<div class="ad-msg ok">✅ تم تفعيل حساب <bdi dir="ltr">' + esc(email) + '</bdi> وأُرسلت له رسالة من Panther بعنوان «إعادة ضبط كلمة المرور»، فيها رابط يختار منه كلمة مروره. إذا لم تصله، فليبحث في Spam أو يضغط «نسيت كلمة المرور؟» في شاشة الدخول.</div>'; return;
         } catch (e) { why = "أُنشئ الحساب، لكن تعذّر الإرسال التلقائي (" + PZC.msgOf(e) + "). " }
         const txt = "أهلًا" + (name ? " " + name : "") + "،\n\nتم تفعيل حسابك في منصة Panther.\n\nالرابط: https://pantheredu.com\nاسم المستخدم: " + email + "\nكلمة المرور المؤقتة: " + password + "\nالبوابة: " + PORTAL[portal] + "\n\nغيّر كلمة المرور عند أول دخول، أو لاحقًا من: حسابي ← تغيير كلمة المرور.\n\nMMR GROUP";
         el.innerHTML = '<div class="ad-msg ' + (why ? "no" : "ok") + '">' + (esc(why) || "تم إنشاء الحساب ✔ ") + 'أرسل البيانات الآن، فلن تظهر كلمة المرور مرة أخرى:</div><div class="ad-cred" data-c style="direction:rtl;text-align:right;unicode-bidi:plaintext"></div><div class="ad-row" style="margin:0"><a class="ad-sm gold" style="flex:0;text-decoration:none" data-mail>✉️ فتح في برنامج البريد</a><button class="ad-sm" style="flex:0" data-cp>📋 نسخ الرسالة</button></div>';
