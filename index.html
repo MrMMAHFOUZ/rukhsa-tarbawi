@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612231123"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612231954"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -901,6 +901,18 @@ a.g-sect{text-decoration:none}
 .j-po{border:0;padding:0;margin:0 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.j-po legend{padding:0;margin-bottom:6px}
 .j-po input{position:absolute;opacity:0;pointer-events:none}.j-po span{display:block;text-align:center;border:1.5px solid #4a3f2a;border-radius:12px;padding:12px;background:#15130f;color:#f2e3c2;font-weight:700;cursor:pointer}
 .j-po input:checked+span{border-color:#F8D88A;background:rgba(226,176,69,.18);color:#fff}.j-po input:focus-visible+span{outline:2px solid #F8D88A;outline-offset:2px}
+/* «🧭 الجولة التعريفية» */
+.tr{position:fixed;inset:0;z-index:900;overflow:hidden;font-family:var(--f-text,"IBM Plex Sans Arabic"),"Segoe UI",Tahoma,sans-serif}
+.tr-hole{position:absolute;border-radius:16px;box-shadow:0 0 0 9999px rgba(5,4,2,.78),0 0 0 3px #F8D88A,0 0 26px 6px rgba(248,216,138,.45);transition:left .28s,top .28s,width .28s,height .28s}
+.tr-card{position:absolute;box-sizing:border-box;width:min(400px,calc(100% - 24px));max-height:calc(100% - 16px);overflow:auto;background:linear-gradient(170deg,#2a2111,#14110b 70%);border:1px solid rgba(226,176,69,.7);border-radius:18px;padding:16px 18px;color:#f3ead6;text-align:start;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+.tr-bar{height:5px;border-radius:5px;background:#3a3122;overflow:hidden;margin-bottom:10px}.tr-bar i{display:block;height:100%;background:linear-gradient(90deg,#D9A23A,#F8D88A);transition:width .28s}
+.tr-n{color:#cbbb98;font-size:.82rem}.tr-card h3{margin:4px 0 6px;font-size:1.22rem;line-height:1.5;color:#F8D88A}.tr-card p{margin:0;line-height:1.9;font-size:1rem}
+.tr-b{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.tr-b button{min-height:44px;border-radius:12px;border:1px solid #5a4c30;background:#221d14;color:#f2e3c2;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.tr-b .tr-next{border-color:transparent;background:linear-gradient(180deg,#F8D88A,#D9A23A);color:#1a1408;font-weight:800;min-width:104px}
+.tr-b .tr-skip{margin-inline-start:auto;border-color:transparent;background:none;color:#cbbb98;font-weight:400;padding:8px 6px}
+.tr-b button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.tr-hole,.tr-bar i{transition:none}}
 </style>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Panther – منصة تعليمية متكاملة" hidden>
@@ -1417,7 +1429,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     setTimeout(() => g("gName") && g("gName").focus(), 50);
   }
   // panels over the landing page (sign-in, portals, account)
-  const modal = g("pModal"), openM = () => { modal.hidden = false; card.parentNode.classList.toggle("wide", !!card.querySelector(".ad-tabs")) }, closeM = () => { modal.hidden = true; card.innerHTML = "" };
+  const modal = g("pModal"), openM = () => { modal.hidden = false; card.parentNode.classList.toggle("wide", !!card.querySelector(".ad-tabs")) }, closeM = () => { modal.hidden = true; card.innerHTML = ""; setTimeout(tourAuto, 700) };
   g("pX").onclick = closeM; modal.onclick = e => { if (e.target === modal) closeM() };
   addEventListener("keydown", e => { if (e.key === "Escape" && !modal.hidden) closeM() });
   const cnt = t => typeof Q !== "undefined" ? Q.filter(q => q.tr === t).length : 0;
@@ -1870,11 +1882,90 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       '<p class="g-note" style="text-align:center">لفتح بوابة أخرى تواصل مع إدارة المنصة.</p>';
     openM();
   }
+  /* ---------- «🧭 الجولة التعريفية»: lights up the real parts of the page one by one. Runs by itself for a new member (S.co.gt not set),
+     and any time from حسابي. pzTour(steps, end) is also used by the question screen (coTour).
+     step: { t: title, d: text, el: () => element (none = card in the middle), go: () => open the page it is on, ok / no: button texts } ---------- */
+  let TR = null;
+  window.pzTour = (steps, end) => {
+    if (TR) return;
+    const box = document.createElement("div"); box.className = "tr"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "trT"); box.setAttribute("aria-describedby", "trD"); box.dir = "rtl";
+    box.innerHTML = '<div class="tr-hole"></div><div class="tr-card"><div class="tr-bar"><i></i></div><small class="tr-n"></small><h3 id="trT"></h3><p id="trD"></p><div class="tr-b"><button class="tr-next" data-t="1"></button><button data-t="-1">السابق</button><button class="tr-skip" data-t="x"></button></div></div>';
+    document.documentElement.appendChild(box);               // outside <body>, so the page's own zoom does not move it
+    const $b = s => box.querySelector(s), hole = $b(".tr-hole"), cardB = $b(".tr-card"), back = document.activeElement; let i = 0, el = null;
+    const zoomOf = e => { if ("currentCSSZoom" in e) return 1; let z = 1; for (let p = e; p; p = p.parentElement) z *= parseFloat(getComputedStyle(p).zoom) || 1; return z };   // older browsers report unzoomed positions
+    const seen = e => { if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 4 && r.height > 4 && getComputedStyle(e).visibility !== "hidden" };
+    function place() {
+      const W = box.clientWidth, H = box.clientHeight, ch = cardB.offsetHeight, cw = cardB.offsetWidth;
+      if (!el || !seen(el)) { hole.style.cssText = "left:50%;top:50%;width:0;height:0"; cardB.style.left = (W - cw) / 2 + "px"; cardB.style.top = Math.max(8, (H - ch) / 2) + "px"; return }
+      const r = el.getBoundingClientRect(), z = zoomOf(el), pad = 7;
+      const L = Math.max(4, r.left * z - pad), T = Math.max(4, r.top * z - pad), R = Math.min(W - 4, r.right * z + pad), B = Math.min(H - 4, r.bottom * z + pad);
+      hole.style.cssText = "left:" + L + "px;top:" + T + "px;width:" + Math.max(0, R - L) + "px;height:" + Math.max(0, B - T) + "px";
+      const y = H - B >= ch + 22 ? B + 14 : T >= ch + 22 ? T - ch - 14 : H - ch - 12;      // under it, above it, or over its lower part when it fills the screen
+      cardB.style.top = Math.max(8, y) + "px"; cardB.style.left = Math.min(W - cw - 12, Math.max(12, (L + R) / 2 - cw / 2)) + "px";
+    }
+    function show(d) {
+      for (; i >= 0 && i < steps.length; i += d) {           // a part this member does not have is passed over
+        const s = steps[i]; if (s.go) s.go(); el = s.el ? s.el() : null; if (!s.el || seen(el)) break;
+      }
+      if (i >= steps.length) return stop(true); if (i < 0) { i = 0; el = null }
+      const s = steps[i], last = i === steps.length - 1;
+      $b("#trT").textContent = s.t; $b("#trD").textContent = s.d; $b(".tr-n").textContent = i + 1 + " من " + steps.length; $b(".tr-bar i").style.width = (i + 1) * 100 / steps.length + "%";
+      $b(".tr-next").textContent = s.ok || "التالي"; $b(".tr-skip").textContent = s.no || "تخطي الجولة"; $b('[data-t="-1"]').hidden = i === 0 || last;
+      if (el) el.scrollIntoView({ block: el.getBoundingClientRect().height * zoomOf(el) > innerHeight - 2 * (cardB.offsetHeight + 24) ? "start" : "center", inline: "center" });
+      place(); requestAnimationFrame(place); $b(".tr-next").focus({ preventScroll: true });
+    }
+    const step = d => { i += d; show(d) };
+    const keys = e => {                                      // the page behind does not react to the keyboard during the tour
+      e.stopImmediatePropagation(); const bs = [...box.querySelectorAll("button")].filter(b => !b.hidden);
+      if (e.key === "Escape") { e.preventDefault(); stop(false) }
+      else if (e.key === "ArrowLeft" && i < steps.length - 1) { e.preventDefault(); step(1) } else if (e.key === "ArrowRight" && i > 0) { e.preventDefault(); step(-1) }
+      else if (e.key === "Tab") { e.preventDefault(); const k = bs.indexOf(document.activeElement); bs[(k + (e.shiftKey ? -1 : 1) + bs.length) % bs.length].focus() }
+    };
+    const leave = () => stop(false), again = () => place();
+    function stop(done) {
+      if (!TR) return; TR = null; removeEventListener("keydown", keys, true); removeEventListener("resize", again); removeEventListener("scroll", again, true); removeEventListener("popstate", leave);
+      box.remove(); if (back && back.isConnected && back.focus) back.focus({ preventScroll: true }); end && end(done);
+    }
+    TR = box; addEventListener("keydown", keys, true); addEventListener("resize", again); addEventListener("scroll", again, true); addEventListener("popstate", leave);
+    box.onclick = e => { const b = e.target.closest("[data-t]"); if (!b) return; const a = b.dataset.t; if (a === "x") return stop(false); if (a === "1" && i === steps.length - 1) return stop(true); step(+a) };
+    show(1);
+  };
+  // the platform's tour: home page, then the member's portal
+  function tourStart(replay) {
+    if (TR || !PROFILE || typeof CO !== "function") return;
+    const c = CO(), p = pzCan("stu") && !pzCan("teach") ? "stu" : "teach", both = pzCan("stu") && pzCan("teach"), stu = p === "stu", first = String(PROFILE.name || "").trim().split(/\s+/)[0];
+    const home = () => { if (g("pHome").hidden || !modal.hidden) { closeM(); homePage() } }, port = () => { if (g("pPortal").hidden || !g("pPortal").querySelector('[data-pa="coach"]')) portalView(p) };
+    const q = s => () => gate.querySelector(s), pa = a => q('#pPortal [data-pa="' + a + '"]'), grid = n => () => gate.querySelectorAll("#pPortal .pp-grid")[n];
+    pzTour([
+      { t: "👋 أهلًا" + (first ? " " + first : "") + "، نوّرت Panther", d: "جولة سريعة في دقيقة واحدة تعرّفك على أهم ما في المنصة، وكيف تستفيد منها من أول يوم.", go: home, ok: "ابدأ الجولة", no: replay ? "إغلاق" : "تخطي الجولة" },
+      { t: both ? "🚪 بواباتك" : "🚪 بوابتك", d: both ? "من هنا تدخل إلى بوابة المعلمين أو بوابة الطلاب. حسابك مفعّل على الاثنتين." : "من هنا تدخل إلى " + (stu ? "بوابة الطلاب" : "بوابة المعلمين") + "، وفيها كل اختباراتك وأدواتك.", go: home, el: q(both ? ".px-portals" : stu ? ".px-card.s" : ".px-card.t") },
+      { t: "🔔 إشعاراتك وحسابك", d: "الجرس يخبرك بدعوات التحديات وتقريرك الأسبوعي وجديد المنصة. وبجانبه حسابك: أضف صورتك أو غيّر كلمة المرور.", go: home, el: q(".px-end") },
+      { t: "📈 تقدّمك أمامك", d: "هذه بوابتك. ترى هنا كم سؤالًا أنجزت ونسبة دقتك. تقدّمك محفوظ في حسابك، فتكمل من أي جهاز.", go: port, el: q("#pPortal .pp-hero") },
+      { t: "🎯 مدربي الشخصي", d: "أفضل نقطة بداية: اختبار تشخيصي قصير يحدد مستواك، ثم مهمة يومية مبنية على نقاط ضعفك.", go: port, el: pa("coach") },
+      { t: "⚔️ التحديات", d: "اختر أسئلة وادعُ زملاءك لحلها، ثم شاهدوا من يتصدر لوحة الترتيب.", go: port, el: pa("chal") },
+      { t: "💬 آراء المشتركين", d: "اقرأ تجارب زملائك، وشاركنا رأيك بعد أن تجرّب المنصة.", go: port, el: pa("rv") },
+      { t: "📚 الاختبارات", d: stu ? "تدرّب على STEP: الاستماع والقراءة والتراكيب والتحليل الكتابي. ومن «اختبر نفسك» تجرّب اختبارًا محاكيًا بزمن." : "تدرّب على الاختبار التربوي أو على تخصصك حسب المعايير. ومن «اختبر نفسك» تجرّب اختبارًا محاكيًا بزمن.", go: port, el: grid(0) },
+      { t: "🔁 أدوات المراجعة", d: "أخطاؤك تُجمع هنا تلقائيًا لتعيد حلها، ومعها الأسئلة التي علّمتها وحفظتها، وتحليل نقاط قوتك وضعفك.", go: port, el: grid(1) },
+      { t: "🚀 أنت جاهز", d: "ننصحك بالبدء بالاختبار التشخيصي، فهو يبني لك خطة تناسب مستواك. وتعيد هذه الجولة متى شئت من «حسابي».", go: port, ok: "🎯 ابدأ مع مدربي", no: "أستكشف بنفسي" }
+    ], done => {
+      const seenAll = done || (g("pPortal") && !g("pPortal").hidden);
+      c.gt = 1; if (!seenAll && !replay) c.tour = 1; else if (replay && seenAll) c.tour = 0;      // skipped at the start: the question screen does not start its own part either
+      persist(true);
+      if (done) return enter(PP[p].home, "coach");
+      if (!replay && window.toast) window.toast("🧭 تجد الجولة التعريفية في «حسابي» متى احتجتها");
+    });
+  }
+  // a new member: starts once the page is ready and no window (such as «تغيير كلمة المرور») is open
+  function tourAuto() {
+    if (TR || !PROFILE || PROFILE.owner || gate.hidden || !modal.hidden || (PZ_FB && !window.PZ_APP) || typeof CO !== "function" || typeof Q === "undefined") return;
+    if (tourDue()) tourStart(false);
+  }
+  function tourDue() { try { return !!PROFILE && !PROFILE.owner && typeof CO === "function" && !CO().gt && !CO().tour } catch (x) { return false } }
   function acctView() {
     const big = PROFILE.owner ? '<div class="g-sects">' + tile("admin", "⚙️", "لوحة إدارة المنصة", "الأعضاء · البوابات · إنشاء الحسابات") + '</div><div style="height:10px"></div>' : "";
     card.innerHTML = '<h2>👤 حسابي</h2><p class="g-hello" style="text-align:center;font-size:1.15rem;margin:0 0 6px">' + esc(PROFILE.name) + (PROFILE.owner ? ' <span class="ad-owner">· مدير المنصة</span>' : "") + '</p>' +
       '<p class="g-note" style="text-align:center;margin:0 0 16px">' + (PZ_FB ? esc(PROFILE.email || "") + '<br>' + (PROFILE.owner ? "" : "البوابات المتاحة لك: " + PORTAL[PROFILE.portal] + "<br>") + 'تقدّمك محفوظ في حسابك، وتجده على أي جهاز تدخل منه.' : 'حسابك وتقدّمك محفوظان على هذا الجهاز وهذا المتصفح.') + '</p>' + photoBlock() + big +
-      '<div class="g-sects">' + (pzCan("teach") ? tile("teach", "🎓", "بوابة المعلمين", "الرخصة المهنية والتخصص") : "") + (pzCan("stu") ? tile("stu", "🎒", "بوابة الطلاب", "اللغة الإنجليزية والقدرات والتحصيلي") : "") + tile("reviews", "💬", "آراء المشتركين", "اقرأ آراء زملائك عن المنصة وشاركنا رأيك") + (PZ_FB ? tile("pass", "🔑", "تغيير كلمة المرور", "اختر كلمة مرور خاصة بك") : "") + '</div>' +
+      '<div class="g-sects">' + (pzCan("teach") ? tile("teach", "🎓", "بوابة المعلمين", "الرخصة المهنية والتخصص") : "") + (pzCan("stu") ? tile("stu", "🎒", "بوابة الطلاب", "اللغة الإنجليزية والقدرات والتحصيلي") : "") + tile("reviews", "💬", "آراء المشتركين", "اقرأ آراء زملائك عن المنصة وشاركنا رأيك") + tile("tour", "🧭", "جولة تعريفية", "تعرّف على مزايا المنصة في دقيقة") + (PZ_FB ? tile("pass", "🔑", "تغيير كلمة المرور", "اختر كلمة مرور خاصة بك") : "") + '</div>' +
       '<div class="g-links"><button id="gOut">تسجيل الخروج</button><button id="gSwitch">الدخول بحساب آخر</button></div>';
     wire(); const out = async () => {
       if (PZ_FB) { try { await pzFlush() } catch (x) {} await PZC.logout() }   // also removes this device's copy of the bank
@@ -2093,7 +2184,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     const need = { teach: "teach", spec: "teach", edu: "teach", sim: "teach", stu: "stu", en: "stu" }[a];
     if (need && !pzCan(need)) return lockedView(need);
     if (a === "admin") return PROFILE.owner ? adminView() : undefined;
-    ({ teach: () => portalView("teach"), stu: () => portalView("stu"), spec: specView, acct: acctView, pass: () => passView(), reviews: () => rvView(null),
+    ({ teach: () => portalView("teach"), stu: () => portalView("stu"), spec: specView, acct: acctView, tour: () => tourStart(true), pass: () => passView(), reviews: () => rvView(null),
        edu: () => enter("edu"), en: () => enter("stuen"), sim: () => enter("edu", "sim") }[a] || (() => {}))();
   }
   // a button inside a clickable card must not also fire the card
@@ -2116,6 +2207,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   window.pzBack = () => { if (history.state && history.state.pz === "app") history.back(); else showGate() };
   window.pzPortalView = p => portalView(p); window.pzEnter = (id, how) => enter(id, how); window.pzCloseM = () => closeM(); window.pzNav = st => navPush(st);
   function show() {
+    setTimeout(tourAuto, 900);
     gate.hidden = false; document.body.classList.add("gated"); paintHome();
     if (!pubLoaded) { pubLoaded = true; loadPub() }
     if (window.pzWeeklyNew && window.pzWeeklyNew()) g("pDot").hidden = false;   // a new weekly report waits in the bell
@@ -2132,7 +2224,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       g("cStu").textContent = ns ? "🔤 " + ns.toLocaleString("en-US") + " سؤالًا للطلاب" : "";
     } catch (x) {}
   }
-  const takeNext = () => { let nx = null; try { nx = sessionStorage.getItem("rm_next"); sessionStorage.removeItem("rm_next") } catch (x) {} return nx };
+  const takeNext = () => { let nx = null; try { nx = sessionStorage.getItem("rm_next"); sessionStorage.removeItem("rm_next") } catch (x) {} return nx === "acct" && tourDue() ? null : nx };   // a new member sees the tour, not the account window
   function loadingView(msg) { card.innerHTML = '<h2>⏳ لحظات…</h2><p class="g-hello" style="text-align:center;font-size:1.05rem;margin:6px 0 14px">' + esc(msg) + '</p>'; openM() }
   // website build: the bank and the member's progress are fetched after sign-in, then the app script (held back as text) runs
   function pzBoot(entered) {
@@ -4380,22 +4472,16 @@ window.pzWeekly = () => {
 };
 window.pzWeeklyNew = () => { try { return typeof S !== "undefined" && S.co && localStorage.getItem("pz_wr_seen") !== String(weekOf(today())) && Object.keys(S.co.days || {}).length > 0 } catch (e) { return false } };
 window.pzWeeklySeen = () => { try { localStorage.setItem("pz_wr_seen", String(weekOf(today()))) } catch (e) {} };
-/* ---------- first visit: a short tour ---------- */
+/* ---------- first time on the question screen: the second part of the tour (engine: window.pzTour) ---------- */
 function coTour() {
-  const c = CO(); if (c.tour) return;
-  const steps = [
-    ["👋 أهلًا بك في Panther", "خلال دقيقة نعرّفك بأهم ما في المنصة. يمكنك تخطي الجولة في أي وقت."],
-    ["🎯 مدربي الشخصي", "زر «مدربي» في الأعلى هو نقطة البداية: اختبار تشخيصي يحدد مستواك، ثم نسبة جاهزيتك لكل معيار، ومهمة يومية مبنية على نقاط ضعفك."],
-    ["✎ الحل والتعلّم", "اختر إجابتك فتظهر النتيجة والشرح فورًا. زر «📖 أحكيلك» يعطيك قصة تثبّت المعلومة، و«⚑» يعلّم السؤال لمراجعته لاحقًا."],
-    ["🔁 لا تنسَ ما تعلمته", "كل سؤال تخطئ فيه يعود لك في «المراجعة الذكية» غدًا، ثم بعد أيام متباعدة حتى يثبت. حافظ على هدفك اليومي لتزيد سلسلتك 🔥 وتجمع الأوسمة."],
-    ["↩️ التنقل", "سهم الرجوع أعلى الشاشة (وزر الرجوع في جوالك) يعيدك إلى البوابة. ويمكنك تثبيت المنصة على جوالك كتطبيق من زر التثبيت في الصفحة الرئيسية."]];
-  let i = 0;
-  const show = () => modal('<div class="co-tour"><div class="co-dots">' + steps.map((_, j) => '<i' + (j === i ? ' class="on"' : "") + "></i>").join("") + '</div><h3>' + steps[i][0] + "</h3><p>" + steps[i][1] + '</p></div><div class="mact"><button class="btn pri" id="tNext">' + (i < steps.length - 1 ? "التالي" : "ابدأ مع مدربي 🎯") + '</button><button class="btn" id="tSkip">' + (i < steps.length - 1 ? "تخطي" : "إغلاق") + "</button></div>",
-    b => {
-      b.querySelector("#tSkip").onclick = () => { c.tour = 1; persist(true); closeModal() };
-      b.querySelector("#tNext").onclick = () => { if (++i < steps.length) return show(); c.tour = 1; persist(true); closeModal(); view = "coach"; render(); window.scrollTo(0, 0) };
-    });
-  show();
+  const c = CO(), op = () => document.querySelector("#mn .opts"); if (c.tour || view !== "q" || !op() || !$("mod").hidden || !window.pzTour) return;
+  window.pzTour([
+    { t: "✎ حل السؤال", d: "اختر إجابتك، فتظهر لك النتيجة والشرح فورًا.", el: op },
+    { t: "🧰 أدوات السؤال", d: "«مراجعة لاحقًا» تعلّم السؤال لتعود إليه، و«المفضلة» تحفظه. و«اشرح لي» يعطيك شرحًا أوسع، وفي بعض الأسئلة تجد قصة تثبّت المعلومة.", el: () => document.querySelector("#mn .act") },
+    { t: "🗂️ لوحة الأسئلة", d: "افتحها لتختار القسم أو المعيار، وتنتقل إلى أي سؤال، وتعرض أخطاءك وحدها.", el: () => $("bSide") },
+    { t: "⏱️ اختبر نفسك", d: "اختبار محاكٍ بزمن، تظهر نتيجته وتحليله عند التسليم.", el: () => $("mSim") },
+    { t: "↩️ العودة إلى بوابتك", d: "سهم الرجوع هنا، وزر الرجوع في جوالك، يعيدانك إلى البوابة. إجاباتك تُحفظ تلقائيًا. بالتوفيق!", el: () => $("bBack"), ok: "ابدأ الحل", no: "إغلاق" }
+  ], () => { c.tour = 1; persist(true) });
 }
 
 /* ---------- «⚔️ التحديات»: a member picks questions and invites other members; everyone answers the same questions
