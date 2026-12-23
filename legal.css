@@ -1,0 +1,24 @@
+/* shared by privacy.html and terms.html (copied to the site by pages.ps1) */
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:#0c0a08;color:#efe6d2;font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;line-height:1.95;font-size:1.02rem}
+main{max-width:820px;margin:0 auto;padding:28px 18px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:26px}
+.top b{font-size:1.35rem;color:#F8D88A}
+a{color:#F8D88A}
+a:focus-visible{outline:2px solid #F8D88A;outline-offset:3px;border-radius:4px}
+.back{border:1px solid rgba(226,176,69,.55);border-radius:999px;padding:6px 16px;text-decoration:none;white-space:nowrap}
+h1{font-size:1.9rem;line-height:1.4;margin:0 0 4px;color:#fff}
+h2{font-size:1.22rem;margin:34px 0 8px;color:#F8D88A}
+.date{color:#b9ab8b;margin:0 0 18px}
+.sum{border:1px solid rgba(226,176,69,.45);border-radius:14px;background:#17130d;padding:14px 18px}
+.sum p{margin:0}
+ul{padding-inline-start:22px;margin:8px 0}
+li{margin:5px 0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;margin:10px 0;min-width:520px}
+th,td{border:1px solid #3a3122;padding:9px 12px;text-align:start;vertical-align:top}
+th{background:#1d1912;color:#F8D88A}
+footer{margin-top:44px;border-top:1px solid #3a3122;padding-top:16px;color:#b9ab8b;font-size:.92rem}
+@media (max-width:560px){h1{font-size:1.55rem}main{padding-top:18px}}
+@media print{body{background:#fff;color:#000}h1,h2,a,th,.top b{color:#000}.sum,th{background:#fff}.back{display:none}}

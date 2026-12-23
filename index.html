@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612230857"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612230906"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -632,7 +632,7 @@ body.gated{overflow:hidden}
 .px-ftag::before,.px-ftag::after{content:"";width:min(220px,16vw);height:1px;background:linear-gradient(90deg,transparent,rgba(226,176,69,.7))}
 .px-ftag::after{transform:scaleX(-1)}
 .px-fnote{margin:12px 0 0;font-size:.82rem;color:#a99d84;line-height:1.8}
-.px-fnote b{color:var(--pg2)}
+.px-fnote b{color:var(--pg2)}.px-fnote a{color:#cfc2a5;display:inline-block;padding:4px 2px}.px-fnote a:hover{color:var(--pg2)}.g-note.legal{text-align:center}.g-note.legal a{color:var(--pg2)}
 /* a portal's own page: its services, progress and review tools */
 .pp{max-width:1300px;width:100%;margin:0 auto;padding:16px max(18px,4vw) 0}
 .pp-back{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid rgba(226,176,69,.5);color:var(--pg2);border-radius:999px;padding:7px 18px;font:inherit;font-weight:700;cursor:pointer}
@@ -974,7 +974,7 @@ a.g-sect{text-decoration:none}
   <div id="pPortal" hidden></div>
   <footer class="px-foot">
     <div class="px-ftag">PANTHER · LEARN SMART, ACHIEVE MORE</div>
-    <p class="px-fnote"><b>منصة Panther مجانية وجميع الحقوق محفوظة</b> · نسألكم الدعاء 🤲<br><b>MMR GROUP</b></p>
+    <p class="px-fnote"><b>منصة Panther مجانية خلال عام الإطلاق · جميع الحقوق محفوظة</b> · نسألكم الدعاء 🤲<br><b>MMR GROUP</b><br><a href="https://pantheredu.com/privacy.html">سياسة الخصوصية</a> · <a href="https://pantheredu.com/terms.html">شروط الاستخدام</a></p>
   </footer>
  </div>
  <div class="p-modal" id="pModal" hidden><div class="g-card"><button class="p-x" id="pX" aria-label="إغلاق">×</button><div id="gCard"></div></div></div>
@@ -1235,7 +1235,7 @@ const PZC = (() => {
       set: (uid, obj) => put("members/" + uid, obj),
       async remove(uid) {
         await call(FS + "members/" + uid, { method: "DELETE", headers: await auth() });
-        await call(FS + "progress/" + uid, { method: "DELETE", headers: await auth() }).catch(() => {});
+        for (const col of ["progress", "photos", "reviews", "chdir"]) await call(FS + col + "/" + uid, { method: "DELETE", headers: await auth() }).catch(() => {});   // as promised in privacy.html
       }
     }
   };
@@ -1268,7 +1268,8 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       '<label class="g-fld">' + iUser + '<input id="gName" name="username" type="email" dir="ltr" placeholder="البريد الإلكتروني (اسم المستخدم)" maxlength="120" autocomplete="username" required></label>' +
       '<label class="g-fld">' + iLock + '<input id="gPass" name="password" type="password" dir="ltr" placeholder="كلمة المرور" maxlength="128" autocomplete="current-password" required></label>' +
       '<div class="g-err" id="gErr">' + esc(note) + '</div><button class="g-btn" type="submit" id="gGo">دخول ⇦</button></form>' +
-      '<p class="g-note">الحسابات تُنشأ من إدارة المنصة فقط. إذا لم يصلك اسم مستخدم وكلمة مرور، تواصل مع إدارة المنصة.</p>';
+      '<p class="g-note">الحسابات تُنشأ من إدارة المنصة فقط. إذا لم يصلك اسم مستخدم وكلمة مرور، تواصل مع إدارة المنصة.</p>' +
+      '<p class="g-note legal">بتسجيل دخولك فأنت توافق على <a href="https://pantheredu.com/terms.html" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="https://pantheredu.com/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</p>';
     g("gForm").onsubmit = async e => {
       e.preventDefault();
       const email = g("gName").value.trim().toLowerCase(), pass = g("gPass").value, err = g("gErr"), go = g("gGo");
