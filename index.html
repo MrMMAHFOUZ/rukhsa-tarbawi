@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612230921"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612231012"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -894,6 +894,12 @@ a.g-sect{text-decoration:none}
 .ad-h3{margin:14px 0 8px;font-size:1rem;color:#F8D88A}
 @media (min-width:761px) and (max-width:1100px){.px-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.px-bar .px-bi:nth-child(3){border-inline-start:0}.px-bar .px-bi:nth-child(n+3){border-top:1px solid rgba(226,176,69,.3)}.px-contact{border-radius:0 0 0 18px}}
 @media (max-width:600px){.rv-top{grid-template-columns:1fr;gap:12px}.rv-grid{columns:1}.rv-pick button{font-size:2.3rem}.ac-av{width:60px;height:60px}}
+/* «اشتراك جديد» + change password */
+.g-new{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px;padding-top:14px;border-top:1px solid rgba(226,176,69,.25);color:#cfc2a5}
+.g-new button{border:1.5px solid #D9A23A;background:none;color:#F8D88A;border-radius:12px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer}.g-new button:hover{background:rgba(226,176,69,.12)}
+.j-po{border:0;padding:0;margin:0 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.j-po legend{padding:0;margin-bottom:6px}
+.j-po input{position:absolute;opacity:0;pointer-events:none}.j-po span{display:block;text-align:center;border:1.5px solid #4a3f2a;border-radius:12px;padding:12px;background:#15130f;color:#f2e3c2;font-weight:700;cursor:pointer}
+.j-po input:checked+span{border-color:#F8D88A;background:rgba(226,176,69,.18);color:#fff}.j-po input:focus-visible+span{outline:2px solid #F8D88A;outline-offset:2px}
 </style>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="Panther – منصة تعليمية متكاملة" hidden>
@@ -1117,7 +1123,7 @@ const PZC = (() => {
   function useMember(m) {
     if (!m) throw fail("NOT_MEMBER");                        // signed in, but the owner has not added this account to the platform
     if (m.off) throw fail("SUSPENDED");
-    PZ.name = m.name || ""; PZ.portal = m.portal || "all"; PZ.owner = m.role === "owner"; saveAuth();
+    PZ.name = m.name || ""; PZ.portal = m.portal || "all"; PZ.owner = m.role === "owner"; PZ.tmp = m.tmp === true; saveAuth();
     PROFILE = pzProfile();
   }
   return {
@@ -1132,6 +1138,21 @@ const PZC = (() => {
     // on every visit: the owner may have changed this member's portal, suspended or removed them
     async refresh() { try { useMember(str(await get("members/" + PZ.uid))) } catch (e) { if (e.code === "NET") return; throw e } },
     async logout() { PZ = null; saveAuth(); await cacheClear() },
+    // «اشتراك جديد»: a visitor's join request, one per e-mail. The server refuses a second one (403/409): the first is already waiting
+    async request(name, email, portal) {
+      try { await call(FS + "requests/" + encodeURIComponent(email) + "?currentDocument.exists=false&key=" + PZ_FB.apiKey, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: enc({ name, email, portal, t: Date.now() }) }) }) }
+      catch (e) { if (e.status !== 403 && e.status !== 409) throw e }
+    },
+    // the member's own password: checked with the current one first; Firebase then ends the sessions on other devices
+    async changePass(cur, next) {
+      const H = { method: "POST", headers: { "Content-Type": "application/json" } };
+      let j; try { j = await call(IDT + "signInWithPassword?key=" + PZ_FB.apiKey, Object.assign({ body: JSON.stringify({ email: PZ.email, password: cur, returnSecureToken: true }) }, H)) }
+      catch (e) { if (/^INVALID_(LOGIN_CREDENTIALS|PASSWORD)$/.test(e.code)) throw new Error("كلمة المرور الحالية غير صحيحة"); throw e }
+      if (j.localId !== PZ.uid) throw fail("NO_AUTH");
+      const n = await call(IDT + "update?key=" + PZ_FB.apiKey, Object.assign({ body: JSON.stringify({ idToken: j.idToken, password: next, returnSecureToken: true }) }, H));
+      PZ.idToken = n.idToken || j.idToken; PZ.refresh = n.refreshToken || j.refreshToken; PZ.exp = Date.now() + (+(n.expiresIn || j.expiresIn) - 120) * 1000; saveAuth();
+      if (PZ.tmp) { PZ.tmp = false; saveAuth(); await put("members/" + PZ.uid, { tmp: false }).catch(() => {}) }
+    },
     // the bank: bank/meta { v, t, s } + bank/t-<v>-<i> (teachers) and bank/s-<v>-<i> (students): each part is the full-length
     // list with the other portal's questions blanked, so question numbers stay the same for everybody
     async bank(onStep) {
@@ -1220,6 +1241,8 @@ const PZC = (() => {
       async syncCount(ms) { ms = ms || await list("members"); const n = ms.filter(m => m.role !== "owner" && !m.off).length; await put("public/site", { n, nAt: Date.now() }); return n },
       messages: () => list("messages").then(a => a.sort((x, y) => (y.t || 0) - (x.t || 0))),
       delMsg: async id => call(FS + "messages/" + id, { method: "DELETE", headers: await auth() }),
+      requests: () => list("requests").then(a => a.sort((x, y) => (y.t || 0) - (x.t || 0))),
+      delRequest: async id => call(FS + "requests/" + encodeURIComponent(id), { method: "DELETE", headers: await auth() }),
       reviews: () => list("reviews").then(a => a.sort((x, y) => (y.t || 0) - (x.t || 0))),
       setReview: (uid, ok) => put("reviews/" + uid, { ok }),
       delReview: async uid => call(FS + "reviews/" + uid, { method: "DELETE", headers: await auth() }),
@@ -1229,7 +1252,7 @@ const PZC = (() => {
       async add(email, password, name, portal) {
         const j = await call(IDT + "signUp?key=" + PZ_FB.apiKey, { method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ email, password, returnSecureToken: false }) });   // creates the sign-in only; the owner's session is untouched
-        await put("members/" + j.localId, { email, name: name || "", portal: portal || "all", off: false, role: "member", at: Date.now() });
+        await put("members/" + j.localId, { email, name: name || "", portal: portal || "all", off: false, role: "member", at: Date.now(), tmp: true });   // tmp: the first password, to be changed by the member
         return j.localId;
       },
       set: (uid, obj) => put("members/" + uid, obj),
@@ -1268,8 +1291,9 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       '<label class="g-fld">' + iUser + '<input id="gName" name="username" type="email" dir="ltr" placeholder="البريد الإلكتروني (اسم المستخدم)" maxlength="120" autocomplete="username" required></label>' +
       '<label class="g-fld">' + iLock + '<input id="gPass" name="password" type="password" dir="ltr" placeholder="كلمة المرور" maxlength="128" autocomplete="current-password" required></label>' +
       '<div class="g-err" id="gErr">' + esc(note) + '</div><button class="g-btn" type="submit" id="gGo">دخول ⇦</button></form>' +
-      '<p class="g-note">الحسابات تُنشأ من إدارة المنصة فقط. إذا لم يصلك اسم مستخدم وكلمة مرور، تواصل مع إدارة المنصة.</p>' +
+      '<div class="g-new"><span>أول مرة هنا؟</span><button type="button" id="gNew">✨ اشتراك جديد</button></div>' +
       '<p class="g-note legal">بتسجيل دخولك فأنت توافق على <a href="https://pantheredu.com/terms.html" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="https://pantheredu.com/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</p>';
+    g("gNew").onclick = () => joinView(g("gName").value.trim());
     g("gForm").onsubmit = async e => {
       e.preventDefault();
       const email = g("gName").value.trim().toLowerCase(), pass = g("gPass").value, err = g("gErr"), go = g("gGo");
@@ -1284,6 +1308,57 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       } catch (x) { err.textContent = PZC.msgOf(x); go.disabled = false; go.textContent = "دخول ⇦" }
     };
     setTimeout(() => g("gName") && g("gName").focus(), 50);
+  }
+  // a visitor's join request: it reaches the owner's panel (tab 🆕 الطلبات); the owner creates the account and sends the first password
+  function joinView(mail) {
+    card.innerHTML = '<h2>✨ اشتراك جديد</h2><form id="jForm"><p class="g-note" style="text-align:center;font-size:.95rem;margin:0 0 12px">اكتب بياناتك، وتصلك كلمة المرور على بريدك بعد تفعيل حسابك.</p>' +
+      '<label class="ad-lbl" for="jN">الاسم (اختياري)</label><label class="g-fld">' + iUser + '<input id="jN" name="name" maxlength="60" autocomplete="name"></label>' +
+      '<label class="ad-lbl" for="jE">البريد الإلكتروني</label><label class="g-fld">' + iUser + '<input id="jE" name="email" type="email" dir="ltr" maxlength="120" autocomplete="email" required></label>' +
+      '<fieldset class="j-po"><legend class="ad-lbl">أنا</legend><label><input type="radio" name="jp" value="teach"><span>🎓 معلم</span></label><label><input type="radio" name="jp" value="stu"><span>🎒 طالب</span></label></fieldset>' +
+      '<div class="g-err" id="jErr" role="alert"></div><button class="g-btn" type="submit" id="jGo">إرسال طلب الاشتراك</button></form>' +
+      '<p class="g-note legal">بإرسال الطلب فأنت توافق على <a href="https://pantheredu.com/terms.html" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="https://pantheredu.com/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</p><div class="g-links"><button id="jBack">→ لدي حساب، تسجيل الدخول</button><span></span></div>';
+    if (mail) g("jE").value = mail;
+    g("jBack").onclick = () => pzLoginView();
+    g("jForm").onsubmit = async e => {
+      e.preventDefault();
+      const name = g("jN").value.trim().replace(/\s+/g, " ").slice(0, 60), email = g("jE").value.trim().toLowerCase(), po = card.querySelector('[name="jp"]:checked'), err = g("jErr"), go = g("jGo");
+      if (!/^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/.test(email)) { err.textContent = "اكتب البريد الإلكتروني بصيغة صحيحة، مثل name@gmail.com"; return }
+      if (!po) { err.textContent = "اختر: معلم أم طالب"; return }
+      go.disabled = true; go.textContent = "جاري الإرسال…"; err.textContent = "";
+      try {
+        await PZC.request(name, email, po.value);
+        card.innerHTML = '<h2>✅ وصل طلبك</h2><p class="g-hello" style="text-align:center;font-size:1.05rem;margin:6px 0 14px">أهلًا بك في Panther. بعد تفعيل حسابك تصلك كلمة المرور على بريدك:<br><b dir="ltr">' + esc(email) + '</b></p>' +
+          '<p class="g-note" style="text-align:center">إذا لم تجد الرسالة، فابحث في الرسائل غير المرغوبة (Spam).</p><button class="g-btn" id="jOk">حسنًا</button>';
+        g("jOk").onclick = closeM;
+      } catch (x) { err.textContent = PZC.msgOf(x); go.disabled = false; go.textContent = "إرسال طلب الاشتراك" }
+    };
+    setTimeout(() => g("jN") && g("jN").focus(), 50);
+  }
+  // the member's own password (account menu; offered after the first sign-in with the password the owner sent)
+  function passView(first) {
+    card.innerHTML = '<h2>🔑 تغيير كلمة المرور</h2><form id="cForm" autocomplete="on"><p class="g-note" style="text-align:center;font-size:.95rem;margin:0 0 12px">' +
+      (first ? 'أهلًا بك! كلمة مرورك الحالية مؤقتة. اختر الآن كلمة مرور خاصة بك لا يعرفها غيرك.' : 'اختر كلمة مرور لا تستخدمها في مواقع أخرى. سيُسجَّل خروجك من أجهزتك الأخرى.') + '</p>' +
+      '<input type="email" name="username" autocomplete="username" value="' + esc(PROFILE.email || "") + '" hidden>' +
+      '<label class="ad-lbl" for="c0">كلمة المرور الحالية</label><label class="g-fld">' + iLock + '<input id="c0" type="password" dir="ltr" maxlength="128" autocomplete="current-password" required></label>' +
+      '<label class="ad-lbl" for="c1">كلمة المرور الجديدة (8 أحرف على الأقل)</label><label class="g-fld">' + iLock + '<input id="c1" type="password" dir="ltr" maxlength="128" autocomplete="new-password" required></label>' +
+      '<label class="ad-lbl" for="c2">أعد كتابة الجديدة</label><label class="g-fld">' + iLock + '<input id="c2" type="password" dir="ltr" maxlength="128" autocomplete="new-password" required></label>' +
+      '<div class="g-err" id="cErr2" role="alert"></div><button class="g-btn" type="submit" id="cGo2">حفظ كلمة المرور</button></form>' +
+      '<div class="g-links"><button id="cBack">' + (first ? "لاحقًا" : "→ حسابي") + '</button><span></span></div>';
+    g("cBack").onclick = first ? closeM : acctView;
+    g("cForm").onsubmit = async e => {
+      e.preventDefault();
+      const a = g("c0").value, b = g("c1").value, err = g("cErr2"), go = g("cGo2");
+      if (b.length < 8) { err.textContent = "كلمة المرور الجديدة قصيرة: 8 أحرف على الأقل"; return }
+      if (b !== g("c2").value) { err.textContent = "كلمتا المرور الجديدتان غير متطابقتين"; return }
+      if (a === b) { err.textContent = "اختر كلمة مرور مختلفة عن الحالية"; return }
+      go.disabled = true; go.textContent = "جاري الحفظ…"; err.textContent = "";
+      try {
+        await PZC.changePass(a, b);
+        card.innerHTML = '<h2>✅ تغيّرت كلمة المرور</h2><p class="g-hello" style="text-align:center;font-size:1.05rem;margin:6px 0 14px">استخدم كلمة المرور الجديدة في المرة القادمة.</p><button class="g-btn" id="cOk">حسنًا</button>';
+        g("cOk").onclick = closeM;
+      } catch (x) { err.textContent = rvErr(x); go.disabled = false; go.textContent = "حفظ كلمة المرور" }
+    };
+    openM();
   }
   function loginView() {
     if (PZ_FB) return pzLoginView();
@@ -1535,9 +1610,46 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   }
   // owner: reviews waiting for approval (a dot on the bell, a line in it, and the ⭐ الآراء tab of the panel)
   let rvOwnAt = 0;
+  const RQ = { pend: 0 };
   async function rvOwnerCheck() {
-    if (!PZ_FB || !PROFILE || !PROFILE.owner || Date.now() - rvOwnAt < 120000) return; rvOwnAt = Date.now();
+    if (!PZ_FB || !PROFILE || !PROFILE.owner || Date.now() - rvOwnAt < 110000) return; rvOwnAt = Date.now();
+    try {      // new join requests: the bell's dot, a soft chime and a message (once for each new request)
+      const qs = await PZC.owner.requests(); RQ.pend = qs.length;
+      if (qs.length) { g("pDot").hidden = false; let seen = 0; try { seen = +(localStorage.getItem("pz_rq_seen") || 0) } catch (x) {}
+        if (qs[0].t > seen) { try { localStorage.setItem("pz_rq_seen", String(qs[0].t)) } catch (x) {} if (window.pzDing) window.pzDing(); if (window.toast) window.toast("🆕 طلب اشتراك جديد من " + (qs[0].name || qs[0].email)) } }
+    } catch (x) {}
     try { const rs = await PZC.owner.reviews(); RVS.pend = rs.filter(r => !r.ok).length; if (RVS.pend) g("pDot").hidden = false } catch (x) {}
+  }
+  if (PZ_FB) setInterval(() => { if (!document.hidden) rvOwnerCheck() }, 120000);
+  const adRqTab = () => { const b = card.querySelector('[data-tab="rq"]'); if (b) b.textContent = "🆕 الطلبات" + (RQ.pend ? " (" + RQ.pend + ")" : "") };
+  async function adReq() {
+    const B = g("adBody"); B.innerHTML = '<div class="ad-msg">جاري تحميل الطلبات…</div>';
+    let rs; try { rs = await PZC.owner.requests() } catch (e) { B.innerHTML = '<div class="ad-msg no">' + esc(PZC.msgOf(e)) + '</div>'; return }
+    const count = () => { RQ.pend = rs.length; adRqTab(); const c = g("rqN"); if (c) c.textContent = "طلبات بانتظارك: " + rs.length };
+    B.innerHTML = '<div class="ad-stats"><span id="rqN"></span></div>' + (rs.length ? '<p class="g-note">«إنشاء الحساب» يولّد كلمة مرور مؤقتة، ثم ترسلها للمشترك. سيُطلب منه تغييرها عند أول دخول.</p><div class="ad-list">' + rs.map(r =>
+      '<div class="ad-mail" data-q="' + esc(r.id) + '"><div class="ad-mh"><b dir="ltr">' + esc(r.email || r.id) + '</b><small>' + (r.portal === "stu" ? "🎒 طالب" : "🎓 معلم") + '</small><small>' + rvAgo(r.t || 0) + '</small></div>' +
+      '<div class="ad-row" style="margin:8px 0"><div><label class="ad-lbl">الاسم</label><input class="ad-in" data-n maxlength="60" value="' + esc(r.name || "") + '" placeholder="لم يكتب اسمًا"></div><div><label class="ad-lbl">البوابة</label>' + adPortalSel(r.portal === "stu" ? "stu" : "teach", "data-p") + '</div></div>' +
+      '<div class="ad-row" style="margin:0"><button class="ad-sm gold" style="flex:0" data-ok>✅ إنشاء الحساب</button><button class="ad-sm red" style="flex:0" data-no>🗑 حذف الطلب</button></div><div class="ad-msg" data-m></div></div>').join("") + '</div>'
+      : '<p class="g-note" style="text-align:center;font-size:.95rem">لا توجد طلبات جديدة. تصلك هنا طلبات «اشتراك جديد» من شاشة الدخول.</p>');
+    count();
+    B.querySelectorAll("[data-q]").forEach(el => {
+      const id = el.dataset.q, r = rs.find(x => x.id === id), $q = s => el.querySelector(s), gone = () => { rs = rs.filter(x => x.id !== id); count() };
+      $q("[data-no]").onclick = async () => {
+        if (!confirm("حذف طلب " + (r.email || id) + "؟")) return;
+        try { await PZC.owner.delRequest(id); gone(); el.remove() } catch (e) { $q("[data-m]").className = "ad-msg no"; $q("[data-m]").textContent = PZC.msgOf(e) }
+      };
+      $q("[data-ok]").onclick = async () => {
+        const email = r.email || id, name = $q("[data-n]").value.trim(), portal = $q("[data-p]").value, password = adPass(), m = $q("[data-m]"), ok = $q("[data-ok]");
+        ok.disabled = true; m.className = "ad-msg"; m.textContent = "جاري الإنشاء…";
+        try { await PZC.owner.add(email, password, name, portal) } catch (e) { ok.disabled = false; m.className = "ad-msg no"; m.textContent = PZC.msgOf(e); return }
+        adData = null; PZC.owner.syncCount().then(pubCount).catch(() => {}); PZC.owner.delRequest(id).catch(() => {}); gone();
+        const txt = "أهلًا" + (name ? " " + name : "") + "،\n\nتم تفعيل حسابك في منصة Panther.\n\nالرابط: https://pantheredu.com\nاسم المستخدم: " + email + "\nكلمة المرور المؤقتة: " + password + "\nالبوابة: " + PORTAL[portal] + "\n\nغيّر كلمة المرور عند أول دخول، أو لاحقًا من: حسابي ← تغيير كلمة المرور.\n\nMMR GROUP";
+        el.innerHTML = '<div class="ad-msg ok">تم إنشاء الحساب ✔ أرسل البيانات الآن، فلن تظهر كلمة المرور مرة أخرى:</div><div class="ad-cred" data-c style="direction:rtl;text-align:right;unicode-bidi:plaintext"></div><div class="ad-row" style="margin:0"><a class="ad-sm gold" style="flex:0;text-decoration:none" data-mail>✉️ إرسال بالبريد</a><button class="ad-sm" style="flex:0" data-cp>📋 نسخ الرسالة</button></div>';
+        $q("[data-c]").textContent = txt;
+        $q("[data-mail]").href = "mailto:" + encodeURIComponent(email).replace("%40", "@") + "?subject=" + encodeURIComponent("تم تفعيل حسابك في منصة Panther") + "&body=" + encodeURIComponent(txt.replace(/\n/g, "\r\n"));
+        $q("[data-cp]").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(txt).then(() => { $q("[data-cp]").textContent = "✔ نُسخت" }) };
+      };
+    });
   }
   const adRvTab = () => { const b = card.querySelector('[data-tab="rv"]'); if (b) b.textContent = "⭐ الآراء" + (RVS.pend ? " (" + RVS.pend + ")" : "") };
   async function adRv() {
@@ -1640,7 +1752,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     const p = await PZC.pub(); if (!p) return;
     PUB = p; pubCount(p.n || 0);
     let seen = 0; try { seen = +(localStorage.getItem("pz_news_seen") || 0) } catch (x) {}
-    g("pDot").hidden = !((p.news && (p.newsAt || 0) > seen) || (window.pzChal && window.pzChal.newN() > 0) || (window.pzWeeklyNew && window.pzWeeklyNew()) || RVS.pend > 0);
+    g("pDot").hidden = !((p.news && (p.newsAt || 0) > seen) || (window.pzChal && window.pzChal.newN() > 0) || (window.pzWeeklyNew && window.pzWeeklyNew()) || RVS.pend > 0 || RQ.pend > 0);
   }
   document.addEventListener("visibilitychange", () => { if (!document.hidden && !gate.hidden) loadPub() });
   function bellView() {
@@ -1648,11 +1760,12 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     if (window.pzWeeklySeen) window.pzWeeklySeen();
     const ch = window.pzChal ? window.pzChal.bellHtml() : "";
     if (window.pzChal) window.pzChal.bellSeen();
-    card.innerHTML = '<h2>🔔 الإشعارات</h2>' + (PROFILE && PROFILE.owner && RVS.pend ? '<button class="rv-bell" id="rvBell">⭐ ' + RVS.pend + (RVS.pend === 1 ? " رأي جديد" : " آراء جديدة") + ' بانتظار موافقتك · افتح لوحة الإدارة ‹</button>' : "") + ch + wr + (p.news
+    card.innerHTML = '<h2>🔔 الإشعارات</h2>' + (PROFILE && PROFILE.owner && RQ.pend ? '<button class="rv-bell" id="rqBell">🆕 طلبات اشتراك بانتظارك: ' + RQ.pend + ' · افتح الطلبات ‹</button>' : "") + (PROFILE && PROFILE.owner && RVS.pend ? '<button class="rv-bell" id="rvBell">⭐ ' + RVS.pend + (RVS.pend === 1 ? " رأي جديد" : " آراء جديدة") + ' بانتظار موافقتك · افتح لوحة الإدارة ‹</button>' : "") + ch + wr + (p.news
       ? '<div class="g-news">' + esc(p.news) + (p.newsAt ? '<small>' + new Date(p.newsAt).toLocaleDateString("ar-SA-u-ca-gregory", { day: "numeric", month: "long", year: "numeric" }) + '</small>' : "") + '</div>'
       : (window.pzChal && window.pzChal.count() ? "" : '<p class="g-note" style="text-align:center;font-size:.95rem;margin:4px 0 6px">لا توجد إشعارات جديدة. تُضاف الأسئلة والأقسام الجديدة باستمرار، فتابعنا.</p>'));
     card.querySelectorAll("[data-chgo]").forEach(b => b.onclick = () => window.pzChal.view(b.dataset.chgo));
     if (g("rvBell")) g("rvBell").onclick = () => adminView("rv");
+    if (g("rqBell")) g("rqBell").onclick = () => adminView("rq");
     card.querySelectorAll("[data-chmute]").forEach(b => b.onclick = () => { try { localStorage.setItem("pz_mute", window.pzMuted() ? "0" : "1") } catch (x) {} if (!window.pzMuted()) window.pzDing(true); bellView() });
     openM(); try { localStorage.setItem("pz_news_seen", String(p.newsAt || 0)) } catch (x) {} g("pDot").hidden = true;
   }
@@ -1727,7 +1840,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     const big = PROFILE.owner ? '<div class="g-sects">' + tile("admin", "⚙️", "لوحة إدارة المنصة", "الأعضاء · البوابات · إنشاء الحسابات") + '</div><div style="height:10px"></div>' : "";
     card.innerHTML = '<h2>👤 حسابي</h2><p class="g-hello" style="text-align:center;font-size:1.15rem;margin:0 0 6px">' + esc(PROFILE.name) + (PROFILE.owner ? ' <span class="ad-owner">· مدير المنصة</span>' : "") + '</p>' +
       '<p class="g-note" style="text-align:center;margin:0 0 16px">' + (PZ_FB ? esc(PROFILE.email || "") + '<br>' + (PROFILE.owner ? "" : "البوابات المتاحة لك: " + PORTAL[PROFILE.portal] + "<br>") + 'تقدّمك محفوظ في حسابك، وتجده على أي جهاز تدخل منه.' : 'حسابك وتقدّمك محفوظان على هذا الجهاز وهذا المتصفح.') + '</p>' + photoBlock() + big +
-      '<div class="g-sects">' + (pzCan("teach") ? tile("teach", "🎓", "بوابة المعلمين", "الرخصة المهنية والتخصص") : "") + (pzCan("stu") ? tile("stu", "🎒", "بوابة الطلاب", "اللغة الإنجليزية والقدرات والتحصيلي") : "") + tile("reviews", "💬", "آراء المشتركين", "اقرأ آراء زملائك عن المنصة وشاركنا رأيك") + '</div>' +
+      '<div class="g-sects">' + (pzCan("teach") ? tile("teach", "🎓", "بوابة المعلمين", "الرخصة المهنية والتخصص") : "") + (pzCan("stu") ? tile("stu", "🎒", "بوابة الطلاب", "اللغة الإنجليزية والقدرات والتحصيلي") : "") + tile("reviews", "💬", "آراء المشتركين", "اقرأ آراء زملائك عن المنصة وشاركنا رأيك") + (PZ_FB ? tile("pass", "🔑", "تغيير كلمة المرور", "اختر كلمة مرور خاصة بك") : "") + '</div>' +
       '<div class="g-links"><button id="gOut">تسجيل الخروج</button><button id="gSwitch">الدخول بحساب آخر</button></div>';
     wire(); const out = async () => {
       if (PZ_FB) { try { await pzFlush() } catch (x) {} await PZC.logout() }   // also removes this device's copy of the bank
@@ -1748,11 +1861,11 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   function adminView(tab) {
     if (tab) adTab = tab;
     const T = (id, t) => '<button data-tab="' + id + '"' + (adTab === id ? ' class="on"' : "") + '>' + t + '</button>';
-    card.innerHTML = '<h2>⚙️ لوحة إدارة المنصة</h2><div class="ad-tabs">' + T("members", "👥 الأعضاء") + T("add", "➕ إضافة عضو") + T("bulk", "📦 حسابات دفعة واحدة") + T("msgs", "📨 الرسائل") + T("rv", "⭐ الآراء" + (RVS.pend ? " (" + RVS.pend + ")" : "")) + T("stats", "📊 الإحصاءات") + T("site", "🛠️ الواجهة والتواصل") + '</div><div id="adBody"></div>' +
+    card.innerHTML = '<h2>⚙️ لوحة إدارة المنصة</h2><div class="ad-tabs">' + T("rq", "🆕 الطلبات" + (RQ.pend ? " (" + RQ.pend + ")" : "")) + T("members", "👥 الأعضاء") + T("add", "➕ إضافة عضو") + T("bulk", "📦 حسابات دفعة واحدة") + T("msgs", "📨 الرسائل") + T("rv", "⭐ الآراء" + (RVS.pend ? " (" + RVS.pend + ")" : "")) + T("stats", "📊 الإحصاءات") + T("site", "🛠️ الواجهة والتواصل") + '</div><div id="adBody"></div>' +
       '<div class="g-links"><button id="adBack">→ حسابي</button><span></span></div>';
     card.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => adminView(b.dataset.tab));
     g("adBack").onclick = acctView; openM();
-    ({ members: adMembers, add: adAdd, bulk: adBulk, msgs: adMsgs, rv: adRv, stats: adStats, site: adSite })[adTab]();
+    ({ rq: adReq, members: adMembers, add: adAdd, bulk: adBulk, msgs: adMsgs, rv: adRv, stats: adStats, site: adSite })[adTab]();
   }
   // members' messages sent from «تواصل مع المنصة»
   async function adMsgs() {
@@ -1946,7 +2059,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     const need = { teach: "teach", spec: "teach", edu: "teach", sim: "teach", stu: "stu", en: "stu" }[a];
     if (need && !pzCan(need)) return lockedView(need);
     if (a === "admin") return PROFILE.owner ? adminView() : undefined;
-    ({ teach: () => portalView("teach"), stu: () => portalView("stu"), spec: specView, acct: acctView, reviews: () => rvView(null),
+    ({ teach: () => portalView("teach"), stu: () => portalView("stu"), spec: specView, acct: acctView, pass: () => passView(), reviews: () => rvView(null),
        edu: () => enter("edu"), en: () => enter("stuen"), sim: () => enter("edu", "sim") }[a] || (() => {}))();
   }
   // a button inside a clickable card must not also fire the card
@@ -2007,6 +2120,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
         if (!c && local) window.pzSave();                       // first sign-in on the device that has the progress: upload it
         if (entered === PROFILE.id) hide();
         const nx = takeNext(); if (nx) act(nx);
+        else if (PZ.tmp && !gate.hidden) { let done = null; try { done = sessionStorage.getItem("pz_tmp"); sessionStorage.setItem("pz_tmp", "1") } catch (x) {} if (!done) passView(true) }   // still on the first password: offered once per visit
       } catch (e) {
         if (/^(NOT_MEMBER|SUSPENDED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|TOKEN_EXPIRED|NO_AUTH)$/.test(e.code)) {   // removed or stopped by the management
           await PZC.logout(); try { sessionStorage.setItem("pz_msg", PZC.msgOf(e)); sessionStorage.removeItem(ACC_IN) } catch (x) {} location.reload(); return;
