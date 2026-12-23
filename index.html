@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612231012"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612231120"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -895,6 +895,7 @@ a.g-sect{text-decoration:none}
 @media (min-width:761px) and (max-width:1100px){.px-bar{grid-template-columns:repeat(2,minmax(0,1fr))}.px-bar .px-bi:nth-child(3){border-inline-start:0}.px-bar .px-bi:nth-child(n+3){border-top:1px solid rgba(226,176,69,.3)}.px-contact{border-radius:0 0 0 18px}}
 @media (max-width:600px){.rv-top{grid-template-columns:1fr;gap:12px}.rv-grid{columns:1}.rv-pick button{font-size:2.3rem}.ac-av{width:60px;height:60px}}
 /* «اشتراك جديد» + change password */
+.g-forgot{display:block;margin:10px auto 0;border:0;background:none;color:#cfc2a5;font:inherit;font-size:.92rem;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px}.g-forgot:hover{color:#F8D88A}
 .g-new{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 4px;padding-top:14px;border-top:1px solid rgba(226,176,69,.25);color:#cfc2a5}
 .g-new button{border:1.5px solid #D9A23A;background:none;color:#F8D88A;border-radius:12px;padding:9px 18px;font:inherit;font-weight:800;cursor:pointer}.g-new button:hover{background:rgba(226,176,69,.12)}
 .j-po{border:0;padding:0;margin:0 0 10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.j-po legend{padding:0;margin-bottom:6px}
@@ -1074,6 +1075,7 @@ const PZC = (() => {
     EMAIL_EXISTS: "هذا البريد مسجّل مسبقًا. إن كان لعضو محذوف فاحذفه نهائيًا من أداة الكمبيوتر (الخيار 4) ثم أضفه من جديد",
     WEAK_PASSWORD: "كلمة المرور قصيرة: 6 أحرف على الأقل", OPERATION_NOT_ALLOWED: "إنشاء الحسابات من المنصة غير مفعّل في Firebase",
     ADMIN_ONLY_OPERATION: "إنشاء الحسابات من المنصة غير مفعّل في Firebase", PERMISSION_DENIED: "ليست لديك صلاحية لهذا الإجراء",
+    RESET_PASSWORD_EXCEED_LIMIT: "أُرسلت رسائل كثيرة إلى هذا البريد. انتظر قليلًا ثم حاول مرة أخرى", QUOTA_EXCEEDED: "اكتمل الحد اليومي لرسائل البريد. حاول غدًا، أو أرسل كلمة مرور مؤقتة بنفسك",
     TOO_MANY_ATTEMPTS_TRY_LATER: "محاولات كثيرة متتالية. انتظر قليلًا ثم حاول مرة أخرى", NET: "تعذّر الاتصال بالإنترنت. تأكد من الاتصال ثم حاول مرة أخرى" };
   const msgOf = e => MSG[(e && e.code || "").split(" ")[0]] || MSG[e && e.message] || ((e && e.message) ? "خطأ: " + e.message : "حدث خطأ غير متوقع، حاول مرة أخرى");
   async function call(url, opt) {
@@ -1143,6 +1145,8 @@ const PZC = (() => {
       try { await call(FS + "requests/" + encodeURIComponent(email) + "?currentDocument.exists=false&key=" + PZ_FB.apiKey, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fields: enc({ name, email, portal, t: Date.now() }) }) }) }
       catch (e) { if (e.status !== 403 && e.status !== 409) throw e }
     },
+    // Firebase itself e-mails a link to choose the password (page password.html; text set by «node admin.js mail»)
+    sendPassLink: email => call(IDT + "sendOobCode?key=" + PZ_FB.apiKey, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ requestType: "PASSWORD_RESET", email }) }),
     // the member's own password: checked with the current one first; Firebase then ends the sessions on other devices
     async changePass(cur, next) {
       const H = { method: "POST", headers: { "Content-Type": "application/json" } };
@@ -1291,9 +1295,11 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       '<label class="g-fld">' + iUser + '<input id="gName" name="username" type="email" dir="ltr" placeholder="البريد الإلكتروني (اسم المستخدم)" maxlength="120" autocomplete="username" required></label>' +
       '<label class="g-fld">' + iLock + '<input id="gPass" name="password" type="password" dir="ltr" placeholder="كلمة المرور" maxlength="128" autocomplete="current-password" required></label>' +
       '<div class="g-err" id="gErr">' + esc(note) + '</div><button class="g-btn" type="submit" id="gGo">دخول ⇦</button></form>' +
+      '<button type="button" class="g-forgot" id="gForgot">نسيت كلمة المرور؟</button>' +
       '<div class="g-new"><span>أول مرة هنا؟</span><button type="button" id="gNew">✨ اشتراك جديد</button></div>' +
       '<p class="g-note legal">بتسجيل دخولك فأنت توافق على <a href="https://pantheredu.com/terms.html" target="_blank" rel="noopener">شروط الاستخدام</a> و<a href="https://pantheredu.com/privacy.html" target="_blank" rel="noopener">سياسة الخصوصية</a>.</p>';
     g("gNew").onclick = () => joinView(g("gName").value.trim());
+    g("gForgot").onclick = () => forgotView(g("gName").value.trim());
     g("gForm").onsubmit = async e => {
       e.preventDefault();
       const email = g("gName").value.trim().toLowerCase(), pass = g("gPass").value, err = g("gErr"), go = g("gGo");
@@ -1309,9 +1315,27 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     };
     setTimeout(() => g("gName") && g("gName").focus(), 50);
   }
+  function forgotView(mail) {
+    card.innerHTML = '<h2>🔑 نسيت كلمة المرور؟</h2><form id="fForm"><p class="g-note" style="text-align:center;font-size:.95rem;margin:0 0 12px">اكتب بريدك، ويصلك رابط لاختيار كلمة مرور جديدة.</p>' +
+      '<label class="ad-lbl" for="fE">البريد الإلكتروني</label><label class="g-fld">' + iUser + '<input id="fE" type="email" dir="ltr" maxlength="120" autocomplete="username" required></label>' +
+      '<div class="g-err" id="fErr" role="alert"></div><button class="g-btn" type="submit" id="fGo">إرسال الرابط</button></form><div class="g-links"><button id="fBack">→ تسجيل الدخول</button><span></span></div>';
+    if (mail) g("fE").value = mail;
+    g("fBack").onclick = () => pzLoginView();
+    g("fForm").onsubmit = async e => {
+      e.preventDefault();
+      const email = g("fE").value.trim().toLowerCase(), err = g("fErr"), go = g("fGo");
+      if (!/^\S+@\S+\.\S+$/.test(email)) { err.textContent = "اكتب البريد الإلكتروني بصيغة صحيحة"; return }
+      go.disabled = true; go.textContent = "جاري الإرسال…"; err.textContent = "";
+      try { await PZC.sendPassLink(email) } catch (x) { if (x.code !== "EMAIL_NOT_FOUND") { err.textContent = PZC.msgOf(x); go.disabled = false; go.textContent = "إرسال الرابط"; return } }
+      card.innerHTML = '<h2>📨 تفقد بريدك</h2><p class="g-hello" style="text-align:center;font-size:1.05rem;margin:6px 0 14px">إذا كان هذا البريد مسجّلًا لدينا، فسيصلك الرابط خلال دقائق:<br><b dir="ltr">' + esc(email) + '</b></p>' +
+        '<p class="g-note" style="text-align:center">ابحث أيضًا في الرسائل غير المرغوبة (Spam). الرابط صالح لمدة قصيرة.</p><button class="g-btn" id="fOk">حسنًا</button>';
+      g("fOk").onclick = closeM;
+    };
+    setTimeout(() => g("fE") && g("fE").focus(), 50);
+  }
   // a visitor's join request: it reaches the owner's panel (tab 🆕 الطلبات); the owner creates the account and sends the first password
   function joinView(mail) {
-    card.innerHTML = '<h2>✨ اشتراك جديد</h2><form id="jForm"><p class="g-note" style="text-align:center;font-size:.95rem;margin:0 0 12px">اكتب بياناتك، وتصلك كلمة المرور على بريدك بعد تفعيل حسابك.</p>' +
+    card.innerHTML = '<h2>✨ اشتراك جديد</h2><form id="jForm"><p class="g-note" style="text-align:center;font-size:.95rem;margin:0 0 12px">اكتب بياناتك، وتصلك رسالة على بريدك عند تفعيل حسابك.</p>' +
       '<label class="ad-lbl" for="jN">الاسم (اختياري)</label><label class="g-fld">' + iUser + '<input id="jN" name="name" maxlength="60" autocomplete="name"></label>' +
       '<label class="ad-lbl" for="jE">البريد الإلكتروني</label><label class="g-fld">' + iUser + '<input id="jE" name="email" type="email" dir="ltr" maxlength="120" autocomplete="email" required></label>' +
       '<fieldset class="j-po"><legend class="ad-lbl">أنا</legend><label><input type="radio" name="jp" value="teach"><span>🎓 معلم</span></label><label><input type="radio" name="jp" value="stu"><span>🎒 طالب</span></label></fieldset>' +
@@ -1327,8 +1351,8 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       go.disabled = true; go.textContent = "جاري الإرسال…"; err.textContent = "";
       try {
         await PZC.request(name, email, po.value);
-        card.innerHTML = '<h2>✅ وصل طلبك</h2><p class="g-hello" style="text-align:center;font-size:1.05rem;margin:6px 0 14px">أهلًا بك في Panther. بعد تفعيل حسابك تصلك كلمة المرور على بريدك:<br><b dir="ltr">' + esc(email) + '</b></p>' +
-          '<p class="g-note" style="text-align:center">إذا لم تجد الرسالة، فابحث في الرسائل غير المرغوبة (Spam).</p><button class="g-btn" id="jOk">حسنًا</button>';
+        card.innerHTML = '<h2>✅ وصل طلبك</h2><p class="g-hello" style="text-align:center;font-size:1.05rem;margin:6px 0 14px">أهلًا بك في Panther. عند تفعيل حسابك تصلك رسالة الدخول على بريدك:<br><b dir="ltr">' + esc(email) + '</b></p>' +
+          '<p class="g-note" style="text-align:center">تفقد أيضًا الرسائل غير المرغوبة (Spam).</p><button class="g-btn" id="jOk">حسنًا</button>';
         g("jOk").onclick = closeM;
       } catch (x) { err.textContent = PZC.msgOf(x); go.disabled = false; go.textContent = "إرسال طلب الاشتراك" }
     };
@@ -1626,10 +1650,10 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     const B = g("adBody"); B.innerHTML = '<div class="ad-msg">جاري تحميل الطلبات…</div>';
     let rs; try { rs = await PZC.owner.requests() } catch (e) { B.innerHTML = '<div class="ad-msg no">' + esc(PZC.msgOf(e)) + '</div>'; return }
     const count = () => { RQ.pend = rs.length; adRqTab(); const c = g("rqN"); if (c) c.textContent = "طلبات بانتظارك: " + rs.length };
-    B.innerHTML = '<div class="ad-stats"><span id="rqN"></span></div>' + (rs.length ? '<p class="g-note">«إنشاء الحساب» يولّد كلمة مرور مؤقتة، ثم ترسلها للمشترك. سيُطلب منه تغييرها عند أول دخول.</p><div class="ad-list">' + rs.map(r =>
+    B.innerHTML = '<div class="ad-stats"><span id="rqN"></span></div>' + (rs.length ? '<p class="g-note">«تفعيل وإرسال» ينشئ الحساب ويرسل للمشترك تلقائيًا رسالة فيها رابط يختار منه كلمة مروره.</p><div class="ad-list">' + rs.map(r =>
       '<div class="ad-mail" data-q="' + esc(r.id) + '"><div class="ad-mh"><b dir="ltr">' + esc(r.email || r.id) + '</b><small>' + (r.portal === "stu" ? "🎒 طالب" : "🎓 معلم") + '</small><small>' + rvAgo(r.t || 0) + '</small></div>' +
       '<div class="ad-row" style="margin:8px 0"><div><label class="ad-lbl">الاسم</label><input class="ad-in" data-n maxlength="60" value="' + esc(r.name || "") + '" placeholder="لم يكتب اسمًا"></div><div><label class="ad-lbl">البوابة</label>' + adPortalSel(r.portal === "stu" ? "stu" : "teach", "data-p") + '</div></div>' +
-      '<div class="ad-row" style="margin:0"><button class="ad-sm gold" style="flex:0" data-ok>✅ إنشاء الحساب</button><button class="ad-sm red" style="flex:0" data-no>🗑 حذف الطلب</button></div><div class="ad-msg" data-m></div></div>').join("") + '</div>'
+      '<div class="ad-row" style="margin:0"><button class="ad-sm gold" style="flex:0" data-auto>📨 تفعيل وإرسال</button><button class="ad-sm" style="flex:0" data-ok>إنشاء بكلمة مرور مؤقتة</button><button class="ad-sm red" style="flex:0" data-no>🗑 حذف الطلب</button></div><div class="ad-msg" data-m></div></div>').join("") + '</div>'
       : '<p class="g-note" style="text-align:center;font-size:.95rem">لا توجد طلبات جديدة. تصلك هنا طلبات «اشتراك جديد» من شاشة الدخول.</p>');
     count();
     B.querySelectorAll("[data-q]").forEach(el => {
@@ -1638,17 +1662,23 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
         if (!confirm("حذف طلب " + (r.email || id) + "؟")) return;
         try { await PZC.owner.delRequest(id); gone(); el.remove() } catch (e) { $q("[data-m]").className = "ad-msg no"; $q("[data-m]").textContent = PZC.msgOf(e) }
       };
-      $q("[data-ok]").onclick = async () => {
-        const email = r.email || id, name = $q("[data-n]").value.trim(), portal = $q("[data-p]").value, password = adPass(), m = $q("[data-m]"), ok = $q("[data-ok]");
-        ok.disabled = true; m.className = "ad-msg"; m.textContent = "جاري الإنشاء…";
-        try { await PZC.owner.add(email, password, name, portal) } catch (e) { ok.disabled = false; m.className = "ad-msg no"; m.textContent = PZC.msgOf(e); return }
+      const create = async auto => {
+        const email = r.email || id, name = $q("[data-n]").value.trim(), portal = $q("[data-p]").value, password = adPass(), m = $q("[data-m]"), bs = [$q("[data-ok]"), $q("[data-auto]"), $q("[data-no]")];
+        bs.forEach(b => b.disabled = true); m.className = "ad-msg"; m.textContent = "جاري الإنشاء…";
+        let uid; try { uid = await PZC.owner.add(email, password, name, portal) } catch (e) { bs.forEach(b => b.disabled = false); m.className = "ad-msg no"; m.textContent = PZC.msgOf(e); return }
         adData = null; PZC.owner.syncCount().then(pubCount).catch(() => {}); PZC.owner.delRequest(id).catch(() => {}); gone();
+        let why = "";
+        if (auto) try {
+          await PZC.sendPassLink(email); PZC.owner.set(uid, { tmp: false }).catch(() => {});      // the member chooses the password from the link: nothing temporary to change
+          el.innerHTML = '<div class="ad-msg ok">✅ تم تفعيل حساب <bdi dir="ltr">' + esc(email) + '</bdi> وأُرسلت له رسالة فيها رابط لاختيار كلمة المرور. إذا لم تصله، فليبحث في Spam أو يضغط «نسيت كلمة المرور؟» في شاشة الدخول.</div>'; return;
+        } catch (e) { why = "أُنشئ الحساب، لكن تعذّر الإرسال التلقائي (" + PZC.msgOf(e) + "). " }
         const txt = "أهلًا" + (name ? " " + name : "") + "،\n\nتم تفعيل حسابك في منصة Panther.\n\nالرابط: https://pantheredu.com\nاسم المستخدم: " + email + "\nكلمة المرور المؤقتة: " + password + "\nالبوابة: " + PORTAL[portal] + "\n\nغيّر كلمة المرور عند أول دخول، أو لاحقًا من: حسابي ← تغيير كلمة المرور.\n\nMMR GROUP";
-        el.innerHTML = '<div class="ad-msg ok">تم إنشاء الحساب ✔ أرسل البيانات الآن، فلن تظهر كلمة المرور مرة أخرى:</div><div class="ad-cred" data-c style="direction:rtl;text-align:right;unicode-bidi:plaintext"></div><div class="ad-row" style="margin:0"><a class="ad-sm gold" style="flex:0;text-decoration:none" data-mail>✉️ إرسال بالبريد</a><button class="ad-sm" style="flex:0" data-cp>📋 نسخ الرسالة</button></div>';
+        el.innerHTML = '<div class="ad-msg ' + (why ? "no" : "ok") + '">' + (esc(why) || "تم إنشاء الحساب ✔ ") + 'أرسل البيانات الآن، فلن تظهر كلمة المرور مرة أخرى:</div><div class="ad-cred" data-c style="direction:rtl;text-align:right;unicode-bidi:plaintext"></div><div class="ad-row" style="margin:0"><a class="ad-sm gold" style="flex:0;text-decoration:none" data-mail>✉️ فتح في برنامج البريد</a><button class="ad-sm" style="flex:0" data-cp>📋 نسخ الرسالة</button></div>';
         $q("[data-c]").textContent = txt;
         $q("[data-mail]").href = "mailto:" + encodeURIComponent(email).replace("%40", "@") + "?subject=" + encodeURIComponent("تم تفعيل حسابك في منصة Panther") + "&body=" + encodeURIComponent(txt.replace(/\n/g, "\r\n"));
         $q("[data-cp]").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(txt).then(() => { $q("[data-cp]").textContent = "✔ نُسخت" }) };
       };
+      $q("[data-ok]").onclick = () => create(false); $q("[data-auto]").onclick = () => create(true);
     });
   }
   const adRvTab = () => { const b = card.querySelector('[data-tab="rv"]'); if (b) b.textContent = "⭐ الآراء" + (RVS.pend ? " (" + RVS.pend + ")" : "") };
