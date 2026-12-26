@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612261203"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612261212"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -1541,14 +1541,18 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       const c = CO(), d = today(), st = coStreak(), o = Object.assign({ day: d, n: coDay(d)[0], goal: c.goal, streak: st, last: st ? (RM.met() ? d : d - 1) : 0, name: String(PROFILE.name || "").trim().split(/\s+/)[0] }, extra || {});
       const k = await caches.open("pz-data"); await k.put("./__rem", new Response(JSON.stringify(o)));
     },
+    // every step has a time limit: on an iPhone the browser's own calls can stay silent for ever (seen 26 Dec 2026 at "subscribe")
+    lim: (p, s, step) => { let t; return Promise.race([p, new Promise((y, n) => { t = setTimeout(() => n(Object.assign(new Error(step), { name: "Timeout", step })), s * 1000) })]).finally(() => clearTimeout(t)) },
+    key: async () => {
+      if (RM.k) return RM.k; let k; try { k = await (await RM.lim(fetch(RM.url + "/key"), 12, "key")).json() } catch (x) { throw Object.assign(new Error("net"), { code: "NET" }) }
+      if (!k.key) throw new Error("key"); return RM.k = Uint8Array.from(atob(k.key.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
+    },
+    prep: () => { RM.key().catch(() => {}); RM.reg().then(r => RM.r = r).catch(() => {}) },      // when the window opens, so that the request leaves right after the tap
     sub: async at => {                                       // asks the browser for a push address, then tells the sender
-      const reg = await RM.reg(); let s = await reg.pushManager.getSubscription();
-      if (!s) {
-        let k; try { k = await (await fetch(RM.url + "/key")).json() } catch (x) { throw Object.assign(new Error("net"), { code: "NET" }) }
-        if (!k.key) throw new Error("key");
-        s = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: Uint8Array.from(atob(k.key.replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0)) });
-      }
-      const done = RM.met(); await RM.api("/sub", { ep: s.endpoint, at, off: -new Date().getTimezoneOffset(), done });
+      const reg = RM.r || await RM.lim(RM.reg(), 13, "worker"), key = await RM.key(), pm = reg.pushManager;
+      let s = null; try { s = await RM.lim(pm.getSubscription(), 6, "check") } catch (x) {}
+      if (!s) s = await RM.lim(pm.subscribe({ userVisibleOnly: true, applicationServerKey: key }), 25, "subscribe");
+      const done = RM.met(); await RM.lim(RM.api("/sub", { ep: s.endpoint, at, off: -new Date().getTimezoneOffset(), done }), 20, "save");
       RM.set({ uid: PROFILE.id, at, ep: s.endpoint, ping: today(), done: done ? today() : 0 }); await RM.note();
     },
     stop: async () => {
@@ -1569,7 +1573,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   };
   window.pzRem = RM;
   const rmT = m => { const h = Math.floor(m / 60), n = m % 60; return (h % 12 || 12) + ":" + (n < 10 ? "0" : "") + n + (h < 12 ? " صباحًا" : " مساءً") };
-  const rmErr = e => e && e.code === "NET" ? "تعذّر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى." : e && e.status === 429 ? "انتظر دقيقة ثم جرّب مرة أخرى." :
+  const rmErr = e => e && e.step === "subscribe" ? (IN.ios() ? "لم يرد نظام إشعارات Apple على الطلب. جرّب بالترتيب: أغلق Wi‑Fi واستخدم بيانات الجوال ثم اضغط من جديد، وإن بقيت المشكلة فأغلق Panther تمامًا وافتحه من أيقونته." : "لم ترد خدمة الإشعارات على الطلب. جرّب شبكة أخرى ثم اضغط من جديد.") + " (subscribe)" : e && e.code === "NET" ? "تعذّر الاتصال. تأكد من الإنترنت ثم حاول مرة أخرى." : e && e.status === 429 ? "انتظر دقيقة ثم جرّب مرة أخرى." :
     e && e.name === "AbortError" ? "لم يستطع هذا المتصفح الوصول إلى خدمة الإشعارات في جهازك. جرّب متصفح Chrome محدّثًا، فبعض الأجهزة لا تدعم خدمات Google. (AbortError)" :
     "لم يكتمل الأمر. حاول مرة أخرى، وإن تكرر فأرسل لنا صورة هذه الرسالة. (" + esc(((e && e.name) || "") + " " + ((e && (e.status || e.code)) || "") + " " + String((e && e.message) || "").slice(0, 60)).trim() + ")";
   function remCard() {
@@ -1585,13 +1589,14 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       : '<p>' + (on ? "✅ التذكير مفعّل على هذا الجهاز." : "نذكّرك مرة واحدة في اليوم، ولا نرسل شيئًا إذا أنجزت هدفك اليومي.") + '</p><label class="rm-t">وقت التذكير <select id="rmAt">' + opts.join("") + '</select></label>' +
         '<div class="ct-act"><button class="ac-btn" id="rmOn">' + (on ? "حفظ الوقت" : "🔔 فعّل التذكير") + '</button>' + (on ? '<button class="ac-btn ghost" id="rmTs">جرّبه الآن</button><button class="ac-btn ghost" id="rmOff">إيقاف التذكير</button>' : "") + '</div>') +
       '<p class="rm-m' + (bad ? " bad" : "") + '" id="rmM" role="status">' + (msg || "") + '</p>' + (can && !no ? '<p class="g-note">هدفك اليومي ' + CO().goal + ' سؤالًا، وتغيّره من «مدربي». يُفعَّل التذكير لكل جهاز وحده.</p>' : "") + '</div>';
-    wire(); openM();
+    wire(); openM(); if (can && !no) RM.prep();
     const run = (id, wait, f) => { const b = g(id); if (b) b.onclick = async () => { card.querySelectorAll(".rm button").forEach(x => x.disabled = true); g("rmM").className = "rm-m"; g("rmM").textContent = wait; let r; try { r = [await f()] } catch (e) { r = [rmErr(e), 1] } if (card.querySelector(".rm")) remView(r[0], r[1]) } };
     if (g("rmIn")) g("rmIn").onclick = installView;
     run("rmOn", "⏳ لحظة…", async () => {
-      const v = +g("rmAt").value;
-      if (Notification.permission !== "granted" && await Notification.requestPermission() !== "granted") return "لم يُسمح بالإشعارات، فلم يُفعَّل التذكير.";
-      await RM.sub(v); const c = g("rmCard"); if (c) c.remove(); return "تم. نذكّرك كل يوم الساعة " + rmT(v) + ".";
+      const v = +g("rmAt").value, slow = setTimeout(() => { const m = g("rmM"); if (m && /⏳/.test(m.textContent)) m.textContent = "⏳ ننتظر رد نظام الإشعارات في جهازك…" }, 5000);
+      try {
+      if (Notification.permission !== "granted" && await RM.lim(Notification.requestPermission(), 60, "permission") !== "granted") return "لم يُسمح بالإشعارات، فلم يُفعَّل التذكير.";
+      await RM.sub(v); const c = g("rmCard"); if (c) c.remove(); return "تم. نذكّرك كل يوم الساعة " + rmT(v) + "."; } finally { clearTimeout(slow) }
     });
     run("rmTs", "⏳ يُرسل الآن…", async () => { await RM.note({ test: Date.now() }); try { await RM.api("/test", { ep: RM.get().ep }) } catch (e) { if (e.status !== 404) throw e; await RM.sub(RM.get().at); await RM.note({ test: Date.now() }); await RM.api("/test", { ep: RM.get().ep }) } return "أُرسل. يصلك الإشعار خلال ثوانٍ. إن لم يظهر فتأكد أن جهازك ليس على وضع عدم الإزعاج." });
     run("rmOff", "⏳ لحظة…", async () => { await RM.stop(); return "أُوقف التذكير على هذا الجهاز." });
