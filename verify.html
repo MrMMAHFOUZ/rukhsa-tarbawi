@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>التحقق من شهادة – Panther</title>
+<meta name="description" content="تأكد من أن الشهادة صادرة عن منصة Panther.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="legal.css">
+<style>
+main{max-width:620px}
+.res{border:1px solid rgba(226,176,69,.45);border-radius:14px;background:#17130d;padding:18px 20px;margin:18px 0}
+.res[hidden]{display:none}
+.res h2{margin:0 0 6px;font-size:1.3rem}
+.res.ok{border-color:#4fae74}.res.ok h2{color:#7fdca3}
+.res.no{border-color:#c4553f}.res.no h2{color:#ff9d8a}
+.res p{margin:6px 0}
+dl{margin:12px 0;display:grid;grid-template-columns:auto 1fr;gap:6px 16px}
+dt{color:#b9ab8b}dd{margin:0;font-weight:700;color:#fff;overflow-wrap:anywhere}
+form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:22px}
+label{flex:1 1 240px}
+input{display:block;width:100%;margin-top:4px;background:#0d0b08;color:#fff;border:1px solid rgba(226,176,69,.5);border-radius:10px;padding:10px 12px;font:inherit;direction:ltr;text-align:left}
+button{background:#E2B045;color:#1a1204;border:0;border-radius:10px;padding:11px 24px;font:inherit;font-weight:700;cursor:pointer}
+input:focus-visible,button:focus-visible{outline:2px solid #F8D88A;outline-offset:3px}
+.small{color:#b9ab8b;font-size:.92rem}
+</style>
+</head>
+<body><main>
+<div class="top"><b>Panther</b><a class="back" href="./">منصة Panther</a></div>
+<h1>التحقق من شهادة</h1>
+<div class="res" id="res" role="status" hidden></div>
+<form id="f"><label>رقم الاعتماد المكتوب أسفل الشهادة<input id="c" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" placeholder="PN-XXXXX-XXXXX"></label><button>تحقّق</button></form>
+<p class="small">شهادات Panther شهادات تدريب تصدرها MMR GROUP، وليست شهادات رسمية ولا تغني عن الاختبار المعتمد.</p>
+<footer>MMR GROUP · <a href="privacy.html">سياسة الخصوصية</a> · <a href="terms.html">شروط الاستخدام</a></footer>
+</main><script src="verify.js"></script></body>
+</html>

@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612261838"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612262044"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -919,7 +919,8 @@ a.g-sect{text-decoration:none}
 .ct-next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ct-n .pp-bar{width:100%}.ct-n>b{line-height:1.6}.ct-n>b[dir=ltr]{align-self:stretch;text-align:right}.ct-n .ac-btn{margin-top:auto}
 .ct-cv{display:block;width:100%;height:auto;aspect-ratio:2000/1414;max-width:calc((100vh - 330px)*1.414);min-width:min(100%,300px);margin:0 auto;border-radius:8px;background:#15110a;box-shadow:0 12px 34px rgba(0,0,0,.5)}
 .ct-set{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;margin:14px 0 10px;color:#f3ead6}.ct-set input:not([type=checkbox]){background:#0d0b08;color:#fff;border:1px solid rgba(226,176,69,.5);border-radius:10px;padding:8px 12px;font:inherit;width:min(260px,100%)}.ct-lt{display:inline-flex;gap:7px;align-items:center;cursor:pointer}.ct-lt input{width:18px;height:18px;accent-color:#D9A23A}
-.ct-act{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.ct-msg{text-align:center;min-height:1.5em;margin:8px 0 0;color:#F8D88A}
+.ct-act{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.ct-no{text-align:center;margin:8px 0;color:#d9ccb0}.ct-no b{color:#F8D88A}.ct-no a{color:#F8D88A}.ct-ln{background:none;border:0;color:#F8D88A;text-decoration:underline;font:inherit;cursor:pointer;padding:6px}
+.ct-msg{text-align:center;min-height:1.5em;margin:8px 0 0;color:#F8D88A}
 .ct-res{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px;border:1px solid #D9A23A;border-radius:16px;background:var(--soft)}.ct-res>span{font-size:2rem}.ct-res>div{flex:1;min-width:180px;display:grid}.ct-res small{color:var(--mut)}
 @media (max-width:900px){.ct-next{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.ct-how,.ct-next{grid-template-columns:minmax(0,1fr)}.ct-c .pp-go{display:none}.ct-act .ac-btn{flex:1 1 40%}}
@@ -1104,6 +1105,31 @@ if (PZ_FB) {
 function pzCan(p) { if (!PZ_FB || !PROFILE) return true; const a = PROFILE.portal || "all"; return a === "all" || a === p }
 function pzTrackOk(id) { return pzCan(/^stu/.test(id) ? "stu" : "teach") }
 function chCode() { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s }
+// a certificate's number: 10 random characters, written PN-XXXXX-XXXXX
+const ctCode = () => { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; return [...crypto.getRandomValues(new Uint8Array(10))].map(b => A[b & 31]).join("") };
+const ctNo = c => "PN-" + c.slice(0, 5) + "-" + c.slice(5);
+const ctUrl = c => "https://pantheredu.com/verify.html?c=" + c;
+// a QR code (always version 4, level M, mask 0: up to 62 characters) as rows of 0/1
+function qrOf(text) {
+  const N = 33, by = [...new TextEncoder().encode(text)]; if (by.length > 62) throw new Error("qr");
+  const bits = []; const put = (v, n) => { for (let i = n - 1; i >= 0; i--) bits.push(v >> i & 1) };
+  put(4, 4); put(by.length, 8); by.forEach(b => put(b, 8)); put(0, 4);
+  const d = []; for (let i = 0; i < bits.length; i += 8) d.push(parseInt(bits.slice(i, i + 8).join(""), 2)); for (let p = 0; d.length < 64; p ^= 1) d.push(p ? 17 : 236);
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 285); z ^= ((y >>> i) & 1) * x } return z };
+  const gen = Array(18).fill(0); gen[17] = 1; for (let i = 0, r = 1; i < 18; i++, r = mul(r, 2)) for (let j = 0; j < 18; j++) gen[j] = mul(gen[j], r) ^ (j < 17 ? gen[j + 1] : 0);
+  const ecc = a => { const r = Array(18).fill(0); a.forEach(b => { const f = b ^ r.shift(); r.push(0); gen.forEach((c, i) => r[i] ^= mul(c, f)) }); return r };
+  const A = d.slice(0, 32), B = d.slice(32), ea = ecc(A), eb = ecc(B), all = []; for (let i = 0; i < 32; i++) all.push(A[i], B[i]); for (let i = 0; i < 18; i++) all.push(ea[i], eb[i]);
+  const m = Array.from({ length: N }, () => Array(N).fill(0)), fx = m.map(r => r.slice()), set = (x, y, v) => { if (x >= 0 && y >= 0 && x < N && y < N) { m[y][x] = v ? 1 : 0; fx[y][x] = 1 } };
+  for (let i = 0; i < N; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0) }
+  for (const [X, Y] of [[3, 3], [N - 4, 3], [3, N - 4]]) for (let y = -4; y <= 4; y++) for (let x = -4; x <= 4; x++) { const r = Math.max(Math.abs(x), Math.abs(y)); set(X + x, Y + y, r !== 2 && r !== 4) }
+  for (let y = -2; y <= 2; y++) for (let x = -2; x <= 2; x++) set(26 + x, 26 + y, Math.max(Math.abs(x), Math.abs(y)) !== 1);
+  const f = i => 0x5412 >> i & 1;                              // level M + mask 0
+  for (let i = 0; i < 6; i++) set(8, i, f(i)); set(8, 7, f(6)); set(8, 8, f(7)); set(7, 8, f(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, f(i));
+  for (let i = 0; i < 8; i++) set(N - 1 - i, 8, f(i)); for (let i = 8; i < 15; i++) set(8, N - 15 + i, f(i)); set(8, N - 8, 1);
+  let k = 0;
+  for (let r = N - 1; r >= 1; r -= 2) { if (r === 6) r = 5; for (let v = 0; v < N; v++) for (let j = 0; j < 2; j++) { const x = r - j, y = ((r + 1) & 2) === 0 ? N - 1 - v : v; if (fx[y][x]) continue; const b = k < 800 ? all[k >> 3] >> (7 - (k & 7)) & 1 : 0; k++; m[y][x] = b ^ ((x + y) % 2 === 0 ? 1 : 0) } }
+  return m;
+}
 function chId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8) }
 // notifications: a soft two-note chime made in the browser (no sound file); «pz_mute» = muted by the member
 window.pzMuted = () => { try { return localStorage.getItem("pz_mute") === "1" } catch (e) { return false } };
@@ -1278,6 +1304,12 @@ const PZC = (() => {
         remove: id => del("chal/" + id)
       };
     })(),
+    // the register of issued certificates: certs/{number}. Anyone holding a number can read its record (verify.html); it is never edited
+    cert: {
+      add: (code, o) => put("certs/" + code, Object.assign({}, o, { uid: PZ.uid })),
+      mine: async (code, name) => { const d = str(await get("certs/" + code).catch(() => null)); return !!d && d.uid === PZ.uid && d.name === name },
+      del: async code => call(FS + "certs/" + code, { method: "DELETE", headers: await auth() })
+    },
     async saveProgress(s) { return put("progress/" + PZ.uid, { s, t: Date.now() }) },
     // home-page info anyone may read (no sign-in): subscriber count, contacts, announcement
     async pub() { try { return str(await call(FS + "public/site?key=" + PZ_FB.apiKey, {})) } catch (e) { return null } },
@@ -1328,6 +1360,10 @@ const PZC = (() => {
       async remove(uid) {
         await call(FS + "members/" + uid, { method: "DELETE", headers: await auth() });
         for (const col of ["progress", "photos", "reviews", "chdir"]) await call(FS + col + "/" + uid, { method: "DELETE", headers: await auth() }).catch(() => {});   // as promised in privacy.html
+        try {
+          const j = await call(FS.slice(0, -1) + ":runQuery", { method: "POST", headers: await auth({ "Content-Type": "application/json" }), body: JSON.stringify({ structuredQuery: { from: [{ collectionId: "certs" }], where: { fieldFilter: { field: { fieldPath: "uid" }, op: "EQUAL", value: { stringValue: uid } } }, limit: 500 } }) });
+          for (const x of j || []) if (x.document) await call(FS + "certs/" + x.document.name.split("/").pop(), { method: "DELETE", headers: await auth() });
+        } catch (e) {}
       }
     }
   };
@@ -1734,7 +1770,9 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     if (el) el.textContent = s.n ? "⭐ " + s.avg.toFixed(1) + " من 5 · " + rvN(s.n) : "اقرأ تجارب زملائك وشاركنا رأيك";
   }
   /* ---------- «🏅 شهاداتي»: a certificate for each standard mastered and each mock test passed. Kept in S.co.certs (with the member's progress):
-     { id: { t: "std" | "sim", tr, s, c, n, at } }; the best result is kept. The picture is drawn here on a canvas, nothing is uploaded. ---------- */
+     { id: { t: "std" | "sim", tr, s, c, n, at } }; the best result is kept. The picture is drawn here on a canvas.
+     Before it can be saved it is ISSUED: its name, subject, result and date are written once to certs/{code} on the server, and { code, nm } is added to it here;
+     the number and a QR code to verify.html are then drawn on it. A better result later is a new certificate (the old number stays valid). ---------- */
   const CT = { std: 50, sim: 40, pass: 70, from: null };      // questions needed in a standard / in a test, and the pass mark
   const ctAll = () => { const c = CO(); return c.certs = c.certs || {} };
   function ctPut(id, x) {
@@ -1763,7 +1801,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   }
   const ctName = () => (CO().cname || (PROFILE && PROFILE.name) || "").trim();
   async function ctDraw(cv, x) {
-    const W = cv.width = 2000, H = cv.height = 1414, k = cv.getContext("2d"), i = ctInfo(x), nm = ctName() || "اسمك هنا", light = CO().clight === 1;
+    const W = cv.width = 2000, H = cv.height = 1414, k = cv.getContext("2d"), i = ctInfo(x), nm = (x.code ? x.nm : ctName()) || "اسمك هنا", light = CO().clight === 1;
     const c = light ? { bg0: "#fffdf6", bg1: "#f6ecd2", ink: "#231a08", mut: "#6d5b34", gold: "#9a6b14", g0: "#E9BE5C", g1: "#B07B1E" } : { bg0: "#2b2213", bg1: "#0b0a08", ink: "#ffffff", mut: "#d9ccb0", gold: "#F0C868", g0: "#FBE3A0", g1: "#C48A2B" };
     try { await Promise.all([500, 700, 800].map(w => document.fonts.load(w + " 60px Tajawal", "شهادة Panther 90٪" + nm + i.sub))) } catch (e) {}
     const logo = await new Promise(r => { const m = new Image(); m.onload = () => r(m); m.onerror = () => r(null); m.src = document.querySelector(".px-logo img").src });
@@ -1802,10 +1840,20 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     k.fillStyle = light ? "#231a08" : "#15110a"; k.beginPath(); k.arc(1000, 1150, 104, 0, 7); k.fill(); ring(1000, 1150, 104); k.lineWidth = 1.5; k.beginPath(); k.arc(1000, 1150, 90, 0, 7); k.stroke();
     k.direction = "ltr"; T(i.p + "%", 1158, 66, 800, "#F6D58A"); T(i.grade, 1204, 34, 700, "#ffffff");
     const col = (X, a, b) => { T(a, 1128, 30, 500, c.mut, { x: X }); T(b, 1182, 42, 700, c.ink, { x: X, max: 460 }); k.strokeStyle = c.g1; k.lineWidth = 2; k.beginPath(); k.moveTo(X - 170, 1204); k.lineTo(X + 170, 1204); k.stroke() };
-    col(1480, "التاريخ", i.date); col(520, "صادرة عن", "MMR GROUP");
+    col(1440, "التاريخ", i.date); col(560, "صادرة عن", "MMR GROUP");
+    // bottom left corner: the QR code and the certificate's number
+    if (PZC) {
+      const m = 6, X = 100, Y = 1030, Z = 41 * m;
+      if (x.code) {
+        k.fillStyle = "#ffffff"; k.fillRect(X, Y, Z, Z); k.fillStyle = "#000000";
+        qrOf(ctUrl(x.code)).forEach((r, y) => r.forEach((v, c) => { if (v) k.fillRect(X + (c + 4) * m, Y + (y + 4) * m, m, m) }));
+        T(ctNo(x.code), 1314, 29, 700, c.gold, { x: X + Z / 2, max: 270 });
+      } else { k.save(); k.setLineDash([12, 10]); k.lineWidth = 2; k.strokeStyle = c.g1; k.strokeRect(X, Y, Z, Z); k.restore(); T("رمز التحقق", 1146, 30, 700, c.mut, { x: X + Z / 2 }); T("يظهر بعد الإصدار", 1186, 25, 500, c.mut, { x: X + Z / 2 }) }
+      T(x.code ? "امسح الرمز للتحقق" : "رقم الاعتماد", x.code ? 1014 : 1314, 27, 500, c.mut, { x: X + Z / 2, max: 270 });
+    }
     T("الإجابات الصحيحة: " + x.c + " من " + x.n, 1292, 30, 500, c.mut);
     T("شهادة تدريب من منصة Panther، وليست شهادة رسمية ولا تغني عن الاختبار المعتمد", 1326, 24, 500, c.mut, { max: 1150 });
-    k.direction = "ltr"; T("pantheredu.com", 1236, 28, 700, c.gold, { x: 520 });
+    k.direction = "ltr"; T("pantheredu.com", 1236, 28, 700, c.gold, { x: 560 });
   }
   const ctSave = (blob, name) => { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000) };
   const ctPng = cv => new Promise((r, no) => cv.toBlob(b => b ? r(b) : no(new Error("canvas")), "image/png"));
@@ -1822,16 +1870,36 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     return new Blob(parts, { type: "application/pdf" });
   }
   function ctOpen(id) {
-    const x = ctAll()[id]; if (!x) return; const i = ctInfo(x), c = CO();
+    const x = ctAll()[id]; if (!x) return; const i = ctInfo(x), c = CO(), wait = !!PZC && !x.code;      // wait = not issued yet
     let canShare = false; try { canShare = !!navigator.canShare && navigator.canShare({ files: [new File(["x"], "a.png", { type: "image/png" })] }) } catch (e) {}
-    card.innerHTML = '<h2>🏅 ' + i.head + '</h2><canvas id="ctCv" class="ct-cv" role="img" aria-label="' + esc(i.head + " باسم " + ctName() + "، " + i.sub + "، " + i.p + "%") + '"></canvas>' +
-      '<div class="ct-set"><label>الاسم على الشهادة <input id="ctNm" maxlength="60" autocomplete="off" value="' + esc(ctName()) + '"></label><label class="ct-lt"><input type="checkbox" id="ctLt"' + (c.clight === 1 ? " checked" : "") + '> نسخة فاتحة للطباعة</label></div>' +
-      '<div class="ct-act">' + (canShare ? '<button class="ac-btn" id="ctSh">📤 مشاركة</button>' : "") + '<button class="ac-btn' + (canShare ? " ghost" : "") + '" id="ctPn">🖼 حفظ صورة</button><button class="ac-btn ghost" id="ctPd">📄 حفظ PDF</button></div><p class="ct-msg" id="ctMsg" role="status"></p>';
+    card.innerHTML = '<h2>🏅 ' + i.head + '</h2><canvas id="ctCv" class="ct-cv" role="img" aria-label="' + esc(i.head + " باسم " + (x.code ? x.nm : ctName()) + "، " + i.sub + "، " + i.p + "%") + '"></canvas>' +
+      '<div class="ct-set">' + (x.code ? '<span>الاسم على الشهادة: <b>' + esc(x.nm) + '</b> <button class="ct-ln" id="ctRe">تغيير الاسم</button></span>' : '<label>الاسم على الشهادة <input id="ctNm" maxlength="60" autocomplete="off" value="' + esc(ctName()) + '"></label>') + '<label class="ct-lt"><input type="checkbox" id="ctLt"' + (c.clight === 1 ? " checked" : "") + '> نسخة فاتحة للطباعة</label></div>' +
+      (x.code ? '<p class="ct-no">رقم الاعتماد: <b dir="ltr">' + ctNo(x.code) + '</b> · <a href="' + ctUrl(x.code) + '" target="_blank" rel="noopener">صفحة التحقق</a></p>' : "") +
+      (wait ? '<div class="ct-act"><button class="ac-btn" id="ctIs">✅ إصدار الشهادة برقم اعتماد</button></div><p class="ct-no">راجع الاسم أولًا، فهو يُسجَّل مع الشهادة. ومن يمسح رمزها يرى الاسم والنتيجة والتاريخ.</p><p class="ct-msg" id="ctMsg" role="status"></p>' :
+      '<div class="ct-act">' + (canShare ? '<button class="ac-btn" id="ctSh">📤 مشاركة</button>' : "") + '<button class="ac-btn' + (canShare ? " ghost" : "") + '" id="ctPn">🖼 حفظ صورة</button><button class="ac-btn ghost" id="ctPd">📄 حفظ PDF</button></div><p class="ct-msg" id="ctMsg" role="status"></p>');
     wire(); openM();
     const cv = g("ctCv"), msg = t => { g("ctMsg").textContent = t }; let last = Promise.resolve();
     const draw = () => last = last.then(() => cv.isConnected && ctDraw(cv, x)); draw();
-    let tm; g("ctNm").oninput = e => { c.cname = e.target.value.replace(/\s+/g, " ").slice(0, 60); clearTimeout(tm); tm = setTimeout(() => { persist(true); draw() }, 300) };
+    let tm; if (g("ctNm")) g("ctNm").oninput = e => { c.cname = e.target.value.replace(/\s+/g, " ").slice(0, 60); clearTimeout(tm); tm = setTimeout(() => { persist(true); draw() }, 300) };
     g("ctLt").onchange = e => { c.clight = e.target.checked ? 1 : 0; persist(true); draw() };
+    if (wait) g("ctIs").onclick = async () => {
+      const nm = ctName(), b = g("ctIs"), inp = g("ctNm"); if (nm.length < 3) { msg("اكتب اسمك أولًا."); inp.focus(); return }
+      b.disabled = inp.disabled = true; b.textContent = "⏳ جارٍ الإصدار…"; msg("");
+      try {
+        // the number is kept before sending: if the answer is lost, the next try finds the same record instead of making a second one
+        const code = x.pc && x.pn === nm ? x.pc : ctCode(); x.pc = code; x.pn = nm; persist(true);
+        try { await PZC.cert.add(code, { name: nm, t: x.t, sub: i.sub, tr: i.tr, c: x.c, n: x.n, at: x.at }) }
+        catch (e) { if (e.status !== 403 || !await PZC.cert.mine(code, nm)) { if (e.status) { delete x.pc; delete x.pn } throw e } }
+        x.code = code; x.nm = nm; delete x.pc; delete x.pn; persist(true); pzFlush();
+        if (cv.isConnected) { ctOpen(id); g("ctMsg").textContent = "صدرت الشهادة ✔ احفظها أو شاركها" }
+      } catch (e) { if (cv.isConnected) { b.disabled = inp.disabled = false; b.textContent = "✅ إصدار الشهادة برقم اعتماد"; msg(PZC.msgOf(e)) } }
+    };
+    if (g("ctRe")) g("ctRe").onclick = async () => {
+      if (!confirm("تغيير الاسم يُلغي رقم الاعتماد الحالي، ولن يعمل رمز النسخ التي حفظتها أو أرسلتها. بعدها تُصدر الشهادة برقم جديد. هل تريد المتابعة؟")) return;
+      g("ctRe").disabled = true;
+      try { await PZC.cert.del(x.code); c.cname = x.nm; delete x.code; delete x.nm; persist(true); pzFlush(); if (cv.isConnected) { ctOpen(id); g("ctNm").focus() } }
+      catch (e) { if (cv.isConnected) { g("ctRe").disabled = false; msg(PZC.msgOf(e)) } }
+    };
     const file = "Panther-certificate-" + new Date(x.at).toISOString().slice(0, 10), run = (b, f) => { if (b) b.onclick = async () => { b.disabled = true; msg(""); try { if (tm) { clearTimeout(tm); draw() } await last; await f() } catch (e) { if (!e || e.name !== "AbortError") msg("تعذّر ذلك. جرّب «حفظ صورة».") } b.disabled = false } };
     run(g("ctPn"), async () => { ctSave(await ctPng(cv), file + ".png"); msg("حُفظت الصورة في التنزيلات ✔") });
     run(g("ctPd"), async () => { ctSave(ctPdf(cv), file + ".pdf"); msg("حُفظ ملف PDF في التنزيلات ✔") });
@@ -1852,7 +1920,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     const next = ctTracks(back).flatMap(tr => coUnits(tr).map(u => { const { r, need } = ctUnit(u, tr); return { u, tr, r, need, v: Math.min(1, r.ans / need) * (r.ans ? .5 + .5 * Math.min(1, r.acc / CT.pass) : 0) } }))
       .filter(x => x.r.n >= 10 && !all["std|" + x.u.s]).sort((a, b) => b.v - a.v).slice(0, 6);
     g("pPortal").innerHTML = '<section class="pp"><button class="pp-back" id="ctBack">→ ' + (back ? PP[back].kick : "الرئيسية") + '</button>' +
-      '<div class="st-top"><h1>🏅 شهاداتي</h1><p>شهادات باسمك على ما أتقنته في Panther. احفظها صورة أو PDF، وشاركها مع من تحب.</p></div>' +
+      '<div class="st-top"><h1>🏅 شهاداتي</h1><p>شهادات باسمك على ما أتقنته في Panther. لكل شهادة رقم اعتماد ورمز يمسحه من يريد التأكد من صدورها عن المنصة.</p></div>' +
       (ids.length ? '<div class="ct-grid">' + ids.map(id => { const x = all[id], i = ctInfo(x); return '<button class="ct-c" data-ct="' + esc(id) + '"><span class="ct-p">' + i.p + '%</span><span class="ct-t"><small>' + i.head + '</small><b' + (/[\u0600-\u06ff]/.test(i.sub) ? "" : ' dir="ltr"') + '>' + esc(i.sub) + '</b><small>' + (i.tr ? esc(i.tr) + " · " : "") + i.date + '</small></span><span class="pp-go">اعرضها ‹</span></button>' }).join("") + '</div>'
         : '<div class="ct-none"><span>🏅</span><b>شهادتك الأولى بانتظارك</b><small>اختر من الأسفل ما تبدأ به.</small></div>') +
       '<h2 class="px-title">كيف أحصل على شهادة؟</h2><div class="ct-how"><div><b>⭐ شهادة إتقان</b><small>حُلّ ' + CT.std + ' سؤالًا من المعيار أو القسم (أو كل أسئلته إن كانت أقل) بدقة ' + CT.pass + '٪ فأكثر.</small></div><div><b>🏆 شهادة اجتياز</b><small>أنهِ اختبارًا من «اختبر نفسك» فيه ' + CT.sim + ' سؤالًا فأكثر بنتيجة ' + CT.pass + '٪ فأكثر.</small>' +
