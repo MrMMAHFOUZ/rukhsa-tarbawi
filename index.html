@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612271251"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612271307"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -533,6 +533,7 @@ body.vw-m .act .sp{display:none}
 #bNext:hover{background:var(--hero2)}
 .btn.ai-b{background:linear-gradient(160deg,var(--teal2),var(--teal));border-color:var(--teal);color:#fff}
 .btn.ai-b.lock{background:var(--card);border:1px dashed #b98a2c;color:var(--mut)}
+.ai-msg{text-align:center}.ai-msg>span{font-size:2.4rem}.ai-msg h3{margin:4px 0}.ai-msg .mact{justify-content:center}
 .ai-paid{display:inline-block;margin-inline-start:6px;padding:1px 9px;border-radius:99px;background:linear-gradient(180deg,#F8D88A,#D9A23A);color:#1a1408;font-size:.74em;font-weight:800;white-space:nowrap}
 .fb{border-radius:16px}
 .aibox{border-color:var(--teal);border-radius:16px}
@@ -1103,7 +1104,7 @@ let PROFILE = null; try { const id = localStorage.getItem(ACC_CUR); PROFILE = PR
 const PZ_FB = window.PZ_FB || null, PZ_AUTH = "pz_auth";
 let PZ = null;
 // portals: "all" | "teach" (licence exams: general + specialties) | "stu" (student tracks). The owner always has everything.
-const pzProfile = () => PZ ? { id: PZ.uid, name: PZ.name || PZ.email.split("@")[0], email: PZ.email, portal: PZ.owner ? "all" : (PZ.portal || "all"), owner: !!PZ.owner, ai: !!PZ.owner || PZ.ai === true, aiAt: PZ.aiAt || 0, aiNote: PZ.aiNote || "" } : null;
+const pzProfile = () => PZ ? { id: PZ.uid, name: PZ.name || PZ.email.split("@")[0], email: PZ.email, portal: PZ.owner ? "all" : (PZ.portal || "all"), owner: !!PZ.owner, ai: PZ.ai === true, aiAt: PZ.aiAt || 0, aiNote: PZ.aiNote || "" } : null;
 if (PZ_FB) {
   try { PZ = JSON.parse(localStorage.getItem(PZ_AUTH) || "null") } catch (e) {}
   PROFILE = pzProfile();
@@ -1111,7 +1112,7 @@ if (PZ_FB) {
 // may this account open a portal / a track? (the server rules enforce the same split on the questions themselves)
 function pzCan(p) { if (!PZ_FB || !PROFILE) return true; const a = PROFILE.portal || "all"; return a === "all" || a === p }
 // «اشرح لي بالتفصيل» is a paid service: closed until the owner opens it for the member (members/{uid}.ai, which only the owner can write).
-// The offline copy and the private preview have no accounts to check, so it stays open there
+// The owner sees it closed too, exactly like a member, unless they open it for their own account. The offline copy and the private preview have no accounts to check, so it stays open there
 const AI_REQ = "🤖 طلب تفعيل خدمة «اشرح لي بالتفصيل»";
 const AI_GUIDE = "تم تفعيل خدمة «اشرح لي بالتفصيل» في حسابك.\n\nطريقة الاستخدام:\n١) افتح أي سؤال في وضع التدريب واضغط زر «🤖 اشرح لي بالتفصيل».\n٢) يفتح موقع Claude في نافذة جديدة والسؤال مكتوب فيه، فسجّل دخولك هناك واضغط إرسال ليظهر الشرح.\n٣) إذا أردت أن يظهر الشرح داخل المنصة نفسها، فأضف مفتاح Gemini أو Claude من ⚙ الإعدادات داخل صفحة الأسئلة.\n\nللمساعدة راسلنا من «تواصل مع المنصة».";
 function pzAiOk() { return !PZ_FB || !!(PROFILE && PROFILE.ai) }
@@ -2619,12 +2620,14 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     const draw = () => {
       const q = g("mQ").value.trim().toLowerCase();
       g("mList").innerHTML = all.filter(m => !q || (m.email || "").includes(q) || (m.name || "").toLowerCase().includes(q)).map(m => m.role === "owner" ?
-        '<div class="ad-m"><div><b>' + esc(m.email) + '</b><small>' + esc(m.name || "") + ' · <span class="ad-owner">مدير المنصة · تحكم كامل</span></small></div><span></span><span></span><span></span><span></span></div>' :
+        '<div class="ad-m"><div><b>' + esc(m.email) + '</b><small>' + esc(m.name || "") + ' · <span class="ad-owner">مدير المنصة · تحكم كامل</span></small></div><span></span><span></span><button class="ad-sm' + (m.ai ? " on" : "") + '" data-aio title="خدمة «اشرح لي بالتفصيل» في حسابك">' + aiTx(m) + '</button><span></span></div>' :
         '<div class="ad-m' + (m.off ? " off" : "") + '" data-u="' + esc(m.id) + '"><div><b>' + esc(m.email) + '</b><small>' + esc(m.name || "بدون اسم") + ' · آخر نشاط: ' + when(seen[m.id]) + '</small></div>' +
         adPortalSel(m.portal || "all", 'data-k="portal" title="البوابة المسموح بها"') +
         '<select class="ad-sel" data-k="off" title="حالة الحساب"><option value="0"' + (m.off ? "" : " selected") + '>✔ مفعّل</option><option value="1"' + (m.off ? " selected" : "") + '>⛔ موقوف</option></select>' +
         '<button class="ad-sm' + (m.ai ? " on" : "") + '" data-ai title="خدمة «اشرح لي بالتفصيل»">' + aiTx(m) + '</button>' +
         '<button class="ad-sm red" data-del>🗑 حذف</button></div>').join("") || '<div class="ad-msg">لا يوجد أعضاء مطابقون</div>';
+      const ob = g("mList").querySelector("[data-aio]"), om = all.find(m => m.role === "owner");
+      if (ob) ob.onclick = () => aiPanel(ob.closest(".ad-m"), om, () => { ob.textContent = aiTx(om); ob.classList.toggle("on", !!om.ai); PZC.refresh().then(() => { if (window.PZ_APP && typeof render === "function") render() }).catch(() => {}) });
       g("mList").querySelectorAll("[data-u]").forEach(row => {
         const uid = row.dataset.u, m = all.find(x => x.id === uid), msg = g("mMsg");
         row.querySelectorAll("select[data-k]").forEach(s => s.onchange = async () => {
@@ -5370,19 +5373,17 @@ function aiPrompt(q, full) {
     "١) ما المطلوب في السؤال، وما المفهوم التربوي الذي يقيسه.\n٢) لماذا الإجابة المعتمدة صحيحة.\n٣) لماذا كل خيار من الخيارات الأخرى غير صحيح (سطر لكل خيار).\n٤) مثال تطبيقي من الفصل الدراسي، ونصيحة تساعدني على تذكر المفهوم.\nإن رأيت أن الإجابة المعتمدة خاطئة فوضّح ذلك مع السبب. اكتب بالعربية الفصحى المبسطة." +
     body + "\nالإجابة المعتمدة: " + L[q.a] + ") " + q.o[q.a] + (q.f ? "\nالشرح المختصر الموجود: " + q.f : "");
 }
-// the locked button: what the service is, and a request that reaches the management as a message
+// the locked button only says that the service is paid; «تواصل مع المنصة» sends a request that reaches the management as a message
 function aiAsk() {
-  const key = "pz_ai_req_" + PROFILE.id; let at = 0; try { at = +(localStorage.getItem(key) || 0) } catch (e) {}
-  modal('<h3>🤖 اشرح لي بالتفصيل <span class="ai-paid">خدمة مدفوعة</span></h3><p>شرح موسّع للسؤال بالذكاء الاصطناعي: لماذا الإجابة صحيحة، ولماذا لا تصح الخيارات الأخرى، مع مثال يثبّت الفكرة. الشرح المختصر الذي يظهر بعد الإجابة يبقى متاحًا لك دون رسوم.</p>' +
-    (at ? '<p><b>✅ أرسلت طلبك يوم ' + new Date(at).toLocaleDateString("ar-SA-u-ca-gregory", { day: "numeric", month: "long" }) + '.</b> ستتواصل معك إدارة المنصة على بريدك.</p>'
-      : '<p>الخدمة غير مفعّلة في حسابك. أرسل طلبك، وستتواصل معك إدارة المنصة على بريدك <bdi dir="ltr">' + esc(PROFILE.email || "") + '</bdi> لتوضيح التكلفة وطريقة التفعيل.</p>') +
-    '<div class="fld"><label for="aiNt">ملاحظة للإدارة (اختياري)</label><textarea id="aiNt" rows="3" maxlength="500" placeholder="اكتب استفسارك إن وُجد"></textarea></div><p class="note" id="aiEr" role="alert"></p>' +
-    '<div class="mact"><button class="btn pri" id="aiGo">📨 ' + (at ? "إرسال الطلب مرة أخرى" : "طلب تفعيل الخدمة") + '</button><button class="btn" id="aiNo">إغلاق</button></div>', b => {
+  const key = "pz_ai_req_" + PROFILE.id, own = PROFILE.owner; let at = 0; try { at = +(localStorage.getItem(key) || 0) } catch (e) {}
+  modal('<div class="ai-msg"><span>🔒</span><h3>خدمة مدفوعة</h3><p>تواصل مع المنصة لتفعيلها</p>' +
+    (own ? '<p class="note">هكذا تظهر الرسالة للمشترك. لتفعيل الخدمة لأي حساب: لوحة الإدارة ← الأعضاء ← زر «🤖 الشرح».</p>' : at ? '<p class="note">✅ أرسلت طلبك يوم ' + new Date(at).toLocaleDateString("ar-SA-u-ca-gregory", { day: "numeric", month: "long" }) + '، وستتواصل معك إدارة المنصة على بريدك.</p>' : "") +
+    '<p class="note" id="aiEr" role="alert"></p><div class="mact">' + (own ? "" : '<button class="btn pri" id="aiGo">📨 ' + (at ? "إرسال طلب آخر" : "تواصل مع المنصة") + '</button>') + '<button class="btn" id="aiNo">إغلاق</button></div></div>', b => {
     b.querySelector("#aiNo").onclick = closeModal;
-    b.querySelector("#aiGo").onclick = async e => {
-      const go = e.currentTarget, nt = b.querySelector("#aiNt").value.trim(); go.disabled = true; b.querySelector("#aiEr").textContent = "";
-      try { await PZC.send(AI_REQ + (nt ? "\n" + nt : "")); try { localStorage.setItem(key, String(Date.now())) } catch (x) {}
-        b.innerHTML = '<h3>✅ وصل طلبك</h3><p>ستتواصل معك إدارة المنصة على بريدك <bdi dir="ltr">' + esc(PROFILE.email || "") + '</bdi> لتوضيح التكلفة وطريقة التفعيل.</p><div class="mact"><button class="btn pri" id="aiNo">حسنًا</button></div>'; b.querySelector("#aiNo").onclick = closeModal }
+    if (!own) b.querySelector("#aiGo").onclick = async e => {
+      const go = e.currentTarget; go.disabled = true; b.querySelector("#aiEr").textContent = "";
+      try { await PZC.send(AI_REQ); try { localStorage.setItem(key, String(Date.now())) } catch (x) {}
+        b.innerHTML = '<div class="ai-msg"><span>✅</span><h3>وصل طلبك</h3><p>ستتواصل معك إدارة المنصة على بريدك<br><bdi dir="ltr">' + esc(PROFILE.email || "") + '</bdi></p><div class="mact"><button class="btn pri" id="aiNo">حسنًا</button></div></div>'; b.querySelector("#aiNo").onclick = closeModal }
       catch (x) { go.disabled = false; b.querySelector("#aiEr").textContent = PZC.msgOf(x) }
     };
   });
