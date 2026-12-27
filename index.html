@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612262050"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612271150"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -679,9 +679,10 @@ body.gated{overflow:hidden}
 .st-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .st-part{display:flex;flex-direction:column;gap:10px;border:1px solid rgba(226,176,69,.45);border-radius:16px;padding:16px;background:linear-gradient(180deg,#1d1912,#100e0b);color:#f3ead6}
 .st-part.dim{opacity:.75}
-.st-h{display:flex;align-items:center;gap:12px}.st-h .ic{font-size:1.8rem;flex:none}.st-h>span:nth-child(2){flex:1;display:grid;gap:2px}.st-h b{font-size:1.1rem;text-align:start}.st-h small{color:#cbbb98;font-size:.82rem}
+.st-h{display:flex;align-items:center;gap:12px}.st-h .ic{font-size:1.8rem;flex:none}.st-h>span:nth-child(2){flex:1;display:grid;gap:2px}.st-h b{font-size:1.1rem;text-align:right}.st-h small{color:#cbbb98;font-size:.82rem}
 .st-w{flex:none;background:linear-gradient(180deg,#F8D88A,#D9A23A);color:#1a1408;font-weight:800;border-radius:999px;padding:5px 12px;font-size:.95rem}
 .st-act{display:flex;gap:8px;flex-wrap:wrap}
+.st-subs{display:grid;gap:7px}.st-subs button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 14px;border:1px solid rgba(226,176,69,.3);border-radius:12px;background:rgba(255,255,255,.03);color:#f3ead6;font:inherit;text-align:start;cursor:pointer}.st-subs button:hover,.st-subs button:focus-visible{border-color:#E2B045;background:rgba(226,176,69,.1)}.st-subs span{display:grid}.st-subs b{font-size:.98rem}.st-subs small{color:#cbbb98;font-size:.8rem;text-align:right}.st-subs i{font-style:normal;color:#F8D88A;font-size:.85rem;white-space:nowrap}
 .st-b{flex:1;min-width:120px;border:1px solid rgba(226,176,69,.55);background:#15120c;color:#f3ead6;border-radius:12px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer}
 .st-b:hover{border-color:#F8D88A}.st-b.pri{background:linear-gradient(180deg,#F8D88A,#D9A23A);color:#1a1408;border-color:transparent}
 .st-soon{margin:0;color:#cbbb98;font-size:.88rem}
@@ -1791,7 +1792,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   const ctTest = h => h.n >= CT.sim ? (tr => ctPut(ctSimId(tr, h.sect), { t: "sim", tr, s: h.sect, c: h.c, n: h.n, at: h.at }))(ctTr(h)) : 0;
   const ctTracks = p => ["edu"].concat(Object.keys(SPECS)).filter(id => pzTrackOk(id) && (!p || PP[p].ids().includes(id)));
   function ctSync() { let ch = 0; ctTracks().forEach(tr => coUnits(tr).forEach(u => { if (ctUnit(u, tr).ok) ch = 1 })); (S.hist || []).forEach(h => { if (ctTest(h)) ch = 1 }); if (ch) persist(true) }
-  const ctBare = s => /^S\.EN|^\d/.test(s) ? s.replace(/^\S+\s/, "") : coShort(s);
+  const ctBare = s => /^S\.|^\d/.test(s) ? s.replace(/^\S+\s/, "") : coShort(s);
   const ctTrack = tr => tr === "edu" ? "الاختبار التربوي العام" : SPECS[tr] ? SPECS[tr].name : "";
   function ctInfo(x) {
     const p = pct(x.c, x.n), part = /^part:(\d+)$/.exec(x.s), d = part && SPECS[x.tr] && SPECS[x.tr].domains[+part[1]];
@@ -1959,7 +1960,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     g("pHome").hidden = true; g("pPortal").hidden = false; closeM(); gate.scrollTo(0, 0); navPush("portal");
     g("ctBack").onclick = () => { if (back) portalView(back); else homePage() };
     const P = g("pPortal"), on = (s, f) => P.querySelectorAll(s).forEach(b => b.onclick = () => f(b.dataset));
-    on("[data-ct]", d => ctOpen(d.ct)); on("[data-cs]", d => enter(d.cs, d.cs === "stuen" ? "stepsim" : "sim")); on("[data-cu]", d => enter(d.tr, "std:" + d.cu));
+    on("[data-ct]", d => ctOpen(d.ct)); on("[data-cs]", d => enter(d.cs, SPECS[d.cs] && SPECS[d.cs].stu ? "stepsim" : "sim")); on("[data-cu]", d => enter(d.tr, "std:" + d.cu));
     if (CT.open) { const id = CT.open; CT.open = null; ctOpen(id) }
   }
   window.pzCert = { pass: CT.pass, sim: CT.sim,
@@ -2139,8 +2140,9 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
         svc("spec", "🎓", "اختبارات التخصص", "اختر تخصصك · حسب المعايير", progOf(ids.filter(i => i !== "edu"))) +
         svc("sim", "⏱️", "اختبر نفسك", "اختبار محاكٍ بزمن · نتيجة وتحليل فوري")
       : svc("en", "🔤", "اللغة الإنجليزية (STEP)", "استماع · قراءة · تراكيب · تحليل كتابي", progOf(["stuen"])) +
-        svc("simen", "⏱️", "اختبر نفسك", "اختبار محاكٍ بزمن في الإنجليزية") +
-        soonS("🧠", "القدرات العامة", "لفظي وكمي") + soonS("📚", "الاختبار التحصيلي", "مراجعة المواد العلمية");
+        svc("gat", "🧠", "اختبار GAT", "القدرات العامة باللغة الإنجليزية · لفظي وكمي", progOf(["stugat"])) +
+        svc("simen", "⏱️", "اختبر نفسك في STEP", "اختبار محاكٍ بزمن في الإنجليزية") +
+        soonS("🧮", "القدرات العامة بالعربية", "لفظي وكمي") + soonS("📚", "الاختبار التحصيلي", "مراجعة المواد العلمية");
     const tools = tool("r", "❌", "أخطائي", "راجعها وأعد حلها", all.mis) + tool("fl", "⚑", "للمراجعة", "أسئلة علّمتها", all.fl) +
       tool("fv", "☆", "المفضلة", "أسئلة حفظتها", all.fv) + tool("stats", "📊", "تحليل الأداء", "نقاط القوة والضعف");
     const C = 2 * Math.PI * 52, pc = pct(all.done, all.n);
@@ -2164,6 +2166,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   function restorePortal() {
     let pp = null; try { pp = sessionStorage.getItem("pz_portal") } catch (x) {}
     if (pp === "step" && PROFILE && pzCan("stu") && (!PZ_FB || window.PZ_APP) && typeof Q !== "undefined") return stepView();
+    if (pp === "gat" && PROFILE && pzCan("stu") && (!PZ_FB || window.PZ_APP) && typeof Q !== "undefined") return stepView("stugat");
     if (pp === "chal" && PROFILE && (!PZ_FB || window.PZ_APP) && typeof Q !== "undefined" && window.pzChal) return window.pzChal.view();
     if (pp === "rv" && PROFILE) return rvView();
     if (pp === "cert" && PROFILE && (!PZ_FB || window.PZ_APP) && typeof Q !== "undefined") return ctView();
@@ -2181,6 +2184,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     if (a === "instx") { IN.set("pz_inst_later", Date.now()); const c = g("inCard"); if (c) c.remove(); if (window.toast) window.toast("تجد زر التثبيت في «حسابي» متى أردت"); return }
     if (a === "spec") return specView();
     if (a === "en") return stepView();
+    if (a === "gat") return stepView("stugat");
     if (a === "edu") return enter("edu");
     if (a === "sim" || a === "simen") return enter(a === "simen" ? "stuen" : "edu", "sim");
     if (a === "stats") return enter(PP[p].home, "stats");
@@ -2254,36 +2258,42 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     card.querySelectorAll("[data-sp]").forEach(b => b.onclick = () => enter(b.dataset.sp));
     g("gBack").onclick = closeM; openM();
   }
-  /* ---------- English (STEP): the four parts of the test, each with practice and a timed test ---------- */
+  /* ---------- a students' test (STEP, GAT): its parts, each with practice and a timed test ---------- */
   const STEP_UI = [
     { ic: "🎧", ar: "الاستماع", d: "فهم المحادثات والمقاطع المسموعة" },
     { ic: "📖", ar: "القراءة والاستيعاب", d: "قطع للقراءة والأسئلة عليها" },
     { ic: "🧩", ar: "التراكيب والقواعد", d: "الأزمنة وبناء الجملة وأقسام الكلام والمفردات" },
     { ic: "✍️", ar: "التحليل الكتابي", d: "تحديد الأخطاء وترتيب الجمل وأدوات الربط" }];
-  function stepView() {
-    if (!pzTrackOk("stuen")) return lockedView("stu");
-    const sp = SPECS.stuen, all = progOf(["stuen"]);
+  const GAT_UI = [
+    { ic: "💬", ar: "القسم اللفظي", d: "العلاقات بين الكلمات وإكمال الجمل وفهم المقروء" },
+    { ic: "📐", ar: "القسم الكمي", d: "الحساب والجبر والهندسة والإحصاء" }];
+  const GAT_AR = { "S.GAT.1": "التناظر اللفظي", "S.GAT.2": "إكمال الجمل", "S.GAT.3": "فهم المقروء", "S.GAT.4": "الحساب", "S.GAT.5": "الجبر", "S.GAT.6": "الهندسة", "S.GAT.7": "الإحصاء والاحتمالات" };
+  function stepView(id) {
+    id = id || "stuen"; const gat = id === "stugat";
+    if (!pzTrackOk(id)) return lockedView("stu");
+    const sp = SPECS[id], all = progOf([id]);
     const parts = sp.domains.map((d, i) => {
-      const stds = d[2].map(stdName), ks = []; Q.forEach((q, k) => { if (q.q && q.tr === "stuen" && stds.includes(q.s)) ks.push(k) });
+      const stds = d[2].map(stdName), ks = []; Q.forEach((q, k) => { if (q.q && q.tr === id && stds.includes(q.s)) ks.push(k) });
       const r = { n: ks.length, done: 0, ok: 0 }; ks.forEach(k => { const a = S.p.A[k]; if (a !== null && a !== undefined) { r.done++; if (a === Q[k].a) r.ok++ } });
-      const u = STEP_UI[i] || { ic: "📘", ar: "", d: "" }, en = d[0].split(" – ")[0];
-      return '<div class="st-part' + (r.n ? "" : " dim") + '"><div class="st-h"><span class="ic">' + u.ic + '</span><span><b dir="ltr">' + esc(en) + '</b><small>' + esc(u.ar) + ' · ' + esc(u.d) + '</small></span><span class="st-w">' + d[1] + '%</span></div>' +
+      const u = (gat ? GAT_UI : STEP_UI)[i] || { ic: "📘", ar: "", d: "" }, en = d[0].split(" – ")[0];
+      return '<div class="st-part' + (r.n ? "" : " dim") + '"><div class="st-h"><span class="ic">' + u.ic + '</span><span><b dir="ltr">' + esc(en) + '</b><small>' + esc(u.ar) + ' · ' + esc(u.d) + '</small></span>' + (d[1] ? '<span class="st-w">' + d[1] + '%</span>' : "") + '</div>' +
         (r.n ? '<span class="pp-bar"><i style="width:' + pct(r.done, r.n) + '%"></i></span><span class="pp-meta"><span>أنجزت ' + r.done + ' من ' + r.n + '</span><span>الدقة ' + pct(r.ok, r.done) + '٪</span></span>' +
-          '<div class="st-act"><button class="st-b pri" data-sa="part:' + i + '">✎ تدريب</button><button class="st-b" data-sa="psim:' + i + '">⏱ اختبار محاكٍ</button></div>'
+          (gat ? '<div class="st-subs">' + d[2].map(s => { const nm = stdName(s), k = Q.filter(q => q.q && q.s === nm).length; return k ? '<button data-sa="std:' + esc(nm) + '"><span><b>' + GAT_AR[s[0]] + '</b><small dir="ltr">' + esc(s[1]) + '</small></span><i>' + k + (k <= 10 ? ' أسئلة' : ' سؤالًا') + '</i></button>' : "" }).join("") + '</div>' : "") +
+          '<div class="st-act"><button class="st-b pri" data-sa="part:' + i + '">✎ تدريب' + (gat ? " على القسم كله" : "") + '</button><button class="st-b" data-sa="psim:' + i + '">⏱ اختبار محاكٍ</button></div>'
         : '<p class="st-soon">🔜 قريبًا: يحتاج هذا الجزء إلى مقاطع صوتية، وستُضاف أسئلته قريبًا بإذن الله.</p>') + '</div>';
     }).join("");
     g("pPortal").innerHTML = '<section class="pp"><button class="pp-back" data-sa="back">→ بوابة الطلاب</button>' +
-      '<div class="st-top"><h1>🔤 اللغة الإنجليزية <span dir="ltr">(STEP)</span></h1><p>اختبار STEP من أربعة أجزاء. اختر الجزء الذي تريد التدرب عليه، أو جرّب اختبارًا محاكيًا كاملًا موزّعًا حسب أوزان الأجزاء.</p>' +
+      '<div class="st-top">' + (gat ? '<h1>🧠 اختبار <span dir="ltr">GAT</span></h1><p>اختبار القدرات العامة باللغة الإنجليزية، من قسمين: لفظي وكمي. اختر موضوعًا لتتدرب عليه، أو جرّب اختبارًا محاكيًا كاملًا. الأسئلة تدريبية من إعداد المنصة، والشرح بالعربية.</p>' : '<h1>🔤 اللغة الإنجليزية <span dir="ltr">(STEP)</span></h1><p>اختبار STEP من أربعة أجزاء. اختر الجزء الذي تريد التدرب عليه، أو جرّب اختبارًا محاكيًا كاملًا موزّعًا حسب أوزان الأجزاء.</p>') +
       '<div class="pp-chips"><span>الأسئلة <b>' + all.n + '</b></span><span>أنجزت <b>' + all.done + '</b></span><span>الدقة <b>' + pct(all.ok, all.done) + '٪</b></span></div></div>' +
       '<div class="st-grid">' + parts + '</div>' +
       '<h2 class="px-title">اختبارات وأدوات</h2><div class="pp-grid sm">' +
-      '<button class="pp-sv" data-sa="stepsim"><span class="pp-top"><span class="ic">🎯</span><span><b>اختبار STEP محاكٍ كامل</b><small>بزمن · موزّع حسب أوزان الأجزاء · نتيجة لكل جزء</small></span></span></button>' +
+      '<button class="pp-sv" data-sa="stepsim"><span class="pp-top"><span class="ic">🎯</span><span><b>اختبار ' + sp.short + ' محاكٍ كامل</b><small>بزمن · ' + (gat ? "أسئلة متساوية من القسمين · نتيجة لكل قسم" : "موزّع حسب أوزان الأجزاء · نتيجة لكل جزء") + '</small></span></span></button>' +
       '<button class="pp-sv" data-sa="all"><span class="pp-top"><span class="ic">📚</span><span><b>كل الأسئلة</b><small>تدرّب على كل الأجزاء معًا</small></span></span></button>' +
       '<button class="pp-sv" data-sa="coach"><span class="pp-top"><span class="ic">🧭</span><span><b>مدربي</b><small>تشخيص وخطة يومية ومراجعة ذكية</small></span></span></button>' +
       '<button class="pp-sv" data-sa="stats"><span class="pp-top"><span class="ic">📊</span><span><b>تحليل الأداء</b><small>نقاط القوة والضعف</small></span></span></button></div></section>';
     g("pHome").hidden = true; g("pPortal").hidden = false; closeM(); gate.scrollTo(0, 0); navPush("portal");
-    try { sessionStorage.setItem("pz_portal", "step") } catch (x) {}
-    g("pPortal").querySelectorAll("[data-sa]").forEach(b => b.onclick = () => { const a = b.dataset.sa; a === "back" ? portalView("stu") : enter("stuen", a === "all" ? "allq" : a) });
+    try { sessionStorage.setItem("pz_portal", gat ? "gat" : "step") } catch (x) {}
+    g("pPortal").querySelectorAll("[data-sa]").forEach(b => b.onclick = () => { const a = b.dataset.sa; a === "back" ? portalView("stu") : enter(id, a === "all" ? "allq" : a) });
   }
   const PORTAL = { all: "كل البوابات", teach: "بوابة المعلمين فقط", stu: "بوابة الطلاب فقط" };
   function lockedView(p) {
@@ -2354,7 +2364,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       { t: "⚔️ التحديات", d: "اختر أسئلة وادعُ زملاءك لحلها، ثم شاهدوا من يتصدر لوحة الترتيب.", go: port, el: pa("chal") },
       { t: "🏅 شهاداتي", d: "أتقن معيارًا أو اجتز اختبارًا محاكيًا، فتحصل على شهادة باسمك تحفظها أو تشاركها.", go: port, el: pa("cert") },
       { t: "💬 آراء المشتركين", d: "اقرأ تجارب زملائك، وشاركنا رأيك بعد أن تجرّب المنصة.", go: port, el: pa("rv") },
-      { t: "📚 الاختبارات", d: stu ? "تدرّب على STEP: الاستماع والقراءة والتراكيب والتحليل الكتابي. ومن «اختبر نفسك» تجرّب اختبارًا محاكيًا بزمن." : "تدرّب على الاختبار التربوي أو على تخصصك حسب المعايير. ومن «اختبر نفسك» تجرّب اختبارًا محاكيًا بزمن.", go: port, el: grid(0) },
+      { t: "📚 الاختبارات", d: stu ? "تدرّب على STEP بأجزائه الأربعة، أو على اختبار GAT (القدرات بالإنجليزية) بقسميه اللفظي والكمي. ومن «اختبر نفسك» تجرّب اختبارًا محاكيًا بزمن." : "تدرّب على الاختبار التربوي أو على تخصصك حسب المعايير. ومن «اختبر نفسك» تجرّب اختبارًا محاكيًا بزمن.", go: port, el: grid(0) },
       { t: "🔁 أدوات المراجعة", d: "أخطاؤك تُجمع هنا تلقائيًا لتعيد حلها، ومعها الأسئلة التي علّمتها وحفظتها، وتحليل نقاط قوتك وضعفك.", go: port, el: grid(1) },
       { t: "🚀 أنت جاهز", d: "ننصحك بالبدء بالاختبار التشخيصي، فهو يبني لك خطة تناسب مستواك. وتعيد هذه الجولة متى شئت من «حسابي».", go: port, ok: "🎯 ابدأ مع مدربي", no: "أستكشف بنفسي" }
     ], done => {
@@ -2831,7 +2841,7 @@ const SPECS = {
   ] },
   // students (not a teacher specialty): English in the four parts of the STEP test, with their weights
   // (S.EN.7 Listening has no questions yet: listening needs audio clips)
-  stuen: { stu: true, name: "اللغة الإنجليزية (STEP)", code: "S.EN", stage: "طلاب المرحلتين المتوسطة والثانوية · اختبار STEP", domains: [
+  stuen: { stu: true, short: "STEP", name: "اللغة الإنجليزية (STEP)", code: "S.EN", stage: "طلاب المرحلتين المتوسطة والثانوية · اختبار STEP", domains: [
     ["Listening comprehension – الاستماع", 20, [
       ["S.EN.7", "Listening comprehension"]]],
     ["Reading comprehension – القراءة والاستيعاب", 40, [
@@ -2843,6 +2853,18 @@ const SPECS = {
       ["S.EN.4", "Vocabulary in context"]]],
     ["Compositional Analysis – التحليل الكتابي", 10, [
       ["S.EN.6", "Writing and compositional analysis"]]]
+  ] },
+  // students: the General Aptitude Test in English. Two parts without published weights (0 = equal shares in the full practice test)
+  stugat: { stu: true, short: "GAT", name: "القدرات بالإنجليزية (GAT)", code: "S.GAT", stage: "طلاب المرحلة الثانوية · اختبار القدرات العامة باللغة الإنجليزية", domains: [
+    ["Verbal – القسم اللفظي", 0, [
+      ["S.GAT.1", "Verbal analogy"],
+      ["S.GAT.2", "Sentence completion"],
+      ["S.GAT.3", "Reading comprehension"]]],
+    ["Quantitative – القسم الكمي", 0, [
+      ["S.GAT.4", "Arithmetic"],
+      ["S.GAT.5", "Algebra"],
+      ["S.GAT.6", "Geometry"],
+      ["S.GAT.7", "Statistics and probability"]]]
   ] }
 };
 const isStu = id => !!(SPECS[id] && SPECS[id].stu);
@@ -2857,7 +2879,7 @@ const dn = k => TNO[k] || k + 1;
 // a «part» of a track = every standard of one of its domains (section value "part:<domain index>"); "step" = full STEP test
 const partStds = s => { const m = /^part:(\d+)$/.exec(s || ""); const sp = SPECS[TRACK]; if (!m || !sp) return null; const d = sp.domains[+m[1]]; return d ? d[2].map(stdName) : null };
 const inSect = (k, s) => s === "all" || s === "step" || Q[k].s === s || (/^part:/.test(s) && (partStds(s) || []).includes(Q[k].s));
-const sectLbl = s => { if (s === "step") return "اختبار STEP كامل"; const m = /^part:(\d+)$/.exec(s || ""); const sp = SPECS[TRACK]; if (m && sp && sp.domains[+m[1]]) return domLbl(sp.domains[+m[1]]); return s };
+const sectLbl = s => { if (s === "step") return "اختبار " + ((SPECS[TRACK] || {}).short || "STEP") + " كامل"; const m = /^part:(\d+)$/.exec(s || ""); const sp = SPECS[TRACK]; if (m && sp && sp.domains[+m[1]]) return domLbl(sp.domains[+m[1]]); return s };
 const partOf = q => { const sp = SPECS[q.tr]; if (!sp) return null; const i = sp.domains.findIndex(d => d[2].some(s => stdName(s) === q.s)); return i < 0 ? null : sp.domains[i][0] };
 const trTag = q => q.tr && q.tr !== "edu" ? (isStu(q.tr) ? "الطلاب · " : "تخصص ") + SPECS[q.tr].name : q.d;
 let TRACK = "edu"; try { TRACK = sessionStorage.getItem("rm_track") || "edu" } catch (e) {}
@@ -3035,7 +3057,7 @@ $("sectUnmix").onclick = () => {
   if (S.p.mix) delete S.p.mix[S.p.sect];
   sel = null; view = "q"; persist(true); render(); toast("رجعت الأسئلة والإجابات لترتيبها الأصلي");
 };
-const psFirst = (ks, s) => s === "all" || s === "step" ? ks : ks.filter(k => Q[k].ps).concat(ks.filter(k => !Q[k].ps));
+const psFirst = (ks, s) => s === "all" || s === "step" || TRACK === "stugat" ? ks : ks.filter(k => Q[k].ps).concat(ks.filter(k => !Q[k].ps));
 const sectKeys = s => { const ks = []; for (let k = 0; k < N; k++) if (Q[k].q && inSect(k, s) && (s !== "step" || Q[k].tr === TRACK)) ks.push(k); return psFirst(ks, s) };
 // review page: every question of the section with its correct answer, explanation and story (saved answers are untouched)
 $("sectSolve").onclick = () => { view = "review"; render(); window.scrollTo(0, 0); if (narrow()) { drawer = false; applySide() } };
@@ -3331,7 +3353,7 @@ function simSetup(preset) {
   const tS = trackSects().filter(s => Q.some(q => q.s === s)), tN = Q.filter(q => q.tr === TRACK).length, sp = SPECS[TRACK];
   // a STEP-style track: the full test (questions spread by the parts' weights) and each part on its own
   const parts = sp && sp.stu ? sp.domains.map((d, i) => ({ v: "part:" + i, n: sectKeys("part:" + i).filter(k => Q[k].tr === TRACK).length, l: domLbl(d) })).filter(x => x.n) : [];
-  const opts = (parts.length ? '<option value="step">🎯 اختبار STEP كامل (موزّع حسب أوزان الأجزاء)</option>' + parts.map(x => '<option value="' + x.v + '">' + esc(x.l) + " (" + x.n + ")</option>").join("") : "") +
+  const opts = (parts.length ? '<option value="step">🎯 اختبار ' + sp.short + ' كامل (' + (sp.domains[0][1] ? "موزّع حسب أوزان الأجزاء" : "أسئلة متساوية من كل قسم") + ')</option>' + parts.map(x => '<option value="' + x.v + '">' + esc(x.l) + " (" + x.n + ")</option>").join("") : "") +
     '<option value="all">كل الأقسام (' + tN + ")</option>" + tS.map(s => '<option value="' + esc(s) + '">' + esc(s) + " (" + Q.filter(q => q.s === s).length + ")</option>").join("");
   modal('<h3>اختبر نفسك – اختبار جديد</h3><p class="note">يحاكي الاختبار الفعلي: تُختار الأسئلة عشوائيًا، وتُخفى الإجابات الصحيحة حتى التسليم، ثم يظهر تقرير بالنتيجة.</p>' +
     '<div class="fld"><label for="sSect">الأسئلة من</label><select id="sSect">' + opts + "</select></div>" +
@@ -3353,7 +3375,7 @@ function simSetup(preset) {
         for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]] }
         let qs = pool.slice(0, n);
         if (sect === "step") {   // each part gets its share of the questions by weight, in the order of the real test
-          const ps = sp.domains.map((d, i) => ({ w: d[1], ks: pool.filter(k => (partStds("part:" + i) || []).includes(Q[k].s)) })).filter(x => x.ks.length);
+          const ps = sp.domains.map((d, i) => ({ w: d[1] || 1, ks: pool.filter(k => (partStds("part:" + i) || []).includes(Q[k].s)) })).filter(x => x.ks.length);
           const W = ps.reduce((a, x) => a + x.w, 0) || 1; qs = [];
           ps.forEach(x => { qs = qs.concat(x.ks.slice(0, Math.min(x.ks.length, Math.max(1, Math.round(n * x.w / W))))) });
           n = qs.length;
@@ -3435,7 +3457,7 @@ function renderStats() {
     if (Q[k].tr !== TRACK) continue;   // analysis of the current track only
     const a = A[k]; if (S.p.t[k]) { t += S.p.t[k]; if (a !== null) tn++ }
     if (a === null) continue;
-    const d = Q[k].d, s = Q[k].s; dom[d] = dom[d] || [0, 0]; src[s] = src[s] || [0, 0]; dom[d][1]++; src[s][1]++;
+    const d = isStu(Q[k].tr) ? partOf(Q[k]) || Q[k].d : Q[k].d, s = Q[k].s; dom[d] = dom[d] || [0, 0]; src[s] = src[s] || [0, 0]; dom[d][1]++; src[s][1]++;
     if (a === Q[k].a) { ok++; dom[d][0]++; src[s][0]++ } else { wr++; wrongDom[d] = (wrongDom[d] || 0) + 1 }
   }
   const ans = ok + wr;
@@ -3454,7 +3476,7 @@ function renderStats() {
   $("mn").innerHTML = '<div class="vh"><h2>تحليل أدائي</h2><button class="btn" id="sBack">العودة للأسئلة</button></div>' +
     '<p class="note">يعتمد على إجاباتك في وضع التدريب، وسجل محاولات «اختبر نفسك» في الأسفل.</p>' +
     '<div class="kpis">' + kpi("نسبة الصحيحة", pct(ok, ans) + "٪") + kpi("تمت الإجابة", ans + " / " + N) + kpi("صحيحة / خاطئة", ok + " / " + wr) + kpi("وقت المذاكرة", fmt(t)) + kpi("متوسط وقت السؤال", tn ? fmt(t / tn) : "—") + "</div>" +
-    '<div class="sec-t">الأداء حسب المجال التربوي</div>' + bars(dom) + '<p class="note">تصنيف المجالات تقريبي ومبني على كلمات السؤال.</p>' +
+    '<div class="sec-t">' + (isStu(TRACK) ? "الأداء حسب القسم" : "الأداء حسب المجال التربوي") + '</div>' + bars(dom) + '<p class="note">تصنيف المجالات تقريبي ومبني على كلمات السؤال.</p>' +
     '<div class="sec-t">الأداء حسب مصدر الأسئلة</div>' + bars(src) +
     (topWrong.length ? '<div class="sec-t">أكثر المجالات التي تتكرر فيها أخطاؤك</div><ul class="tips">' + topWrong.map(([d, n]) => "<li>" + esc(d) + ": " + n + " " + (n === 1 ? "خطأ" : "أخطاء") + "</li>").join("") + "</ul>" : "") +
     '<div class="sec-t">خطة مراجعة مقترحة</div><ul class="tips">' + tips.map(t => "<li>" + esc(t) + "</li>").join("") + "</ul>" +
@@ -5271,7 +5293,8 @@ function qTable(t) {
 }
 const tableText = t => !t || !t.rows ? "" : "\n\n" + (t.caption || "جدول") + ":\n" + [(t.head || []).map(x => String(x).replace(/\n/g, " ")).join(" | ")].concat(t.rows.map(r => r.join(" | "))).join("\n");
 function aiPrompt(q, full) {
-  const head = isStu(q.tr) ? "أنا طالب في المدارس السعودية أتدرّب على اللغة الإنجليزية (القواعد والمفردات والقراءة والكتابة، ونمط اختبار STEP). اشرح لي كما يشرح المعلم لطالبه.\n"
+  const head = q.tr === "stugat" ? "أنا طالب في المرحلة الثانوية أتدرّب على اختبار القدرات العامة باللغة الإنجليزية (GAT)، بقسميه اللفظي والكمي. اشرح لي بالعربية كما يشرح المعلم لطالبه، مع خطوات الحل.\n"
+    : isStu(q.tr) ? "أنا طالب في المدارس السعودية أتدرّب على اللغة الإنجليزية (القواعد والمفردات والقراءة والكتابة، ونمط اختبار STEP). اشرح لي كما يشرح المعلم لطالبه.\n"
     : "أنا معلم أستعد لاختبار الرخصة المهنية للمعلمين في المملكة العربية السعودية (" + (q.tr && q.tr !== "edu" ? "تخصص " + SPECS[q.tr].name : "القسم العام التربوي") + ").\n";
   const body = (q.ps ? "\n\nالقطعة (" + (q.pt || "Reading") + "):\n" + q.ps : "") + "\n\nالسؤال: " + q.q + tableText(q.t) + "\nالخيارات:\n" + q.o.map((o, i) => L[i] + ") " + o).join("\n");
   if (!full) return head + "لم أفهم هذا السؤال جيدًا. ساعدني على فهمه دون أن تذكر الإجابة الصحيحة أو تلمّح إليها مباشرة:\n" +
