@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612271340"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612271347"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -707,7 +707,7 @@ html.en .pback svg{transform:scaleX(-1)}html.en .srch svg{right:auto;left:10px}h
 .pp-bar{height:7px;border-radius:99px;background:#2a241a;overflow:hidden}
 .pp-bar i{display:block;height:100%;background:linear-gradient(90deg,#D9A23A,#F8D88A);border-radius:inherit}
 .pp-meta{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;color:#a99d84}
-.pp-sv .soon{position:absolute;top:12px;inset-inline-end:12px;background:rgba(226,176,69,.12);color:var(--pg2);border:1px solid rgba(226,176,69,.5);border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:700}
+.pp-sv .soon{order:2;margin-top:auto;align-self:flex-end;white-space:nowrap;background:rgba(226,176,69,.12);color:var(--pg2);border:1px solid rgba(226,176,69,.5);border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:700}
 .pp-sv.dim{opacity:.72}
 .pp-msg{text-align:center;color:#ffcf9a;min-height:1.4em;margin:12px 0 0;font-weight:700}
 /* contact panel / bell */
@@ -818,6 +818,7 @@ a.g-sect{text-decoration:none}
   .pp-grid{grid-template-columns:minmax(0,1fr)}
   .pp-grid.sm{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
   .pp-grid.sm .pp-sv{padding:14px 12px}
+  .pp-grid.sm .pp-top{gap:8px}.pp-grid.sm .pp-top .ic{width:38px;height:38px;font-size:1.15rem}.pp-grid.sm .pp-top>span:nth-child(2){min-width:0}.pp-grid.sm .pp-num{font-size:1.2rem}
   .pp-hero{grid-template-columns:minmax(0,1fr)}
   .pp-img{position:absolute;left:0;top:0;width:176px;aspect-ratio:612/479;background-size:100% 100%;-webkit-mask:linear-gradient(90deg,#000 84%,transparent),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 84%,transparent),linear-gradient(#000 80%,transparent);mask-composite:intersect}
   .pp-txt{position:relative;z-index:1}
@@ -2196,7 +2197,6 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
         svc("sim", "⏱️", "اختبر نفسك", "اختبار محاكٍ بزمن · نتيجة وتحليل فوري")
       : svc("en", "🔤", "اللغة الإنجليزية (STEP)", "استماع · قراءة · تراكيب · تحليل كتابي", progOf(["stuen"])) +
         svc("gat", "🧠", "اختبار GAT", "القدرات العامة باللغة الإنجليزية · لفظي وكمي", progOf(["stugat"])) +
-        svc("simen", "⏱️", "اختبر نفسك في STEP", "اختبار محاكٍ بزمن في الإنجليزية") +
         soonS("🧮", "القدرات العامة بالعربية", "لفظي وكمي") + soonS("📚", "الاختبار التحصيلي", "مراجعة المواد العلمية");
     const tools = tool("r", "❌", "أخطائي", "راجعها وأعد حلها", all.mis) + tool("fl", "⚑", "للمراجعة", "أسئلة علّمتها", all.fl) +
       tool("fv", "☆", "المفضلة", "أسئلة حفظتها", all.fv) + tool("stats", "📊", "تحليل الأداء", "نقاط القوة والضعف");
@@ -2241,7 +2241,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     if (a === "en") return stepView();
     if (a === "gat") return stepView("stugat");
     if (a === "edu") return enter("edu");
-    if (a === "sim" || a === "simen") return enter(a === "simen" ? "stuen" : "edu", "sim");
+    if (a === "sim") return enter("edu", "sim");
     if (a === "stats") return enter(PP[p].home, "stats");
     if (a === "coach") return enter(PP[p].home, "coach");
     if (a === "chal") return window.pzChal ? window.pzChal.view("in", p) : null;
@@ -2344,7 +2344,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       '<div class="pp-chips"><span>الأسئلة <b>' + all.n + '</b></span><span>أنجزت <b>' + all.done + '</b></span><span>الدقة <b>' + pct(all.ok, all.done) + '٪</b></span></div></div>' +
       '<div class="st-grid">' + parts + '</div>' +
       '<h2 class="px-title">اختبارات وأدوات</h2><div class="pp-grid sm">' +
-      '<button class="pp-sv" data-sa="stepsim"><span class="pp-top"><span class="ic">🎯</span><span><b>اختبار ' + sp.short + ' محاكٍ كامل</b><small>بزمن · ' + (gat ? "120 سؤالًا في 125 دقيقة · حسب أوزان الموضوعات · نتيجة لكل قسم" : "موزّع حسب أوزان الأجزاء · نتيجة لكل جزء") + '</small></span></span></button>' +
+      '<button class="pp-sv" data-sa="stepsim"><span class="pp-top"><span class="ic">🎯</span><span><b>' + (gat ? "اختبار " + sp.short + " محاكٍ كامل" : "اختبر نفسك في " + sp.short) + '</b><small>' + (gat ? "بزمن" : "اختبار محاكٍ كامل بزمن") + ' · ' + (gat ? "120 سؤالًا في 125 دقيقة · حسب أوزان الموضوعات · نتيجة لكل قسم" : "موزّع حسب أوزان الأجزاء · نتيجة لكل جزء") + '</small></span></span></button>' +
       '<button class="pp-sv" data-sa="all"><span class="pp-top"><span class="ic">📚</span><span><b>كل الأسئلة</b><small>تدرّب على كل الأجزاء معًا</small></span></span></button>' +
       '<button class="pp-sv" data-sa="coach"><span class="pp-top"><span class="ic">🧭</span><span><b>مدربي</b><small>تشخيص وخطة يومية ومراجعة ذكية</small></span></span></button>' +
       '<button class="pp-sv" data-sa="stats"><span class="pp-top"><span class="ic">📊</span><span><b>تحليل الأداء</b><small>نقاط القوة والضعف</small></span></span></button></div></section>';
@@ -2421,7 +2421,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       { t: "⚔️ التحديات", d: "اختر أسئلة وادعُ زملاءك لحلها، ثم شاهدوا من يتصدر لوحة الترتيب.", go: port, el: pa("chal") },
       { t: "🏅 شهاداتي", d: "أتقن معيارًا أو اجتز اختبارًا محاكيًا، فتحصل على شهادة باسمك تحفظها أو تشاركها.", go: port, el: pa("cert") },
       { t: "💬 آراء المشتركين", d: "اقرأ تجارب زملائك، وشاركنا رأيك بعد أن تجرّب المنصة.", go: port, el: pa("rv") },
-      { t: "📚 الاختبارات", d: stu ? "تدرّب على STEP بأجزائه الأربعة، أو على اختبار GAT (القدرات بالإنجليزية) بقسميه اللفظي والكمي. ومن «اختبر نفسك» تجرّب اختبارًا محاكيًا بزمن." : "تدرّب على الاختبار التربوي أو على تخصصك حسب المعايير. ومن «اختبر نفسك» تجرّب اختبارًا محاكيًا بزمن.", go: port, el: grid(0) },
+      { t: "📚 الاختبارات", d: stu ? "تدرّب على STEP بأجزائه الأربعة، أو على اختبار GAT (القدرات بالإنجليزية) بقسميه اللفظي والكمي. وداخل كل قسم اختبار محاكٍ بزمن." : "تدرّب على الاختبار التربوي أو على تخصصك حسب المعايير. ومن «اختبر نفسك» تجرّب اختبارًا محاكيًا بزمن.", go: port, el: grid(0) },
       { t: "🔁 أدوات المراجعة", d: "أخطاؤك تُجمع هنا تلقائيًا لتعيد حلها، ومعها الأسئلة التي علّمتها وحفظتها، وتحليل نقاط قوتك وضعفك.", go: port, el: grid(1) },
       { t: "🚀 أنت جاهز", d: "ننصحك بالبدء بالاختبار التشخيصي، فهو يبني لك خطة تناسب مستواك. وتعيد هذه الجولة متى شئت من «حسابي».", go: port, ok: "🎯 ابدأ مع مدربي", no: "أستكشف بنفسي" }
     ], done => {
