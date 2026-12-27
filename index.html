@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612271209"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612271251"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -532,6 +532,8 @@ body.vw-m .act .sp{display:none}
 .tb{box-shadow:0 10px 30px rgba(0,0,0,.3),inset 0 -2px 0 rgba(226,176,69,.75)}
 #bNext:hover{background:var(--hero2)}
 .btn.ai-b{background:linear-gradient(160deg,var(--teal2),var(--teal));border-color:var(--teal);color:#fff}
+.btn.ai-b.lock{background:var(--card);border:1px dashed #b98a2c;color:var(--mut)}
+.ai-paid{display:inline-block;margin-inline-start:6px;padding:1px 9px;border-radius:99px;background:linear-gradient(180deg,#F8D88A,#D9A23A);color:#1a1408;font-size:.74em;font-weight:800;white-space:nowrap}
 .fb{border-radius:16px}
 .aibox{border-color:var(--teal);border-radius:16px}
 .aibox h4{color:var(--teal)}
@@ -734,12 +736,16 @@ a.g-sect{text-decoration:none}
 .ad-stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 .ad-stats span{background:#15130f;border:1px solid #3a3122;border-radius:10px;padding:6px 10px;font-size:.85rem;color:#d9c9a5}
 .ad-list{display:flex;flex-direction:column;gap:6px}
-.ad-m{display:grid;grid-template-columns:minmax(0,1.6fr) 130px 120px auto;gap:8px;align-items:center;background:#15130f;border:1px solid #3a3122;border-radius:12px;padding:8px 10px}
+.ad-m{display:grid;grid-template-columns:minmax(0,1.6fr) 118px 106px auto auto;gap:8px;align-items:center;background:#15130f;border:1px solid #3a3122;border-radius:12px;padding:8px 10px}
 .ad-m.off{opacity:.6}
 .ad-m b{display:block;direction:ltr;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f6efdf;font-size:.92rem}
 .ad-m small{color:#a99a7a;font-size:.78rem}
 .ad-m .ad-sel{padding:7px 8px;font-size:.85rem}
 .ad-owner{color:#F2B23C;font-weight:800}
+.ad-m .ad-sm.on{color:#7ee2a8;border-color:#2f6b4a}
+.ad-m+.ai-pan{margin-top:-2px;border-color:rgba(226,176,69,.6)}
+.ai-pan textarea{resize:vertical;line-height:1.8}
+.ai-g{white-space:pre-wrap;line-height:1.95;background:#15130f;border:1px solid #3a3122;border-radius:12px;padding:12px 14px;margin:0 0 14px;color:#eadfc6}
 @media (max-width:640px){.ad-m{grid-template-columns:1fr 1fr}.ad-m>div:first-child{grid-column:1/-1}}
 .p-x{position:absolute;inset-inline-end:10px;top:9px;z-index:2;width:34px;height:34px;border-radius:50%;border:1px solid rgba(226,176,69,.5);background:rgba(0,0,0,.35);color:var(--pg2);font-size:1.2rem;line-height:1;cursor:pointer}
 .g-card{position:relative;background:linear-gradient(180deg,rgba(32,27,18,.94),rgba(16,14,11,.96));border:1px solid rgba(226,176,69,.55);border-radius:22px;padding:0 22px 20px;box-shadow:0 20px 50px rgba(0,0,0,.55),inset 0 1px 0 rgba(246,213,138,.15);text-align:start}
@@ -1097,13 +1103,18 @@ let PROFILE = null; try { const id = localStorage.getItem(ACC_CUR); PROFILE = PR
 const PZ_FB = window.PZ_FB || null, PZ_AUTH = "pz_auth";
 let PZ = null;
 // portals: "all" | "teach" (licence exams: general + specialties) | "stu" (student tracks). The owner always has everything.
-const pzProfile = () => PZ ? { id: PZ.uid, name: PZ.name || PZ.email.split("@")[0], email: PZ.email, portal: PZ.owner ? "all" : (PZ.portal || "all"), owner: !!PZ.owner } : null;
+const pzProfile = () => PZ ? { id: PZ.uid, name: PZ.name || PZ.email.split("@")[0], email: PZ.email, portal: PZ.owner ? "all" : (PZ.portal || "all"), owner: !!PZ.owner, ai: !!PZ.owner || PZ.ai === true, aiAt: PZ.aiAt || 0, aiNote: PZ.aiNote || "" } : null;
 if (PZ_FB) {
   try { PZ = JSON.parse(localStorage.getItem(PZ_AUTH) || "null") } catch (e) {}
   PROFILE = pzProfile();
 }
 // may this account open a portal / a track? (the server rules enforce the same split on the questions themselves)
 function pzCan(p) { if (!PZ_FB || !PROFILE) return true; const a = PROFILE.portal || "all"; return a === "all" || a === p }
+// «اشرح لي بالتفصيل» is a paid service: closed until the owner opens it for the member (members/{uid}.ai, which only the owner can write).
+// The offline copy and the private preview have no accounts to check, so it stays open there
+const AI_REQ = "🤖 طلب تفعيل خدمة «اشرح لي بالتفصيل»";
+const AI_GUIDE = "تم تفعيل خدمة «اشرح لي بالتفصيل» في حسابك.\n\nطريقة الاستخدام:\n١) افتح أي سؤال في وضع التدريب واضغط زر «🤖 اشرح لي بالتفصيل».\n٢) يفتح موقع Claude في نافذة جديدة والسؤال مكتوب فيه، فسجّل دخولك هناك واضغط إرسال ليظهر الشرح.\n٣) إذا أردت أن يظهر الشرح داخل المنصة نفسها، فأضف مفتاح Gemini أو Claude من ⚙ الإعدادات داخل صفحة الأسئلة.\n\nللمساعدة راسلنا من «تواصل مع المنصة».";
+function pzAiOk() { return !PZ_FB || !!(PROFILE && PROFILE.ai) }
 function pzTrackOk(id) { return pzCan(/^stu/.test(id) ? "stu" : "teach") }
 function chCode() { const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 6; i++) s += A[Math.floor(Math.random() * A.length)]; return s }
 // a certificate's number: 10 random characters, written PN-XXXXX-XXXXX
@@ -1212,7 +1223,7 @@ const PZC = (() => {
   function useMember(m) {
     if (!m) throw fail("NOT_MEMBER");                        // signed in, but the owner has not added this account to the platform
     if (m.off) throw fail("SUSPENDED");
-    PZ.name = m.name || ""; PZ.portal = m.portal || "all"; PZ.owner = m.role === "owner"; PZ.tmp = m.tmp === true; saveAuth();
+    PZ.name = m.name || ""; PZ.portal = m.portal || "all"; PZ.owner = m.role === "owner"; PZ.tmp = m.tmp === true; PZ.ai = m.ai === true; PZ.aiAt = m.aiAt || 0; PZ.aiNote = m.aiNote || ""; saveAuth();
     PROFILE = pzProfile();
   }
   return {
@@ -2054,7 +2065,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   }
   // owner: reviews waiting for approval (a dot on the bell, a line in it, and the ⭐ الآراء tab of the panel)
   let rvOwnAt = 0;
-  const RQ = { pend: 0 };
+  const RQ = { pend: 0 }, AIQ = { pend: 0 };
   async function rvOwnerCheck() {
     if (!PZ_FB || !PROFILE || !PROFILE.owner || Date.now() - rvOwnAt < 110000) return; rvOwnAt = Date.now();
     try {      // new join requests: the bell's dot, a soft chime and a message (once for each new request)
@@ -2063,6 +2074,45 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
         if (qs[0].t > seen) { try { localStorage.setItem("pz_rq_seen", String(qs[0].t)) } catch (x) {} if (window.pzDing) window.pzDing(); if (window.toast) window.toast("🆕 طلب اشتراك جديد من " + (qs[0].name || qs[0].email)) } }
     } catch (x) {}
     try { const rs = await PZC.owner.reviews(); RVS.pend = rs.filter(r => !r.ok).length; if (RVS.pend) g("pDot").hidden = false } catch (x) {}
+    try {      // requests for «اشرح لي بالتفصيل»: they arrive as messages; counted until the owner opens the messages tab
+      const as = (await PZC.owner.messages()).filter(aiIsReq), at = k => { try { return +(localStorage.getItem(k) || 0) } catch (x) { return 0 } };
+      AIQ.pend = as.filter(m => m.t > at("pz_ai_opened")).length;
+      if (AIQ.pend) { g("pDot").hidden = false;
+        if (as[0].t > at("pz_ai_rung")) { try { localStorage.setItem("pz_ai_rung", String(as[0].t)) } catch (x) {} if (window.pzDing) window.pzDing(); if (window.toast) window.toast("🤖 طلب تفعيل الشرح بالتفصيل من " + (as[0].name || as[0].email)) } }
+    } catch (x) {}
+  }
+  const aiIsReq = m => String(m.text || "").startsWith(AI_REQ);
+  // the owner opens, changes or closes the service for one member, with the guidance the member will read.
+  // after = the element the panel is shown under; done() runs when something was saved
+  function aiPanel(after, m, done) {
+    const old = card.querySelector(".ai-pan"), same = old && old.dataset.for === m.id; if (old) old.remove(); if (same) return;
+    const el = document.createElement("div"); el.className = "ad-mail ai-pan"; el.dataset.for = m.id;
+    el.innerHTML = '<div class="ad-mh"><b>🤖 خدمة «اشرح لي بالتفصيل»</b><small dir="ltr">' + esc(m.email || "") + '</small><small>' + (m.ai ? "✔ مفعّلة" : "🔒 غير مفعّلة") + '</small></div>' +
+      '<label class="ad-lbl" style="margin-top:8px">التوجيه الذي يظهر للمشترك في المنصة بعد التفعيل (تستطيع تعديله)</label><textarea class="ad-in" rows="9" maxlength="1200"></textarea>' +
+      '<div class="ad-row" style="margin:8px 0 0"><button class="ad-sm gold" style="flex:0" data-on>' + (m.ai ? "💾 حفظ التوجيه" : "🔓 تفعيل الخدمة") + '</button>' + '<button class="ad-sm red" style="flex:0" data-off' + (m.ai ? "" : " hidden") + '>⛔ إيقاف الخدمة</button>' +
+      '<a class="ad-sm" style="flex:0;text-decoration:none" data-mail>✉️ إرسال التوجيه بالبريد</a><button class="ad-sm" style="flex:0" data-cp>📋 نسخ التوجيه</button></div><div class="ad-msg" data-m></div>';
+    after.after(el);
+    const $q = s => el.querySelector(s), ta = $q("textarea"), msg = $q("[data-m]"); ta.value = m.aiNote || AI_GUIDE;
+    const text = () => "أهلًا" + (m.name ? " " + m.name : "") + "،\n\n" + ta.value.trim() + "\n\nhttps://pantheredu.com\nMMR GROUP";
+    const save = async o => {
+      el.querySelectorAll("button").forEach(b => b.disabled = true); msg.className = "ad-msg"; msg.textContent = "جاري الحفظ…";
+      try { await PZC.owner.set(m.id, o); Object.assign(m, o); adData = null; done(m); $q(".ad-mh small:last-child").textContent = m.ai ? "✔ مفعّلة" : "🔒 غير مفعّلة"; msg.className = "ad-msg ok";
+        msg.textContent = o.ai ? "تم ✔ الخدمة مفعّلة، وسيظهر التوجيه للمشترك عند فتح المنصة. يمكنك أيضًا إرساله له بالبريد." : "تم إيقاف الخدمة لهذا المشترك ✔"; $q("[data-on]").textContent = m.ai ? "💾 حفظ التوجيه" : "🔓 تفعيل الخدمة"; $q("[data-off]").hidden = !m.ai }
+      catch (e) { msg.className = "ad-msg no"; msg.textContent = PZC.msgOf(e) }
+      el.querySelectorAll("button").forEach(b => b.disabled = false);
+    };
+    $q("[data-on]").onclick = () => save({ ai: true, aiAt: Date.now(), aiNote: ta.value.trim() || AI_GUIDE });
+    $q("[data-off]").onclick = () => { if (confirm("إيقاف خدمة الشرح بالتفصيل عن " + m.email + "؟")) save({ ai: false }) };
+    $q("[data-mail]").onclick = e => { e.currentTarget.href = "mailto:" + encodeURIComponent(m.email || "").replace("%40", "@") + "?subject=" + encodeURIComponent("خدمة «اشرح لي بالتفصيل» في منصة Panther") + "&body=" + encodeURIComponent(text().replace(/\n/g, "\r\n")) };
+    $q("[data-cp]").onclick = () => { navigator.clipboard && navigator.clipboard.writeText(text()).then(() => { msg.className = "ad-msg ok"; msg.textContent = "نُسخ التوجيه ✔" }) };
+    el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  // the member: the owner has opened the service. Shown once by itself, then from the bell
+  const aiNew = () => { if (!PZ_FB || !PROFILE || PROFILE.owner || !PROFILE.ai) return false; try { return localStorage.getItem("pz_ai_seen_" + PROFILE.id) !== String(PROFILE.aiAt) } catch (x) { return false } };
+  function aiNoteView() {
+    try { localStorage.setItem("pz_ai_seen_" + PROFILE.id, String(PROFILE.aiAt)); localStorage.removeItem("pz_ai_req_" + PROFILE.id) } catch (x) {}
+    card.innerHTML = '<h2>🤖 تم تفعيل «اشرح لي بالتفصيل»</h2><div class="ai-g">' + esc(PROFILE.aiNote || AI_GUIDE) + '</div><button class="g-btn" id="aiGot">حسنًا</button>';
+    g("aiGot").onclick = closeM; openM();
   }
   if (PZ_FB) setInterval(() => { if (!document.hidden) rvOwnerCheck() }, 120000);
   const adRqTab = () => { const b = card.querySelector('[data-tab="rq"]'); if (b) b.textContent = "🆕 الطلبات" + (RQ.pend ? " (" + RQ.pend + ")" : "") };
@@ -2219,12 +2269,14 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     if (window.pzWeeklySeen) window.pzWeeklySeen();
     const ch = window.pzChal ? window.pzChal.bellHtml() : "";
     if (window.pzChal) window.pzChal.bellSeen();
-    card.innerHTML = '<h2>🔔 الإشعارات</h2>' + (PROFILE && PROFILE.owner && RQ.pend ? '<button class="rv-bell" id="rqBell">🆕 طلبات اشتراك بانتظارك: ' + RQ.pend + ' · افتح الطلبات ‹</button>' : "") + (PROFILE && PROFILE.owner && RVS.pend ? '<button class="rv-bell" id="rvBell">⭐ ' + RVS.pend + (RVS.pend === 1 ? " رأي جديد" : " آراء جديدة") + ' بانتظار موافقتك · افتح لوحة الإدارة ‹</button>' : "") + ch + wr + (p.news
+    card.innerHTML = '<h2>🔔 الإشعارات</h2>' + (PROFILE && PROFILE.owner && RQ.pend ? '<button class="rv-bell" id="rqBell">🆕 طلبات اشتراك بانتظارك: ' + RQ.pend + ' · افتح الطلبات ‹</button>' : "") + (PROFILE && PROFILE.owner && RVS.pend ? '<button class="rv-bell" id="rvBell">⭐ ' + RVS.pend + (RVS.pend === 1 ? " رأي جديد" : " آراء جديدة") + ' بانتظار موافقتك · افتح لوحة الإدارة ‹</button>' : "") + (PROFILE && PROFILE.owner && AIQ.pend ? '<button class="rv-bell" id="aiqBell">🤖 طلبات تفعيل الشرح بالتفصيل: ' + AIQ.pend + ' · افتح الرسائل ‹</button>' : "") + (PZ_FB && PROFILE && !PROFILE.owner && PROFILE.ai ? '<button class="rv-bell" id="aiBell">🤖 خدمة «اشرح لي بالتفصيل» مفعّلة · طريقة الاستخدام ‹</button>' : "") + ch + wr + (p.news
       ? '<div class="g-news">' + esc(p.news) + (p.newsAt ? '<small>' + new Date(p.newsAt).toLocaleDateString("ar-SA-u-ca-gregory", { day: "numeric", month: "long", year: "numeric" }) + '</small>' : "") + '</div>'
       : (window.pzChal && window.pzChal.count() ? "" : '<p class="g-note" style="text-align:center;font-size:.95rem;margin:4px 0 6px">لا توجد إشعارات جديدة. تُضاف الأسئلة والأقسام الجديدة باستمرار، فتابعنا.</p>'));
     card.querySelectorAll("[data-chgo]").forEach(b => b.onclick = () => window.pzChal.view(b.dataset.chgo));
     if (g("rvBell")) g("rvBell").onclick = () => adminView("rv");
     if (g("rqBell")) g("rqBell").onclick = () => adminView("rq");
+    if (g("aiqBell")) g("aiqBell").onclick = () => adminView("msgs");
+    if (g("aiBell")) g("aiBell").onclick = aiNoteView;
     card.querySelectorAll("[data-chmute]").forEach(b => b.onclick = () => { try { localStorage.setItem("pz_mute", window.pzMuted() ? "0" : "1") } catch (x) {} if (!window.pzMuted()) window.pzDing(true); bellView() });
     openM(); try { localStorage.setItem("pz_news_seen", String(p.newsAt || 0)) } catch (x) {} g("pDot").hidden = true;
   }
@@ -2415,13 +2467,16 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   // members' messages sent from «تواصل مع المنصة»
   async function adMsgs() {
     const B = g("adBody"); B.innerHTML = '<div class="ad-msg">جاري تحميل الرسائل…</div>';
-    let ms; try { ms = await PZC.owner.messages() } catch (e) { B.innerHTML = '<div class="ad-msg no">' + esc(PZC.msgOf(e)) + '</div>'; return }
+    let ms, mem = []; try { ms = await PZC.owner.messages(); if (ms.some(aiIsReq)) mem = adData = adData || await PZC.owner.members() } catch (e) { B.innerHTML = '<div class="ad-msg no">' + esc(PZC.msgOf(e)) + '</div>'; return }
+    AIQ.pend = 0; try { const a = ms.find(aiIsReq); if (a) localStorage.setItem("pz_ai_opened", String(a.t)) } catch (x) {}
+    const who = m => aiIsReq(m) && mem.find(x => x.id === m.uid), aiTx = u => u.ai ? "🤖 الخدمة مفعّلة ✔" : "🔓 تفعيل الشرح بالتفصيل";
     const when = t => new Date(t || 0).toLocaleDateString("ar-SA-u-ca-gregory", { day: "numeric", month: "short", year: "numeric" }) + " · " + new Date(t || 0).toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" });
     const draw = () => {
       B.innerHTML = '<div class="ad-stats"><span>عدد الرسائل: ' + ms.length + '</span></div>' + (ms.length ? '<div class="ad-list">' + ms.map(m =>
         '<div class="ad-mail" data-id="' + esc(m.id) + '"><div class="ad-mh"><b>' + esc(m.name || "عضو") + '</b><small dir="ltr">' + esc(m.email || "") + '</small><small>' + when(m.t) + '</small></div>' +
-        '<p>' + esc(m.text || "") + '</p><div class="ad-row" style="margin:0"><a class="ad-sm gold" style="flex:0;text-decoration:none" href="mailto:' + encodeURIComponent(m.email || "") + '?subject=' + encodeURIComponent("رد من منصة Panther") + '">✉️ الرد بالبريد</a><button class="ad-sm red" style="flex:0" data-del>🗑 حذف</button></div></div>').join("") + '</div>'
+        '<p>' + esc(m.text || "") + '</p><div class="ad-row" style="margin:0"><a class="ad-sm gold" style="flex:0;text-decoration:none" href="mailto:' + encodeURIComponent(m.email || "") + '?subject=' + encodeURIComponent("رد من منصة Panther") + '">✉️ الرد بالبريد</a>' + (who(m) ? '<button class="ad-sm" style="flex:0" data-ai>' + aiTx(who(m)) + '</button>' : "") + '<button class="ad-sm red" style="flex:0" data-del>🗑 حذف</button></div></div>').join("") + '</div>'
         : '<p class="g-note" style="text-align:center;font-size:.95rem">لا توجد رسائل بعد. تصلك هنا رسائل الأعضاء من زر «تواصل مع المنصة».</p>');
+      B.querySelectorAll("[data-ai]").forEach(b => { const el = b.closest("[data-id]"), u = who(ms.find(x => x.id === el.dataset.id)); b.onclick = () => aiPanel(el, u, () => { b.textContent = aiTx(u) }) });
       B.querySelectorAll("[data-id]").forEach(el => el.querySelector("[data-del]").onclick = async () => {
         if (!confirm("حذف هذه الرسالة؟")) return;
         try { await PZC.owner.delMsg(el.dataset.id); ms = ms.filter(x => x.id !== el.dataset.id); draw() } catch (e) { alert(PZC.msgOf(e)) }
@@ -2555,18 +2610,20 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     const recount = () => PZC.owner.syncCount(all).then(pubCount).catch(() => {});   // keeps the home-page subscriber count exact
     recount();
     const c = k => all.filter(m => m.role !== "owner" && (k === "off" ? m.off : !m.off && (m.portal || "all") === k)).length;
-    B.innerHTML = '<div class="ad-stats"><span>المجموع: ' + all.length + '</span><span>🎓 معلمون: ' + c("teach") + '</span><span>🎒 طلاب: ' + c("stu") + '</span><span>🌐 الكل: ' + c("all") + '</span><span>⛔ موقوف: ' + c("off") + '</span></div>' +
+    B.innerHTML = '<div class="ad-stats"><span>المجموع: ' + all.length + '</span><span>🎓 معلمون: ' + c("teach") + '</span><span>🎒 طلاب: ' + c("stu") + '</span><span>🌐 الكل: ' + c("all") + '</span><span>⛔ موقوف: ' + c("off") + '</span><span>🤖 الشرح بالتفصيل: <b id="mAi"></b></span></div>' +
       '<div class="ad-row"><input class="ad-in" id="mQ" placeholder="ابحث بالبريد أو الاسم…"><button class="ad-sm" id="mCsv" style="flex:0">⬇ قائمة الأعضاء CSV</button><button class="ad-sm" id="mRe" style="flex:0">↻ تحديث</button></div>' +
       '<div class="ad-msg" id="mMsg"></div><div class="ad-list" id="mList"></div>' +
       '<p class="g-note">لتغيير كلمة مرور عضو، أو لحذف حسابه نهائيًا من Firebase حتى يمكن إعادة استخدام بريده، استخدم أداة الكمبيوتر Panther-Admin.</p>';
     const when = t => t ? new Date(t).toLocaleDateString("ar-SA-u-ca-gregory", { day: "numeric", month: "short" }) + " " + new Date(t).toLocaleTimeString("ar-SA", { hour: "2-digit", minute: "2-digit" }) : "لم يبدأ بعد";
+    const aiTx = m => m.ai ? "🤖 الشرح ✔" : "🤖 الشرح 🔒", aiN = () => { g("mAi").textContent = all.filter(m => m.role !== "owner" && m.ai).length }; aiN();
     const draw = () => {
       const q = g("mQ").value.trim().toLowerCase();
       g("mList").innerHTML = all.filter(m => !q || (m.email || "").includes(q) || (m.name || "").toLowerCase().includes(q)).map(m => m.role === "owner" ?
-        '<div class="ad-m"><div><b>' + esc(m.email) + '</b><small>' + esc(m.name || "") + ' · <span class="ad-owner">مدير المنصة · تحكم كامل</span></small></div><span></span><span></span><span></span></div>' :
+        '<div class="ad-m"><div><b>' + esc(m.email) + '</b><small>' + esc(m.name || "") + ' · <span class="ad-owner">مدير المنصة · تحكم كامل</span></small></div><span></span><span></span><span></span><span></span></div>' :
         '<div class="ad-m' + (m.off ? " off" : "") + '" data-u="' + esc(m.id) + '"><div><b>' + esc(m.email) + '</b><small>' + esc(m.name || "بدون اسم") + ' · آخر نشاط: ' + when(seen[m.id]) + '</small></div>' +
         adPortalSel(m.portal || "all", 'data-k="portal" title="البوابة المسموح بها"') +
         '<select class="ad-sel" data-k="off" title="حالة الحساب"><option value="0"' + (m.off ? "" : " selected") + '>✔ مفعّل</option><option value="1"' + (m.off ? " selected" : "") + '>⛔ موقوف</option></select>' +
+        '<button class="ad-sm' + (m.ai ? " on" : "") + '" data-ai title="خدمة «اشرح لي بالتفصيل»">' + aiTx(m) + '</button>' +
         '<button class="ad-sm red" data-del>🗑 حذف</button></div>').join("") || '<div class="ad-msg">لا يوجد أعضاء مطابقون</div>';
       g("mList").querySelectorAll("[data-u]").forEach(row => {
         const uid = row.dataset.u, m = all.find(x => x.id === uid), msg = g("mMsg");
@@ -2576,6 +2633,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
           catch (e) { msg.className = "ad-msg no"; msg.textContent = PZC.msgOf(e); s.value = k === "off" ? (m.off ? "1" : "0") : (m.portal || "all") }
           s.disabled = false;
         });
+        const ab = row.querySelector("[data-ai]"); ab.onclick = () => aiPanel(row, m, () => { ab.textContent = aiTx(m); ab.classList.toggle("on", !!m.ai); aiN() });
         row.querySelector("[data-del]").onclick = async () => {
           if (!confirm("حذف العضو " + m.email + "؟\nسيُمنع من الدخول فورًا، ويُحذف تقدّمه. لا يمكن التراجع.")) return;
           try { await PZC.owner.remove(uid); all.splice(all.indexOf(m), 1); adData = all; msg.className = "ad-msg ok"; msg.textContent = "حُذف " + m.email + " ✔"; recount(); draw() }
@@ -2671,6 +2729,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
         if (entered === PROFILE.id) hide();
         const nx = takeNext(); if (nx) act(nx);
         else if (PZ.tmp && !gate.hidden) { let done = null; try { done = sessionStorage.getItem("pz_tmp"); sessionStorage.setItem("pz_tmp", "1") } catch (x) {} if (!done) passView(true) }   // still on the first password: offered once per visit
+        else if (aiNew()) { if (gate.hidden || tourDue()) g("pDot").hidden = false; else aiNoteView() }
       } catch (e) {
         if (/^(NOT_MEMBER|SUSPENDED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|TOKEN_EXPIRED|NO_AUTH)$/.test(e.code)) {   // removed or stopped by the management
           await PZC.logout(); try { sessionStorage.setItem("pz_msg", PZC.msgOf(e)); sessionStorage.removeItem(ACC_IN) } catch (x) {} location.reload(); return;
@@ -3275,7 +3334,7 @@ function render() {
     '<button class="btn" id="bNext">' + (pos >= c.list.length - 1 ? (c.sim && !c.done ? "تسليم الاختبار" : "إنهاء") : "التالي ‹") + "</button>" +
     '<span class="sp"></span>' +
     (q.k && (!c.sim || c.done) ? '<button class="btn story-b" id="bStory">📖 أحكيلك</button>' : "") +
-    ((!c.sim || c.done) ? '<button class="btn ai-b" id="bAI">🤖 ' + (showTruth ? "اشرح لي بالتفصيل" : "لم أفهم السؤال؟ اشرح لي") + "</button>" : "") +
+    ((!c.sim || c.done) ? (pzAiOk() ? '<button class="btn ai-b" id="bAI">🤖 ' + (showTruth ? "اشرح لي بالتفصيل" : "لم أفهم السؤال؟ اشرح لي") + "</button>" : '<button class="btn ai-b lock" id="bAI">🔒 اشرح لي بالتفصيل <span class="ai-paid">خدمة مدفوعة</span></button>') : "") +
     '<button class="btn' + (flagged ? " on" : "") + '" id="bFlag" aria-pressed="' + flagged + '">⚑ ' + (flagged ? "معلّم للمراجعة" : "مراجعة لاحقًا") + "</button>" +
     '<button class="btn fav' + (FAV.has(k) ? " on" : "") + '" id="bFav" aria-pressed="' + FAV.has(k) + '">' + (FAV.has(k) ? "★ في المفضلة" : "☆ حفظ للمفضلة") + "</button>" +
     "</div>";
@@ -4924,7 +4983,7 @@ function coTour() {
   const c = CO(), op = () => document.querySelector("#mn .opts"); if (c.tour || view !== "q" || !op() || !$("mod").hidden || !window.pzTour) return;
   window.pzTour([
     { t: "✎ حل السؤال", d: "اختر إجابتك، فتظهر لك النتيجة والشرح فورًا.", el: op },
-    { t: "🧰 أدوات السؤال", d: "«مراجعة لاحقًا» تعلّم السؤال لتعود إليه، و«المفضلة» تحفظه. و«اشرح لي» يعطيك شرحًا أوسع، وفي بعض الأسئلة تجد قصة تثبّت المعلومة.", el: () => document.querySelector("#mn .act") },
+    { t: "🧰 أدوات السؤال", d: "«مراجعة لاحقًا» تعلّم السؤال لتعود إليه، و«المفضلة» تحفظه. و«اشرح لي بالتفصيل» خدمة مدفوعة تُفعَّل بطلب منك. وفي بعض الأسئلة تجد قصة تثبّت المعلومة.", el: () => document.querySelector("#mn .act") },
     { t: "🗂️ لوحة الأسئلة", d: "افتحها لتختار القسم أو المعيار، وتنتقل إلى أي سؤال، وتعرض أخطاءك وحدها.", el: () => $("bSide") },
     { t: "⏱️ اختبر نفسك", d: "اختبار محاكٍ بزمن، تظهر نتيجته وتحليله عند التسليم.", el: () => $("mSim") },
     { t: "↩️ العودة إلى بوابتك", d: "سهم الرجوع هنا، وزر الرجوع في جوالك، يعيدانك إلى البوابة. إجاباتك تُحفظ تلقائيًا. بالتوفيق!", el: () => $("bBack"), ok: "ابدأ الحل", no: "إغلاق" }
@@ -5311,7 +5370,31 @@ function aiPrompt(q, full) {
     "١) ما المطلوب في السؤال، وما المفهوم التربوي الذي يقيسه.\n٢) لماذا الإجابة المعتمدة صحيحة.\n٣) لماذا كل خيار من الخيارات الأخرى غير صحيح (سطر لكل خيار).\n٤) مثال تطبيقي من الفصل الدراسي، ونصيحة تساعدني على تذكر المفهوم.\nإن رأيت أن الإجابة المعتمدة خاطئة فوضّح ذلك مع السبب. اكتب بالعربية الفصحى المبسطة." +
     body + "\nالإجابة المعتمدة: " + L[q.a] + ") " + q.o[q.a] + (q.f ? "\nالشرح المختصر الموجود: " + q.f : "");
 }
+// the locked button: what the service is, and a request that reaches the management as a message
+function aiAsk() {
+  const key = "pz_ai_req_" + PROFILE.id; let at = 0; try { at = +(localStorage.getItem(key) || 0) } catch (e) {}
+  modal('<h3>🤖 اشرح لي بالتفصيل <span class="ai-paid">خدمة مدفوعة</span></h3><p>شرح موسّع للسؤال بالذكاء الاصطناعي: لماذا الإجابة صحيحة، ولماذا لا تصح الخيارات الأخرى، مع مثال يثبّت الفكرة. الشرح المختصر الذي يظهر بعد الإجابة يبقى متاحًا لك دون رسوم.</p>' +
+    (at ? '<p><b>✅ أرسلت طلبك يوم ' + new Date(at).toLocaleDateString("ar-SA-u-ca-gregory", { day: "numeric", month: "long" }) + '.</b> ستتواصل معك إدارة المنصة على بريدك.</p>'
+      : '<p>الخدمة غير مفعّلة في حسابك. أرسل طلبك، وستتواصل معك إدارة المنصة على بريدك <bdi dir="ltr">' + esc(PROFILE.email || "") + '</bdi> لتوضيح التكلفة وطريقة التفعيل.</p>') +
+    '<div class="fld"><label for="aiNt">ملاحظة للإدارة (اختياري)</label><textarea id="aiNt" rows="3" maxlength="500" placeholder="اكتب استفسارك إن وُجد"></textarea></div><p class="note" id="aiEr" role="alert"></p>' +
+    '<div class="mact"><button class="btn pri" id="aiGo">📨 ' + (at ? "إرسال الطلب مرة أخرى" : "طلب تفعيل الخدمة") + '</button><button class="btn" id="aiNo">إغلاق</button></div>', b => {
+    b.querySelector("#aiNo").onclick = closeModal;
+    b.querySelector("#aiGo").onclick = async e => {
+      const go = e.currentTarget, nt = b.querySelector("#aiNt").value.trim(); go.disabled = true; b.querySelector("#aiEr").textContent = "";
+      try { await PZC.send(AI_REQ + (nt ? "\n" + nt : "")); try { localStorage.setItem(key, String(Date.now())) } catch (x) {}
+        b.innerHTML = '<h3>✅ وصل طلبك</h3><p>ستتواصل معك إدارة المنصة على بريدك <bdi dir="ltr">' + esc(PROFILE.email || "") + '</bdi> لتوضيح التكلفة وطريقة التفعيل.</p><div class="mact"><button class="btn pri" id="aiNo">حسنًا</button></div>'; b.querySelector("#aiNo").onclick = closeModal }
+      catch (x) { go.disabled = false; b.querySelector("#aiEr").textContent = PZC.msgOf(x) }
+    };
+  });
+}
+async function aiLocked(k, full) {
+  const btn = $("bAI"); btn.disabled = true;
+  try { await PZC.refresh() } catch (e) {}      // opened by the owner a moment ago? no need to reload the page
+  if (pzAiOk()) { render(); toast("🤖 خدمة الشرح بالتفصيل مفعّلة في حسابك"); return }
+  if ($("bAI")) $("bAI").disabled = false; aiAsk();
+}
 async function explainAI(k, full) {
+  if (!pzAiOk()) return aiLocked(k, full);
   const q = Q[k], box = $("aiBox"), out = $("aiOut"), act = $("aiAct"), btn = $("bAI");
   const prompt = aiPrompt(q, full);
   box.hidden = false; box.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -5452,14 +5535,14 @@ $("bSet").onclick = () => {
   modal('<h3>الإعدادات</h3>' +
     '<div class="fld"><label for="sName">اسمك في المنصة</label><input id="sName" maxlength="40" value="' + esc(S.name || uname || "") + '" placeholder="اكتب اسمك"></div>' +
     '<div class="fld"><label>المظهر</label><div class="seg" id="sTheme">' + Object.entries(THEMES).map(([k, l]) => '<button data-k="' + k + '" class="' + (S.theme === k ? "on" : "") + '">' + l + "</button>").join("") + "</div></div>" +
-    (aiOK ? "" : '<div class="fld"><label>الشرح بالذكاء الاصطناعي داخل التطبيق (اختياري)</label>' +
+    (!pzAiOk() ? '<div class="fld"><label>اشرح لي بالتفصيل <span class="ai-paid">خدمة مدفوعة</span></label><div><button class="btn" id="sAsk">🔒 طلب تفعيل الخدمة</button></div></div>' : aiOK ? "" : '<div class="fld"><label>الشرح بالذكاء الاصطناعي داخل التطبيق (اختياري)</label>' +
       '<div class="seg" id="sProv"><button data-p="claude" class="' + (aiProvider() === "claude" ? "on" : "") + '">Claude</button><button data-p="gemini" class="' + (aiProvider() === "gemini" ? "on" : "") + '">Gemini</button></div>' +
       '<div id="pvClaude"' + (aiProvider() === "claude" ? "" : " hidden") + '><input id="sKey" type="password" autocomplete="off" spellcheck="false" placeholder="مفتاح Claude API ويبدأ بـ sk-ant-" value="' + esc(aiKey()) + '"><span class="note">احصل عليه من console.anthropic.com ← API Keys. مدفوع: كل شرح بضعة سنتات تقريبًا من رصيد حسابك.</span></div>' +
       '<div id="pvGemini"' + (aiProvider() === "gemini" ? "" : " hidden") + '><input id="sGKey" type="password" autocomplete="off" spellcheck="false" placeholder="مفتاح Gemini API" value="' + esc(geminiKey()) + '"><span class="note">احصل عليه من aistudio.google.com ← Get API key. يوجد مستوى مجاني بحد يومي من الطلبات، وقد تستخدم Google طلبات المستوى المجاني لتحسين منتجاتها.</span></div>' +
       '<span class="note">المفتاح يُحفظ على هذا الجهاز فقط ولا يُرسل إلا إلى الشركة صاحبة النموذج. اتركه فارغًا لفتح الشرح في موقع Claude بدلًا من ذلك.</span></div>') +
     '<div class="fld"><label>خط الأسئلة والإجابات</label><div class="fonts" id="sFont">' + FONTS.map(x => '<button data-f="' + x.id + '" class="' + (fontId === x.id ? "on" : "") + '" style="font-family:\'' + x.css + '\',sans-serif"><b>' + x.sample + '</b><small>' + x.name + '</small></button>').join("") + '</div></div>' +
     '<div class="fld"><label>طريقة العرض</label><div class="seg" id="sView">' + Object.entries(VIEWS).map(([k, l]) => '<button data-v="' + k + '" class="' + (viewMode === k ? "on" : "") + '">' + l + '</button>').join("") + '</div><span class="note">«تلقائي» يختار حسب حجم الشاشة.</span></div>' +
-    '<div class="fld"><label>سرعة الشرح بالذكاء الاصطناعي</label><div class="seg" id="sSpeed"><button data-s="fast" class="' + (aiFast() ? "on" : "") + '">سريع (ثوانٍ قليلة)</button><button data-s="accurate" class="' + (aiFast() ? "" : "on") + '">دقيق (أبطأ وأعمق)</button></div></div>' +
+    (!pzAiOk() ? "" : '<div class="fld"><label>سرعة الشرح بالذكاء الاصطناعي</label><div class="seg" id="sSpeed"><button data-s="fast" class="' + (aiFast() ? "on" : "") + '">سريع (ثوانٍ قليلة)</button><button data-s="accurate" class="' + (aiFast() ? "" : "on") + '">دقيق (أبطأ وأعمق)</button></div></div>') +
     '<p class="note" style="margin-top:12px">يُحفظ تقدمك تلقائيًا على هذا الجهاز' + (db && uid ? "، وفي حسابك على Claude لتكمل من أي جهاز." : ".") + "</p>" +
     (window.APP_VER ? '<p class="note">الإصدار: ' + esc(window.APP_VER.replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d)$/, "$1-$2-$3 $4:$5")) + " · يتحدث تلقائيًا عند فتح التطبيق وأنت متصل بالإنترنت.</p>" : "") +
     '<p class="note">اختصارات لوحة المفاتيح: الأرقام 1–5 للإجابة مباشرة، أو الأسهم ↑↓ ثم Enter، و← و→ للتنقل بين الأسئلة.</p>' +
@@ -5476,6 +5559,7 @@ $("bSet").onclick = () => {
         b.querySelectorAll("#sProv button").forEach(y => y.classList.toggle("on", y === x));
         b.querySelector("#pvClaude").hidden = x.dataset.p !== "claude"; b.querySelector("#pvGemini").hidden = x.dataset.p !== "gemini";
       });
+      if (b.querySelector("#sAsk")) b.querySelector("#sAsk").onclick = aiAsk;
       b.querySelector("#sGate").onclick = () => { closeModal(); showGate() };
       b.querySelector("#sReset").onclick = () => b.querySelector("#sConf").hidden = false;
       b.querySelector("#sNo").onclick = () => b.querySelector("#sConf").hidden = true;
