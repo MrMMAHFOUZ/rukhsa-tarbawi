@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612271307"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612271330"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -242,10 +242,10 @@ body.focus .main,body.focus .mcol{max-width:820px;margin-inline:auto;width:100%}
 .sec-t{font-family:var(--f-display);font-size:1.05rem;margin:18px 0 8px;color:var(--navy)}
 .bars{display:grid;gap:8px}
 .bar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:.86rem}
-.bar .tr{height:10px;background:var(--soft);border:1px solid var(--bd);border-radius:6px;overflow:hidden}
-.bar .tr i{display:block;height:100%;border-radius:6px}
+.bar .trk{height:10px;background:var(--soft);border:1px solid var(--bd);border-radius:6px;overflow:hidden}
+.bar .trk i{display:block;height:100%;border-radius:6px}
 .bar .v{font-variant-numeric:tabular-nums;color:var(--mut);font-size:.8rem;text-align:left}
-@media (max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 80px}.bar .tr{grid-column:1/-1;grid-row:2}}
+@media (max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 80px}.bar .trk{grid-column:1/-1;grid-row:2}}
 .tips{margin:0;padding-inline-start:20px;line-height:2}
 .tbl{width:100%;border-collapse:collapse;font-size:.86rem}
 .tbl th,.tbl td{text-align:right;padding:7px 8px;border-bottom:1px solid var(--bd);font-variant-numeric:tabular-nums}
@@ -686,6 +686,10 @@ body.gated{overflow:hidden}
 .st-w{flex:none;background:linear-gradient(180deg,#F8D88A,#D9A23A);color:#1a1408;font-weight:800;border-radius:999px;padding:5px 12px;font-size:.95rem}
 .st-act{display:flex;gap:8px;flex-wrap:wrap}
 .st-subs{display:grid;gap:7px}.st-subs button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:48px;padding:8px 14px;border:1px solid rgba(226,176,69,.3);border-radius:12px;background:rgba(255,255,255,.03);color:#f3ead6;font:inherit;text-align:start;cursor:pointer}.st-subs button:hover,.st-subs button:focus-visible{border-color:#E2B045;background:rgba(226,176,69,.1)}.st-subs span{display:grid}.st-subs b{font-size:.98rem}.st-subs small{color:#cbbb98;font-size:.8rem;text-align:right}.st-subs i{font-style:normal;color:#F8D88A;font-size:.85rem;white-space:nowrap}
+/* the GAT section: English, left-to-right (see EN) */
+html.en{direction:ltr}html.en .gate{direction:rtl}html.en .gate [data-en]{direction:ltr}
+html.en .op,html.en .rw,html.en .fc,html.en .fonts button,html.en .tbl th,html.en .tbl td,html.en .qtab tbody th,html.en .st-h b,html.en .st-subs small{text-align:left}html.en .bar .v{text-align:right}
+html.en .pback svg{transform:scaleX(-1)}html.en .srch svg{right:auto;left:10px}html.en .srch input{padding-left:38px;padding-right:12px}.chk[hidden]{display:none}
 .st-b{flex:1;min-width:120px;border:1px solid rgba(226,176,69,.55);background:#15120c;color:#f3ead6;border-radius:12px;padding:9px 12px;font:inherit;font-weight:700;cursor:pointer}
 .st-b:hover{border-color:#F8D88A}.st-b.pri{background:linear-gradient(180deg,#F8D88A,#D9A23A);color:#1a1408;border-color:transparent}
 .st-soon{margin:0;color:#cbbb98;font-size:.88rem}
@@ -2318,9 +2322,9 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     { ic: "🧩", ar: "التراكيب والقواعد", d: "الأزمنة وبناء الجملة وأقسام الكلام والمفردات" },
     { ic: "✍️", ar: "التحليل الكتابي", d: "تحديد الأخطاء وترتيب الجمل وأدوات الربط" }];
   const GAT_UI = [
-    { ic: "💬", ar: "القسم اللفظي", d: "استيعاب المقروء والتناظر والخطأ السياقي وإكمال الجمل" },
-    { ic: "📐", ar: "القسم الكمي", d: "الحساب والهندسة وتحليل البيانات والجبر" }];
-  const GAT_AR = { "S.GAT.1": "التناظر اللفظي", "S.GAT.2": "إكمال الجمل", "S.GAT.3": "استيعاب المقروء", "S.GAT.8": "الخطأ السياقي", "S.GAT.4": "الحساب", "S.GAT.5": "الجبر", "S.GAT.6": "الهندسة", "S.GAT.7": "تحليل البيانات" };
+    { ic: "💬", ar: "", d: "Reading, analogies, contextual errors, and sentence completion" },
+    { ic: "📐", ar: "", d: "Arithmetic, geometry, statistics, and algebra" }];
+  const GAT_D = { "S.GAT.1": "Find the pair with the same relationship", "S.GAT.2": "Choose the word that completes the meaning", "S.GAT.3": "Read a passage and answer its questions", "S.GAT.8": "Find the word that does not fit the sentence", "S.GAT.4": "Percentages, ratios, fractions, and word problems", "S.GAT.5": "Equations, inequalities, and functions", "S.GAT.6": "Angles, areas, and volumes", "S.GAT.7": "Averages, probability, and reading data" };
   function stepView(id) {
     id = id || "stuen"; const gat = id === "stugat";
     if (!pzTrackOk(id)) return lockedView("stu");
@@ -2329,14 +2333,14 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       const stds = d[2].map(stdName), ks = []; Q.forEach((q, k) => { if (q.q && q.tr === id && stds.includes(q.s)) ks.push(k) });
       const r = { n: ks.length, done: 0, ok: 0 }; ks.forEach(k => { const a = S.p.A[k]; if (a !== null && a !== undefined) { r.done++; if (a === Q[k].a) r.ok++ } });
       const u = (gat ? GAT_UI : STEP_UI)[i] || { ic: "📘", ar: "", d: "" }, en = d[0].split(" – ")[0];
-      return '<div class="st-part' + (r.n ? "" : " dim") + '"><div class="st-h"><span class="ic">' + u.ic + '</span><span><b dir="ltr">' + esc(en) + '</b><small>' + esc(u.ar) + ' · ' + esc(u.d) + '</small></span>' + (d[1] ? '<span class="st-w">' + d[1] + '%</span>' : "") + '</div>' +
+      return '<div class="st-part' + (r.n ? "" : " dim") + '"><div class="st-h"><span class="ic">' + u.ic + '</span><span><b dir="ltr">' + esc(en) + '</b><small>' + (u.ar ? esc(u.ar) + ' · ' : "") + esc(u.d) + '</small></span>' + (d[1] ? '<span class="st-w">' + d[1] + '%</span>' : "") + '</div>' +
         (r.n ? '<span class="pp-bar"><i style="width:' + pct(r.done, r.n) + '%"></i></span><span class="pp-meta"><span>أنجزت ' + r.done + ' من ' + r.n + '</span><span>الدقة ' + pct(r.ok, r.done) + '٪</span></span>' +
-          (gat ? '<div class="st-subs">' + d[2].map(s => { const nm = stdName(s), k = Q.filter(q => q.q && q.s === nm).length; return k ? '<button data-sa="std:' + esc(nm) + '"><span><b>' + GAT_AR[s[0]] + '</b><small dir="ltr">' + esc(s[1]) + '</small></span><i>' + k + (k <= 10 ? ' أسئلة' : ' سؤالًا') + ' · ' + s[2] + '%</i></button>' : "" }).join("") + '</div>' : "") +
+          (gat ? '<div class="st-subs">' + d[2].map(s => { const nm = stdName(s), k = Q.filter(q => q.q && q.s === nm).length; return k ? '<button data-sa="std:' + esc(nm) + '"><span><b>' + esc(s[1]) + '</b><small>' + GAT_D[s[0]] + '</small></span><i>' + k + (k <= 10 ? ' أسئلة' : ' سؤالًا') + ' · ' + s[2] + '%</i></button>' : "" }).join("") + '</div>' : "") +
           '<div class="st-act"><button class="st-b pri" data-sa="part:' + i + '">✎ تدريب' + (gat ? " على القسم كله" : "") + '</button><button class="st-b" data-sa="psim:' + i + '">⏱ اختبار محاكٍ</button></div>'
         : '<p class="st-soon">🔜 قريبًا: يحتاج هذا الجزء إلى مقاطع صوتية، وستُضاف أسئلته قريبًا بإذن الله.</p>') + '</div>';
     }).join("");
-    g("pPortal").innerHTML = '<section class="pp"><button class="pp-back" data-sa="back">→ بوابة الطلاب</button>' +
-      '<div class="st-top">' + (gat ? '<h1>🧠 اختبار <span dir="ltr">GAT</span></h1><p>اختبار القدرات العامة باللغة الإنجليزية، من قسمين: لفظي وكمي. الاختبار الكامل 120 سؤالًا في ساعتين و5 دقائق. النسب هنا لأوزان التخصصات العلمية، وللتخصصات النظرية نسخة بأوزان مختلفة. الأسئلة تدريبية من إعداد المنصة، والشرح بالعربية.</p>' : '<h1>🔤 اللغة الإنجليزية <span dir="ltr">(STEP)</span></h1><p>اختبار STEP من أربعة أجزاء. اختر الجزء الذي تريد التدرب عليه، أو جرّب اختبارًا محاكيًا كاملًا موزّعًا حسب أوزان الأجزاء.</p>') +
+    g("pPortal").innerHTML = '<section class="pp"' + (gat ? ' data-en lang="en"' : "") + '><button class="pp-back" data-sa="back">→ بوابة الطلاب</button>' +
+      '<div class="st-top">' + (gat ? '<h1>🧠 GAT Practice</h1><p>The General Aptitude Test in English has two parts: verbal and quantitative. The full test has 120 questions in 2 hours and 5 minutes. The percentages here are for the science track; the humanities track has different weights. These are practice questions written by the platform.</p>' : '<h1>🔤 اللغة الإنجليزية <span dir="ltr">(STEP)</span></h1><p>اختبار STEP من أربعة أجزاء. اختر الجزء الذي تريد التدرب عليه، أو جرّب اختبارًا محاكيًا كاملًا موزّعًا حسب أوزان الأجزاء.</p>') +
       '<div class="pp-chips"><span>الأسئلة <b>' + all.n + '</b></span><span>أنجزت <b>' + all.done + '</b></span><span>الدقة <b>' + pct(all.ok, all.done) + '٪</b></span></div></div>' +
       '<div class="st-grid">' + parts + '</div>' +
       '<h2 class="px-title">اختبارات وأدوات</h2><div class="pp-grid sm">' +
@@ -2360,7 +2364,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   let TR = null;
   window.pzTour = (steps, end) => {
     if (TR) return;
-    const box = document.createElement("div"); box.className = "tr"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "trT"); box.setAttribute("aria-describedby", "trD"); box.dir = "rtl";
+    const box = document.createElement("div"); box.className = "tr"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-labelledby", "trT"); box.setAttribute("aria-describedby", "trD"); box.dir = typeof EN !== "undefined" && EN.on ? "ltr" : "rtl";
     box.innerHTML = '<div class="tr-hole"></div><div class="tr-card"><div class="tr-bar"><i></i></div><small class="tr-n"></small><h3 id="trT"></h3><p id="trD"></p><div class="tr-b"><button class="tr-next" data-t="1"></button><button data-t="-1">السابق</button><button class="tr-skip" data-t="x"></button></div></div>';
     document.documentElement.appendChild(box);               // outside <body>, so the page's own zoom does not move it
     const $b = s => box.querySelector(s), hole = $b(".tr-hole"), cardB = $b(".tr-card"), back = document.activeElement; let i = 0, el = null;
@@ -2949,6 +2953,169 @@ const trTag = q => q.tr && q.tr !== "edu" ? (isStu(q.tr) ? "الطلاب · " : 
 let TRACK = "edu"; try { TRACK = sessionStorage.getItem("rm_track") || "edu" } catch (e) {}
 if (TRACK !== "edu" && !SPECS[TRACK]) TRACK = "edu";
 if (typeof pzTrackOk === "function" && !pzTrackOk(TRACK)) TRACK = Object.keys(SPECS).find(id => SPECS[id].stu && pzTrackOk(id)) || "edu";   // a portal this account may not open
+/* ---------- the GAT section is entirely in English ----------
+   The app is written in Arabic. While the GAT section is open (its portal page, or TRACK "stugat" in the app), this layer
+   shows every Arabic text of the screen in English, turns the page left-to-right, and puts the Arabic back on leaving.
+   A new Arabic text that can appear in GAT needs a line in EN_D: "#" = a number ($1, $2 … or # in order), "{}" = any text (translated too). */
+const EN_D = {
+  // header, side panel, quick links
+  "الرئيسية": "Home", "الإشعارات": "Notifications", "حسابي": "My account", "قائمة المنصة": "Platform menu",
+  "رجوع إلى البوابة": "Back to the portal", "القائمة": "Menu", "نوع الاختبار": "Mode", "وضع التدريب": "Practice", "اختبر نفسك": "Test yourself",
+  "مدربي الشخصي": "My personal coach", "مدربي": "My coach", "تحليل الأداء": "Performance", "إظهار أو إخفاء لوحة الأسئلة": "Show or hide the question panel", "لوحة الأسئلة": "Question panel",
+  "وضع التركيز": "Focus mode", "إنهاء التركيز": "Exit focus mode", "البلاغات (": "Reports (", "الإعدادات": "Settings", "حجم العرض": "Zoom", "تصغير العرض (Ctrl + −)": "Zoom out (Ctrl + −)", "تصغير": "Zoom out",
+  "إعادة الحجم الطبيعي": "Reset zoom", "تكبير العرض (Ctrl + +)": "Zoom in (Ctrl + +)", "تكبير": "Zoom in", "طريقة العرض: تلقائي / جوال / سطح مكتب": "Layout: automatic / mobile / desktop",
+  "تلقائي": "Automatic", "عرض جوال": "Mobile view", "سطح مكتب": "Desktop", "المظهر": "Appearance", "حسب الجهاز": "Device setting", "نهاري": "Light", "ليلي": "Dark",
+  "الواجهة الرئيسية / تسجيل الخروج": "Main page / Sign out", "متدرب": "Learner", "ضيف": "Guest", "روابط سريعة": "Quick links",
+  "معًا نحو مستقبل مميز": "Together toward a bright future", "تجربة واقعية للاختبار الفعلي": "Practice under real test conditions", "لتحديد نقاط القوة والضعف": "Find your strengths and weaknesses",
+  "مراجعة ذكية": "Smart review", "راجع أخطاءك والأسئلة المعلّمة": "Review your mistakes and marked questions", "أنت على الطريق الصحيح": "You are on the right track", "كل سؤال يقرّبك من هدفك.. استمر!": "Every question brings you closer to your goal. Keep going!",
+  "إحصائيات الاختبار": "Test statistics", "إحصائيات التدريب": "Practice statistics", "إخفاء": "Hide", "ابحث في نص الأسئلة أو اكتب رقمًا": "Search the questions or type a number", "القسم": "Section", "اختر تصنيف الأسئلة": "Choose a question category",
+  "كل محاور {} (#)": "All {} topics (#)", "▸ كل الجزء (#)": "▸ The whole part (#)",
+  "🔀 ترتيب عشوائي للأسئلة والإجابات": "🔀 Shuffle questions and answers", "🔀 خلط جديد للأسئلة والإجابات": "🔀 Shuffle again", "↩ الرجوع للترتيب الأصلي": "↩ Back to the original order", "📖 عرض القسم كاملًا محلولًا": "📖 Show the section with answers",
+  "⬇ تحميل أسئلة القسم PDF": "⬇ Download the section as PDF", "↺ مسح إجابات هذا القسم فقط": "↺ Clear my answers in this section only", "أول سؤال غير محلول": "First unanswered question", "التالي للمراجعة ⚑": "Next marked question ⚑",
+  "إجمالي الأسئلة": "Total questions", "تمت الإجابة": "Answered", "للمراجعة ⚑": "Marked ⚑", "لم تُجب": "Unanswered", "صحيحة ✓": "Correct ✓", "خاطئة ×": "Wrong ×", "نسبة الإنجاز": "Progress",
+  "الكل": "All", "تمت": "Done", "لم تتم": "Not done", "للمراجعة": "Marked", "مفضلة": "Favorites", "صحيحة": "Correct", "خاطئة": "Wrong",
+  "↺ إعادة محاولة الأخطاء (#)": "↺ Retry my mistakes (#)", "صححت # من # · تبقى هنا للتدريب مرة أخرى": "Corrected # of # · they stay here for more practice", "تم مسح إجابات # سؤالًا. حلها من جديد، وستبقى في قائمة الأخطاء.": "The answers to # questions were cleared. Solve them again; they stay in your mistakes list.",
+  "لا توجد أسئلة مطابقة.": "No matching questions.", "السؤال # ليس ضمن هذه المحاولة": "Question # is not part of this attempt", "أجبت عن كل الأسئلة 👏": "You have answered all the questions 👏", "لا توجد أسئلة معلّمة للمراجعة": "There are no marked questions",
+  "إجابة صحيحة": "Correct answer", "إجابة خاطئة": "Wrong answer", "لم تتم الإجابة": "Not answered", "السؤال الحالي": "Current question", "معلّم للمراجعة ⚑": "Marked for review ⚑", "في المفضلة": "In favorites",
+  "طريقة العرض: {}": "Layout: {}", "المظهر: {}": "Appearance: {}", "وضع التركيز: السؤال والتنقل والمؤقت فقط": "Focus mode: only the question, navigation, and timer", "تم إظهار كل العناصر": "Everything is shown again",
+  // question screen
+  "السؤال #": "Question #", "من # · {} · رقم # في البنك": "of $1 · {} · No. $2 in the bank", "من # · رقم # في البنك": "of # · No. # in the bank", "تمت الإجابة: # / #": "Answered: # / #", "الدرجة: #": "Score: #", "مؤقت السؤال": "Question timer",
+  "{} – س#": "{} – Q#", "الطلاب · {}": "Students · {}", "الطلاب: {}": "Students: {}", "⚑ للمراجعة لاحقًا": "⚑ Review later", "★ مفضلة": "★ Favorite", "اقرأ القطعة ثم أجب": "Read the passage, then answer",
+  "اختر إجابتك، وتُحفظ تلقائيًا. تظهر النتيجة بعد تسليم الاختبار:": "Choose your answer; it is saved automatically. The result appears after you submit the test:", "اختر الإجابة الصحيحة، وستظهر النتيجة فورًا:": "Choose the correct answer. The result appears at once:",
+  "الإجابة الصحيحة": "Correct answer", "إجابتك": "Your answer", "شرح الإجابة": "Explanation", "✓ إجابة صحيحة": "✓ Correct", "× إجابة خاطئة": "× Incorrect", "الإجابة الصحيحة: {}": "Correct answer: {}",
+  "🤖 شرح وافٍ للسؤال": "🤖 Full explanation", "🤖 شرح السؤال (دون ذكر الإجابة)": "🤖 Help with the question (without the answer)", "✓ تم حفظ إجابتك (أ). يمكنك تغييرها قبل تسليم الاختبار.": "✓ Your answer (A) is saved. You can change it before you submit the test.",
+  "✓ تم حفظ إجابتك (ب). يمكنك تغييرها قبل تسليم الاختبار.": "✓ Your answer (B) is saved. You can change it before you submit the test.", "✓ تم حفظ إجابتك (ج). يمكنك تغييرها قبل تسليم الاختبار.": "✓ Your answer (C) is saved. You can change it before you submit the test.", "✓ تم حفظ إجابتك (د). يمكنك تغييرها قبل تسليم الاختبار.": "✓ Your answer (D) is saved. You can change it before you submit the test.",
+  "› السابق": "‹ Previous", "التالي ‹": "Next ›", "إنهاء": "Finish", "تسليم الاختبار": "Submit the test", "🤖 اشرح لي بالتفصيل": "🤖 Explain in detail", "🤖 لم أفهم السؤال؟ اشرح لي": "🤖 Need help? Explain the question", "🔒 اشرح لي بالتفصيل": "🔒 Explain in detail", "اشرح لي بالتفصيل": "Explain in detail", "خدمة مدفوعة": "Paid service",
+  "⚑ مراجعة لاحقًا": "⚑ Review later", "⚑ معلّم للمراجعة": "⚑ Marked", "☆ حفظ للمفضلة": "☆ Favorite", "★ في المفضلة": "★ Favorite", "↺ إعادة المحاولة": "↺ Try again", "👁 شرح الإجابة": "👁 Show the explanation",
+  "✓ أتقنته – أزله من قائمة الأخطاء": "✓ Mastered – remove it from my mistakes", "أُزيل السؤال من قائمة الأخطاء": "The question was removed from your mistakes", "⚐ الإبلاغ عن سؤال": "⚐ Report a question", "💾 حفظ واستكمال لاحقًا": "💾 Save and continue later",
+  "تسليم الاختبار الآن": "Submit the test now", "عرض نتيجة الاختبار": "Show the test result", "إنهاء الاختبار وعرض النتيجة": "Finish and show the result", "تم الحفظ. المؤقت يتوقف عند إغلاق الصفحة ويُستأنف عند عودتك.": "Saved. The timer stops when you close the page and continues when you return.",
+  "تم الحفظ. ستجد تقدمك كما هو عند عودتك.": "Saved. Your progress will be here when you return.", "✓ # ث": "✓ # s", "⏱ أكثر من دقيقة": "⏱ Over a minute", "⏱ انتهت الدقيقة": "⏱ The minute is over", "اختر إجابة أولًا": "Choose an answer first",
+  "الإبلاغ عن السؤال #": "Report question #", "سبب البلاغ": "Reason", "الإجابة المعتمدة قد تكون خاطئة": "The given answer may be wrong", "السؤال غامض أو يحتمل أكثر من إجابة": "The question is unclear or has more than one answer", "مشكلة في الصياغة أو الإملاء": "A wording or spelling problem", "سبب آخر": "Another reason",
+  "تفاصيل (اختياري)": "Details (optional)", "مثال: أرى أن الإجابة الصحيحة هي (ب) لأن…": "Example: I think that the correct answer is (B) because…", "يصل البلاغ إلى مسؤول المنصة مع رقم السؤال.": "Your report reaches the platform management with the question number.", "سيُحفظ البلاغ على جهازك.": "The report will be saved on your device.",
+  "إرسال البلاغ": "Send the report", "إلغاء": "Cancel", "تم إرسال البلاغ. شكرًا لك": "Your report was sent. Thank you", "تم حفظ البلاغ على جهازك": "The report was saved on your device",
+  // shuffle, solved section, PDF, clearing a section
+  "تم خلط ترتيب الأسئلة والإجابات في هذا القسم": "The questions and answers of this section are shuffled", "رجعت الأسئلة والإجابات لترتيبها الأصلي": "The questions and answers are back in their original order",
+  "📖 {} – محلول (# سؤالًا)": "📖 {} – with answers (# questions)", "⬇ تحميل PDF": "⬇ Download PDF", "العودة للأسئلة": "Back to the questions", "صفحة مراجعة فقط: تعرض كل أسئلة القسم بإجاباتها الصحيحة، ولا تغيّر إجاباتك المحفوظة.": "For review only: this page shows every question of the section with its correct answer. Your saved answers do not change.",
+  "# / # · رقم # في البنك": "# / # · No. # in the bank", "تحميل أسئلة القسم PDF": "Download the section as PDF", "«{}» – # سؤالًا": "“{}” – # questions", "محتوى الملف": "File content", "الأسئلة فقط (بدون حل)": "Questions only (no answers)", "محلولة (الإجابة الصحيحة مميزة)": "With answers (the correct answer is marked)", "محلولة مع الشرح": "With answers and explanations",
+  "إضافة مفتاح الإجابات في آخر الملف": "Add an answer key at the end of the file", "ستفتح نافذة الطباعة؛ اختر منها «حفظ بصيغة PDF» (Save as PDF).": "The print window will open; choose “Save as PDF” there.", "تحميل": "Download",
+  "Panther · {} · # سؤالًا · {}": "Panther · {} · # questions · {}", "{} – محلول": "{} – with answers", "محلولة": "With answers", "إضافة قصص «أحكيلك» (مع الحل فقط)": "Add the memory stories (with answers only)", "بدون حل": "No answers", "مفتاح الإجابات": "Answer key", "تعذّر فتح نافذة الطباعة في هذه الصفحة. افتح الموقع مباشرة وأعد المحاولة.": "The print window could not be opened on this page. Open the site directly and try again.",
+  "لا توجد إجابات محفوظة في هذا القسم": "There are no saved answers in this section", "مسح إجابات القسم": "Clear the section's answers", "سيتم مسح إجاباتك في قسم": "Your answers will be cleared only in", "«{}»": "“{}”", "فقط (# من # سؤالًا مُجابًا).": "(# of # questions answered).",
+  "فقط (# من # سؤالًا مُجابًا)، ومعها اختبار «اختبر نفسك» الذي بدأته من هذا القسم.": "(# of # questions answered), together with the “Test yourself” test that you started from this section.", "باقي الأقسام والمفضلة وأسئلة المراجعة لا تتأثر.": "The other sections, your favorites, and your marked questions are not affected.", "نعم، امسح هذا القسم": "Yes, clear this section", "تم مسح إجابات القسم «{}»": "The answers of “{}” were cleared",
+  // finishing and timed tests
+  "تسليم الاختبار؟": "Submit the test?", "إنهاء الاختبار؟": "Finish?", "تبقّى": "You have", "سؤال دون إجابة.": "unanswered question.", "سؤالًا دون إجابة.": "unanswered questions.", "لديك": "You have", "معلّمة للمراجعة ⚑.": "marked for review ⚑.", "أول الأسئلة غير المجابة: {}": "First unanswered questions: {}",
+  "إجاباتك محفوظة ولن تُفقد إذا عدت للمراجعة.": "Your answers are saved and will not be lost if you go back to review.", "مراجعة غير المجابة": "Review unanswered", "مراجعة المعلّمة": "Review marked", "عرض النتيجة": "Show the result",
+  "تم إيقاف الاختبار مؤقتًا. يمكنك استكماله من «اختبر نفسك».": "The test is paused. You can continue it from “Test yourself”.", "استكمال الاختبار. المؤقت يعمل الآن.": "The test continues. The timer is running.",
+  "اختبر نفسك – اختبار جديد": "Test yourself – new test", "يحاكي الاختبار الفعلي: تُختار الأسئلة عشوائيًا، وتُخفى الإجابات الصحيحة حتى التسليم، ثم يظهر تقرير بالنتيجة.": "It works like a real test: questions are chosen at random, the correct answers stay hidden until you submit, and then you get a report.",
+  "الأسئلة من": "Questions from", "🎯 اختبار {} كامل (# سؤالًا حسب أوزان الموضوعات)": "🎯 Full {} test (# questions, by topic weights)", "كل الأقسام (#)": "All sections (#)", "كل الأقسام": "All sections", "اختبار {} كامل": "Full {} test", "عدد الأسئلة": "Number of questions", "مدة الاختبار بالدقائق (# = بدون مؤقت)": "Time in minutes (# = no timer)",
+  "المؤقت يعمل فقط والصفحة مفتوحة، ويتوقف إذا أغلقتها أو انتقلت إلى وضع التدريب، ثم يُستأنف عند عودتك. عند انتهاء الوقت يُسلَّم الاختبار تلقائيًا.": "The timer runs only while the page is open. It stops if you close the page or go to practice, and continues when you return. When the time is over, the test is submitted automatically.",
+  "🏅 #٪ فأكثر في اختبار من # سؤالًا فأكثر = شهادة باسمك.": "🏅 #% or more in a test of # or more questions = a certificate in your name.", "سيحل هذا الاختبار محل نتيجة الاختبار السابق (تبقى محفوظة في سجل المحاولات).": "This test replaces the previous test on this screen (its result stays in your test history).", "ابدأ الاختبار": "Start the test",
+  "لا توجد أسئلة في هذا القسم بعد": "There are no questions in this section yet", "بدأ الاختبار: # سؤالًا في # دقيقة": "The test has started: # questions in # minutes", "بدأ الاختبار: # سؤالًا": "The test has started: # questions", "متبقٍ {}": "Left {}", "مضى {}": "Time {}", "انتهى الوقت، وتم تسليم الاختبار تلقائيًا": "Time is over. The test was submitted automatically",
+  "نتيجة «اختبر نفسك»": "“Test yourself” result", "اختبار جديد": "New test", "#٪ · {}": "#% · {}", "ممتاز، مستواك قريب من الجاهزية": "Excellent, you are almost ready", "جيد، راجع أخطاءك لرفع الدرجة": "Good. Review your mistakes to raise your score", "تحتاج مزيدًا من المراجعة": "You need more review",
+  "إجابات صحيحة": "Correct answers", "إجابات خاطئة": "Wrong answers", "دون إجابة": "Unanswered", "الوقت المستغرق": "Time used", "الأداء حسب المجال": "Performance by part", "تصنيف المجالات تقريبي ومبني على كلمات السؤال.": "Each question is counted in the part that it belongs to.",
+  "أسئلة أخطأت فيها (#)": "Questions you got wrong (#)", "أسئلة لم تُجب عنها (#)": "Questions you did not answer (#)", "مراجعة الأسئلة مع الإجابات": "Review the questions with answers", "العودة لوضع التدريب": "Back to practice", "لا توجد إجابات بعد.": "No answers yet.",
+  "مبارك! حصلت على شهادة اجتياز": "Congratulations! You earned a certificate", "شهادة باسمك، احفظها أو شاركها مع زملائك.": "It is in your name. Save it or share it with your friends.", "اعرض الشهادة": "Show the certificate", "🏅 تحصل على شهادة باسمك عند #٪ فأكثر في اختبار من # سؤالًا فأكثر.": "🏅 You get a certificate in your name when you score #% or more in a test of # or more questions.",
+  "🏅 مبارك! حصلت على شهادة إتقان. تجدها في «شهاداتي»": "🏅 Congratulations! You earned a mastery certificate. Find it in “My certificates” in your portal",
+  // performance page
+  "تحليل أدائي": "My performance", "يعتمد على إجاباتك في وضع التدريب، وسجل محاولات «اختبر نفسك» في الأسفل.": "Based on your answers in practice mode. Your “Test yourself” history is at the bottom.", "نسبة الصحيحة": "Accuracy", "صحيحة / خاطئة": "Correct / Wrong", "وقت المذاكرة": "Study time", "متوسط وقت السؤال": "Average time per question",
+  "الأداء حسب القسم": "Performance by part", "الأداء حسب مصدر الأسئلة": "Performance by topic", "أكثر المجالات التي تتكرر فيها أخطاؤك": "Where you make the most mistakes", "{}: # خطأ": "{}: # mistake", "{}: # أخطاء": "{}: # mistakes", "خطة مراجعة مقترحة": "Suggested review plan",
+  "ابدأ بالإجابة عن بعض الأسئلة في وضع التدريب لتظهر لك التوصيات.": "Answer some questions in practice mode to get suggestions.", "ركّز على «{}»: نسبتك #٪. راجع أخطاءك فيه أولًا ثم أعد حل أسئلته.": "Focus on “{}”: your accuracy is #%. Review your mistakes there first, then solve its questions again.",
+  "لديك # إجابة خاطئة. استخدم زر «راجع أخطائي» لإعادة حلها حتى تثبت.": "Wrong answers so far: #. Use “Review my mistakes” to solve them again until you master them.", "تبقّى # سؤالًا لم تحلّه في البنك.": "Questions you have not answered yet: #.", "لديك # سؤالًا معلّمًا للمراجعة ⚑.": "Questions marked for review: # ⚑.",
+  "متوسط وقتك {} للسؤال. في الاختبار الفعلي حاول ألا تتجاوز دقيقة ونصف.": "Your average time per question is {}. The full GAT test gives you about one minute for each question.", "أداؤك قوي في «{}» (#٪)، فخصص له وقتًا أقل.": "You are strong in “{}” (#%), so give it less time.",
+  "راجع أخطائي (#)": "Review my mistakes (#)", "الأسئلة المعلّمة ⚑": "Marked questions ⚑", "سجل محاولات «اختبر نفسك»": "“Test yourself” history", "لا توجد محاولات بعد. جرّب «اختبر نفسك» لتظهر هنا.": "No attempts yet. Try “Test yourself” and your results will appear here.", "التاريخ": "Date", "الدرجة": "Score", "النسبة": "Percent", "الوقت": "Time",
+  "القائمة تعرض أخطاءك فقط. اضغط «إعادة المحاولة» لحل السؤال من جديد.": "The list shows only your mistakes. Press “Try again” to solve a question again.", "القائمة تعرض أخطاءك. اضغط «إعادة المحاولة» لحلها من جديد.": "The list shows your mistakes. Press “Try again” to solve them again.", "لا توجد أخطاء أو أسئلة معلّمة بعد. استمر في التدريب!": "No mistakes or marked questions yet. Keep practicing!",
+  // coach
+  "🎯 مدربي الشخصي": "🎯 My personal coach", "جاهزيتك للاختبار": "Your readiness", "أضعف معيار الآن: «{}»": "Weakest topic now: “{}”", "استمر في الحل لتتضح الصورة": "Keep solving to get a clearer picture", "ابدأ بالتشخيص لنعرف مستواك": "Start with the diagnostic test to find your level",
+  "# يوم متتالية": "#-day streak", "# أيام متتالية": "#-day streak", "أفضل سلسلة: # · اليوم # / #": "Best streak: # · Today # / #", "موعد اختبارك؟": "When is your test?", "حدده بالأسفل ليُحسب لك عدد الأسئلة اليومي": "Set the date below to get your number of questions per day", "باقي # يومًا": "Days left: #",
+  "نقترح # سؤالًا يوميًا لتنهي ما تبقى (#)": "We suggest # questions a day to finish what is left (#)", "اختبارك اليوم 🤲": "Your test is today 🤲", "بالتوفيق والسداد": "We wish you success", "انتهى موعد الاختبار": "The test date has passed", "حدّث الموعد إن كان لديك اختبار جديد": "Update the date if you have a new test",
+  "🩺 ابدأ بالاختبار التشخيصي": "🩺 Start with the diagnostic test", "# سؤالًا تقريبًا من كل الأقسام، تظهر الإجابة بعد كل سؤال. بعده يعرف مدربك نقاط قوتك وضعفك.": "About # questions from all topics, with the answer after each one. Then your coach knows your strengths and weaknesses.", "أكمل التشخيص": "Continue", "ابدأ التشخيص": "Start",
+  "🎯 مهمة اليوم": "🎯 Today's task", "# سؤالًا": "# questions", "# سؤالًا، منها # مراجعة": "# questions, # of them review", "# سؤالًا، وتركيز على «{}»": "# questions, with a focus on “{}”", "# سؤالًا، منها # مراجعة، وتركيز على «{}»": "# questions, # of them review, with a focus on “{}”", "✓ أنجزتها · راجعها": "✓ Done · Review it", "أكمل (# / #)": "Continue (# / #)", "ابدأ المهمة": "Start the task",
+  "🔁 المراجعة الذكية": "🔁 Smart review", "# سؤالًا حان موعد مراجعتها. الخطأ يعود غدًا، والصحيح بعد # ثم # ثم # يومًا.": "Questions due for review: #. Wrong answers come back tomorrow, correct ones after #, then #, then # days.", "لا شيء مستحق الآن 👏 الأسئلة التي تخطئ فيها تعود لك هنا في موعدها.": "Nothing is due now 👏 The questions you get wrong come back here on time.", "راجع الآن": "Review now", "راجع الآن (#)": "Review now (#)",
+  "⚡ تحدي الأسبوع": "⚡ Weekly challenge", "نتيجتك: # / # في {}. تحدٍّ جديد يبدأ الأحد.": "Your result: # / # in {}. A new challenge starts on Sunday.", "# سؤالًا، نفس الأسئلة لكل الأعضاء هذا الأسبوع. تُحسب محاولتك الأولى فقط.": "# questions, the same for all members this week. Only your first attempt counts.", "✓ شاركت": "✓ Done", "أكمل التحدي": "Continue the challenge", "ابدأ التحدي": "Start the challenge", "🏆 الترتيب": "🏆 Ranking",
+  "جاهزيتك حسب القسم": "Your readiness by topic", "الجاهزية = دقتك في المعيار × تغطيتك له (حتى # سؤالًا). اضغط على المعيار لتتدرب عليه.": "Readiness = your accuracy in the topic × how much of it you have covered (up to # questions).", "لم يُقَس بعد": "Not measured yet", "جاهز": "Ready", "قريب من الجاهزية": "Almost ready", "يحتاج مراجعة": "Needs review", "نقطة ضعف": "Weak point",
+  "الدقة #٪ · حللت # من #": "Accuracy #% · answered # of #", "✎ تدرّب": "✎ Practice", "⏱ اختبار قصير (#)": "⏱ Short test (#)", "أوسمتي (# من #)": "My badges (# of #)",
+  "البداية": "First step", "أول إجابة في المنصة": "Your first answer on the platform", "مئة سؤال": "One hundred", "أجبت عن # سؤال": "You answered # questions", "خمسمئة سؤال": "Five hundred", "ألف سؤال": "One thousand", "# إجابة صحيحة": "# correct answers", "ثلاثة أيام": "Three days", "حققت هدفك # أيام متتالية": "You reached your goal # days in a row",
+  "أسبوع كامل": "A full week", "شهر من الالتزام": "A month of commitment", "حققت هدفك # يومًا متتالية": "You reached your goal # days in a row", "عرفتُ مستواي": "I know my level", "أنهيت الاختبار التشخيصي": "You finished the diagnostic test", "أول مهمة": "First task", "أنجزت أول مهمة يومية": "You finished your first daily task", "عشر مهام": "Ten tasks", "أنجزت # مهام يومية": "You finished # daily tasks",
+  "ذاكرة قوية": "Strong memory", "# مراجعة ذكية صحيحة": "# correct smart reviews", "أتقنت معيارًا": "Topic mastered", "جاهزيتك #٪ أو أكثر في معيار": "Readiness of #% or more in one topic", "خمسة معايير": "Five topics", "جاهزيتك #٪ أو أكثر في # معايير": "Readiness of #% or more in # topics", "جاهز تمامًا": "Fully ready", "جاهزيتك #٪ أو أكثر في كل المعايير": "Readiness of #% or more in all topics",
+  "اختبار متميز": "Excellent test", "#٪ أو أكثر في «اختبر نفسك» (# سؤالًا فأكثر)": "#% or more in “Test yourself” (# or more questions)", "أول تحدٍّ": "First challenge", "شاركت في تحدي الأسبوع": "You joined the weekly challenge", "مُتحدٍّ دائم": "Regular challenger", "شاركت في # تحديات أسبوعية": "You joined # weekly challenges",
+  "🏅 وسام جديد: {}": "🏅 New badge: {}", "🎯 أنجزت هدفك اليومي: # سؤالًا. أحسنت!": "🎯 You reached your daily goal: # questions. Well done!", "إعداداتي": "My settings", "هدفي اليومي": "My daily goal", "موعد اختباري": "My test date", "اسمي في لوحة الترتيب": "My name on the leaderboard", "اتركه فارغًا لعدم الظهور": "Leave it empty to stay hidden",
+  "لوحة الترتيب اختيارية: لا يظهر فيها إلا من كتب اسمًا هنا، ويظهر بالاسم الذي يختاره فقط.": "The leaderboard is optional: only members who write a name here appear on it, and only with the name they choose.", "ستظهر في لوحة الترتيب باسم «{}»": "You will appear on the leaderboard as “{}”", "لن تظهر في لوحة الترتيب": "You will not appear on the leaderboard",
+  "لا توجد أسئلة مستحقة للمراجعة الآن 👏": "No questions are due for review now 👏", "لا توجد أسئلة كافية بعد": "There are not enough questions yet", "مهمة اليوم": "Today's task", "الاختبار التشخيصي": "Diagnostic test", "المراجعة الذكية": "Smart review", "تحدي الأسبوع": "Weekly challenge", "اختبار قصير · {}": "Short test · {}",
+  "→ مدربي": "← My coach", "→ التحديات": "← Challenges", "السؤال # من #": "Question # of #", "صحيحة: #": "Correct: #", "صحيحة: # · الوقت {}": "Correct: # · Time {}", "صحيحة: # · الوقت {} من {}": "Correct: # · Time {} of {}", "🔁 مراجعة": "🔁 Review", "إنهاء الآن": "Finish now",
+  "صار مدربك يعرف مستواك في كل معيار، وستُبنى مهمتك اليومية على نقاط ضعفك.": "Your coach now knows your level in each topic. Your daily task will focus on your weak points.", "أحسنت! أنجزت مهمة اليوم. عُد غدًا لمهمة جديدة وحافظ على سلسلتك 🔥": "Well done! You finished today's task. Come back tomorrow for a new one and keep your streak 🔥",
+  "الأسئلة التي أجبتها صحيحة ستعود لك بعد مدة أطول، والخاطئة تعود غدًا.": "The questions you answered correctly come back after a longer time; the wrong ones come back tomorrow.", "نتيجتك محفوظة. تحدٍّ جديد يبدأ كل أحد.": "Your result is saved. A new challenge starts every Sunday.", "أُرسلت نتيجتك إلى لوحة ترتيب التحدي، وتصل زملاءك في الإشعارات. شاهد ترتيبك الآن!": "Your result was sent to the challenge leaderboard, and your friends get it in their notifications. See your rank now!",
+  "{} · النتيجة": "{} · Result", "#٪ · الوقت {}": "#% · Time {}", "حسب المعيار": "By topic", "أسئلة أخطأت فيها (ستعود لك في المراجعة الذكية) (#)": "Questions you got wrong (they come back in Smart review) (#)", "🏆 ترتيب التحدي": "🏆 Challenge ranking", "العودة إلى التحديات": "Back to the challenges", "العودة إلى مدربي": "Back to my coach", "🏆 لوحة الترتيب": "🏆 Leaderboard",
+  "⏱ انتهى وقت التحدي، وأُرسلت نتيجتك": "⏱ The challenge time is over, and your result was sent", "لوحة الترتيب متاحة في نسخة الموقع بعد تسجيل الدخول": "The leaderboard is available on the site after you sign in", "🏆 لوحة ترتيب تحدي الأسبوع": "🏆 Weekly challenge leaderboard", "جارٍ التحميل…": "Loading…", "تعذّر تحميل اللوحة الآن": "The leaderboard could not be loaded now",
+  "# مشاركًا هذا الأسبوع": "Members this week: #", "# مشاركًا هذا الأسبوع. اكتب اسمًا في «إعداداتي» لتظهر معهم.": "Members this week: #. Write a name in “My settings” to appear with them.", "لا توجد مشاركات معلنة بعد. كن الأول!": "No results yet. Be the first!", "لا توجد مشاركات معلنة بعد. كن الأول! (اكتب اسمًا في «إعداداتي» لتظهر)": "No results yet. Be the first! (Write a name in “My settings” to appear)", "الاسم": "Name", "إغلاق": "Close",
+  // settings
+  "اسمك في المنصة": "Your name on the platform", "اكتب اسمك": "Type your name", "🔒 طلب تفعيل الخدمة": "🔒 Request the service", "خط الأسئلة والإجابات": "Font for questions and answers", "خط واضح وعصري": "Clear and modern", "تجوال (الافتراضي)": "Tajawal (default)", "القاهرة": "Cairo", "المراعي": "Almarai", "آي بي إم بلكس": "IBM Plex", "نوتو كوفي": "Noto Kufi", "نوتو نسخ (تقليدي)": "Noto Naskh (traditional)", "أميري (كلاسيكي)": "Amiri (classic)", "الخط: {}": "Font: {}",
+  "طريقة العرض": "Layout", "«تلقائي» يختار حسب حجم الشاشة.": "“Automatic” follows your screen size.", "يُحفظ تقدمك تلقائيًا على هذا الجهاز.": "Your progress is saved automatically on this device.", "يُحفظ تقدمك تلقائيًا على هذا الجهاز، وفي حسابك على Claude لتكمل من أي جهاز.": "Your progress is saved automatically on this device and in your account, so you can continue on any device.",
+  "الإصدار: {} · يتحدث تلقائيًا عند فتح التطبيق وأنت متصل بالإنترنت.": "Version: {} · updates automatically when you open the app online.", "اختصارات لوحة المفاتيح: الأرقام #–# للإجابة مباشرة، أو الأسهم ↑↓ ثم Enter، و← و→ للتنقل بين الأسئلة.": "Keyboard shortcuts: # to # to answer, or ↑↓ then Enter; ← and → to move between questions.", "الحساب": "Account", "🏠 الواجهة الرئيسية / تسجيل الخروج": "🏠 Main page / Sign out",
+  "مسح البيانات": "Clear data", "مسح كل الإجابات والبدء من جديد": "Clear all answers and start again", "متأكد؟ ستُمسح إجابات التدريب و«اختبر نفسك» والسجل. المفضلة تبقى.": "Are you sure? Your answers in every section, “Test yourself”, and your history will be cleared. Your favorites stay.", "نعم، امسح": "Yes, clear", "حفظ": "Save", "تم مسح الإجابات": "The answers were cleared", "تم حفظ الإعدادات": "Settings saved", "تم استرجاع تقدمك من حسابك": "Your progress was restored from your account",
+  // the paid explanation
+  "تواصل مع المنصة لتفعيلها": "Contact the platform to activate it", "📨 تواصل مع المنصة": "📨 Contact the platform", "📨 إرسال طلب آخر": "📨 Send another request", "هكذا تظهر الرسالة للمشترك. لتفعيل الخدمة لأي حساب: لوحة الإدارة ← الأعضاء ← زر «🤖 الشرح».": "This is how members see the message. To activate the service for an account: Management panel → Members → the “🤖” button.",
+  "✅ أرسلت طلبك يوم {}، وستتواصل معك إدارة المنصة على بريدك.": "✅ You sent your request on {}. The platform management will contact you by e-mail.", "وصل طلبك": "Your request has arrived", "ستتواصل معك إدارة المنصة على بريدك": "The platform management will contact you by e-mail", "حسنًا": "OK", "🤖 خدمة الشرح بالتفصيل مفعّلة في حسابك": "🤖 The detailed explanation service is active on your account",
+  "الشرح بالذكاء الاصطناعي داخل التطبيق (اختياري)": "AI explanations inside the app (optional)", "مفتاح Claude API ويبدأ بـ sk-ant-": "Claude API key (starts with sk-ant-)", "مفتاح Gemini API": "Gemini API key", "احصل عليه من console.anthropic.com ← API Keys. مدفوع: كل شرح بضعة سنتات تقريبًا من رصيد حسابك.": "Get it from console.anthropic.com → API Keys. Paid: each explanation costs a few cents from your account balance.",
+  "احصل عليه من aistudio.google.com ← Get API key. يوجد مستوى مجاني بحد يومي من الطلبات، وقد تستخدم Google طلبات المستوى المجاني لتحسين منتجاتها.": "Get it from aistudio.google.com → Get API key. There is a free level with a daily limit, and Google may use free requests to improve its products.", "المفتاح يُحفظ على هذا الجهاز فقط ولا يُرسل إلا إلى الشركة صاحبة النموذج. اتركه فارغًا لفتح الشرح في موقع Claude بدلًا من ذلك.": "The key is saved on this device only and is sent only to the company that runs the model. Leave it empty to open the explanation on the Claude site instead.",
+  "سرعة الشرح بالذكاء الاصطناعي": "AI explanation speed", "سريع (ثوانٍ قليلة)": "Fast (a few seconds)", "دقيق (أبطأ وأعمق)": "Accurate (slower and deeper)",
+  "فتحتُ Claude في نافذة جديدة والسؤال مكتوب فيه، فاضغط إرسال. إن لم تُفتح النافذة فاستخدم الزر أدناه. نسخت السؤال أيضًا، فيمكنك لصقه (Ctrl+V) في أي مساعد ذكاء اصطناعي. ليظهر الشرح هنا داخل التطبيق: أضف مفتاح Claude API الخاص بك من ⚙ الإعدادات.": "Claude is open in a new window with the question ready, so press Send. If the window did not open, use the button below. The question was also copied, so you can paste it (Ctrl+V) into any AI assistant. To see explanations here inside the app, add your own Claude API key in ⚙ Settings.",
+  "فتح Claude": "Open Claude", "نسخ السؤال": "Copy the question", "إضافة مفتاح API": "Add an API key", "تم نسخ السؤال": "The question was copied", "تعذّر النسخ": "Copying failed", "إيقاف": "Stop", "الشرح بالذكاء الاصطناعي غير متاح هنا. اضغط الزر مرة أخرى لفتحه في Claude.": "AI explanations are not available here. Press the button again to open Claude.", "تم الإيقاف.": "Stopped.",
+  "تم الوصول إلى حد الاستخدام. حاول لاحقًا.": "The usage limit was reached. Try again later.", "تعذّر الحصول على الشرح. حاول مرة أخرى.": "The explanation could not be loaded. Try again.", "جارٍ التفكير… {} – سريع (# ث)": "Thinking… {} – fast (# s)", "جارٍ التفكير… {} – دقيق (# ث)": "Thinking… {} – accurate (# s)", "لم يصل رد من Gemini. حاول مرة أخرى.": "Gemini did not reply. Try again.",
+  "مفتاح Gemini غير صحيح أو لا يملك صلاحية. تحقق منه في ⚙ الإعدادات.": "The Gemini key is wrong or has no permission. Check it in ⚙ Settings.", "تجاوزت الحد المجاني المسموح به الآن. انتظر قليلًا ثم حاول مرة أخرى.": "You passed the free limit for now. Wait a little and try again.", "تعذّر الحصول على الشرح من Gemini ({}). حاول مرة أخرى.": "The explanation could not be loaded from Gemini ({}). Try again.", "تعذّر الاتصال بـ Gemini. تأكد من اتصالك بالإنترنت.": "Could not connect to Gemini. Check your internet connection.",
+  "لم يتمكن Claude من شرح هذا السؤال. جرّب سؤالًا آخر.": "Claude could not explain this question. Try another one.", "مفتاح API غير صحيح. تحقق منه في ⚙ الإعدادات.": "The API key is wrong. Check it in ⚙ Settings.", "المفتاح لا يملك صلاحية استخدام هذا النموذج.": "The key has no permission to use this model.", "تم الوصول إلى حد الاستخدام أو نفد رصيد الحساب. حاول لاحقًا أو اشحن رصيد حسابك في console.anthropic.com.": "The usage limit was reached or the balance is empty. Try later or add credit at console.anthropic.com.",
+  "تعذّر الاتصال. تأكد من اتصالك بالإنترنت.": "Could not connect. Check your internet connection.", "تعذّر الحصول على الشرح ({}). حاول مرة أخرى.": "The explanation could not be loaded ({}). Try again.", "تعذّر تحميل أداة الشرح. تأكد من اتصالك بالإنترنت.": "The explanation tool could not be loaded. Check your internet connection.",
+  // the short tour of the question screen
+  "✎ حل السؤال": "✎ Answer the question", "اختر إجابتك، فتظهر لك النتيجة والشرح فورًا.": "Choose your answer, and the result and explanation appear at once.", "🧰 أدوات السؤال": "🧰 Question tools", "«مراجعة لاحقًا» تعلّم السؤال لتعود إليه، و«المفضلة» تحفظه. و«اشرح لي بالتفصيل» خدمة مدفوعة تُفعَّل بطلب منك. وفي بعض الأسئلة تجد قصة تثبّت المعلومة.": "“Review later” marks a question so that you can come back to it, and “Favorites” saves it. “Explain in detail” is a paid service that is activated when you request it.",
+  "🗂️ لوحة الأسئلة": "🗂️ Question panel", "افتحها لتختار القسم أو المعيار، وتنتقل إلى أي سؤال، وتعرض أخطاءك وحدها.": "Open it to choose a part or a topic, go to any question, or show only your mistakes.", "⏱️ اختبر نفسك": "⏱️ Test yourself", "اختبار محاكٍ بزمن، تظهر نتيجته وتحليله عند التسليم.": "A timed practice test. You see your result and its analysis when you submit.",
+  "↩️ العودة إلى بوابتك": "↩️ Back to your portal", "سهم الرجوع هنا، وزر الرجوع في جوالك، يعيدانك إلى البوابة. إجاباتك تُحفظ تلقائيًا. بالتوفيق!": "The back arrow here and the back button of your phone take you to the portal. Your answers are saved automatically. Good luck!", "ابدأ الحل": "Start", "التالي": "Next", "السابق": "Previous", "تخطي الجولة": "Skip the tour", "# من #": "# of #",
+  // the GAT page of the students' portal
+  "→ بوابة الطلاب": "← Students' portal", "الأسئلة": "Questions", "أنجزت": "Done", "الدقة": "Accuracy", "أنجزت # من #": "Done # of #", "الدقة #٪": "Accuracy #%", "✎ تدريب على القسم كله": "✎ Practice the whole part", "⏱ اختبار محاكٍ": "⏱ Timed test", "# أسئلة · #%": "# questions · #%", "# سؤالًا · #%": "# questions · #%",
+  "اختبارات وأدوات": "Tests and tools", "اختبار {} محاكٍ كامل": "Full {} practice test", "بزمن · # سؤالًا في # دقيقة · حسب أوزان الموضوعات · نتيجة لكل قسم": "Timed · # questions in # minutes · by topic weights · a result for each part", "كل الأسئلة": "All questions", "تدرّب على كل الأجزاء معًا": "Practice all the parts together", "تشخيص وخطة يومية ومراجعة ذكية": "Diagnosis, a daily plan, and smart review", "نقاط القوة والضعف": "Strengths and weaknesses"
+};
+const EN = (() => {
+  const AR = /[\u0600-\u06ff]/, root = document.documentElement, was = new WeakMap(), ATT = ["title", "aria-label", "placeholder", "label"];
+  const num = s => s.replace(/\d+/g, "#"), exact = new Map(), pats = [], fill = (en, ns, txt) => { let i = 0, j = 0; return en.replace(/\$(\d)|#|\{\}/g, (m, d) => d ? ns[d - 1] : m === "#" ? ns[i++] : txt[j++]) };
+  for (const [a, e] of Object.entries(EN_D)) a.includes("{}") ? pats.push([new RegExp("^" + a.replace(/[.*+?^$()|[\]\\\/]/g, "\\$&").replace(/#/g, "(\\d+)").replace(/\{\}/g, "(.+?)") + "$"), a.match(/#|\{\}/g), e]) : exact.set(num(a), e);
+  pats.sort((a, b) => b[0].source.length - a[0].source.length);      // the most specific pattern first
+  // English for one text, or the text itself when there is none
+  function t(s) {
+    if (!AR.test(s)) return s;
+    s = s.replace(/Verbal – القسم اللفظي/g, "Verbal").replace(/Quantitative – القسم الكمي/g, "Quantitative").replace(/القدرات بالإنجليزية \(GAT\)/g, "GAT").replace(/\s+/g, " ").trim();
+    if (!AR.test(s)) return s;
+    const L4 = c => "ABCD"["أبجد".indexOf(c)]; let m;
+    if (/^[أبجد]$/.test(s)) return L4(s);
+    if (m = /^(✓ )?([أبجد])\) ([\s\S]+)$/.exec(s)) return (m[1] || "") + L4(m[2]) + ") " + m[3];
+    if (exact.has(num(s))) return fill(exact.get(num(s)), s.match(/\d+/g) || [], []);
+    for (const [re, kinds, e] of pats) if (m = re.exec(s)) { const ns = [], tx = []; kinds.forEach((k, i) => k === "#" ? ns.push(m[i + 1]) : tx.push(t(m[i + 1]))); return fill(e, ns, tx) }
+    const p = s.replace(/٪/g, "%").replace(/، ?/g, ", ").replace(/؟/g, "?");
+    if (!AR.test(p)) return p;
+    // a list of badges: "✨ name، 🏅 name"
+    const q = p.split(", ").map(x => { const w = /^(\S+ )?(.+)$/.exec(x); return w && exact.has(num(w[2])) ? (w[1] || "") + exact.get(num(w[2])) : x }).join(", ");
+    return AR.test(q) ? s : q;
+  }
+  const skip = n => { const e = n.nodeType === 1 ? n : n.parentElement; return !e || (n.nodeType === 3 && e.closest("script,style,textarea")) || (e.closest("#gate") && !e.closest("[data-en],.px-top")) };
+  function text(n) { const v = n.nodeValue; if (!AR.test(v) || skip(n)) return; const e = t(v); if (e === v.replace(/\s+/g, " ").trim()) return; const o = /^(\s*)[\s\S]*?(\s*)$/.exec(v), w = o[1] + e + o[2]; was.set(n, { ar: v, en: w }); n.nodeValue = w }
+  function attr(el, a) { const v = el.getAttribute(a); if (!v || !AR.test(v) || skip(el)) return; const e = t(v); if (e === v) return; const w = was.get(el) || {}; w[a] = { ar: v, en: e }; was.set(el, w); el.setAttribute(a, e) }
+  function each(r, ft, fa) {
+    if (r.nodeType === 3) return ft(r); if (r.nodeType !== 1) return;
+    const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT); let n; while (n = w.nextNode()) ft(n);
+    [r, ...r.querySelectorAll("[title],[aria-label],[placeholder],[label]")].forEach(e => ATT.forEach(a => e.hasAttribute(a) && fa(e, a)));
+  }
+  let on = false; const TITLE = document.title; const OPT = { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATT };
+  const obs = new MutationObserver(rs => { if (!on) return; for (const r of rs) if (r.type === "childList") r.addedNodes.forEach(n => each(n, text, attr)); else if (r.type === "characterData") text(r.target); else attr(r.target, r.attributeName) });
+  function sync() {
+    const g = document.getElementById("gate"), want = g && !g.hidden ? !!g.querySelector("#pPortal:not([hidden]) [data-en]") : TRACK === "stugat";
+    if (want === on) return; on = want;
+    root.classList.toggle("en", on); root.lang = on ? "en" : "ar"; document.title = on ? "Panther | GAT practice" : TITLE;
+    if (on) { each(document.body, text, attr); obs.observe(root, OPT) }
+    else {
+      obs.disconnect();
+      each(root, n => { const w = was.get(n); if (w && w.en === n.nodeValue) n.nodeValue = w.ar }, (e, a) => { const w = (was.get(e) || {})[a]; if (w && w.en === e.getAttribute(a)) e.setAttribute(a, w.ar) });
+    }
+  }
+  const g = document.getElementById("gate"), pp = document.getElementById("pPortal"), see = new MutationObserver(sync);
+  if (g) see.observe(g, { attributes: true, attributeFilter: ["hidden"] }); if (pp) see.observe(pp, { childList: true, attributes: true, attributeFilter: ["hidden"] });
+  return { get on() { return on }, sync, t: s => on ? t(s) : s };
+})();
 const trackSects = () => TRACK === "edu" ? SECTS.filter(s => Q.some(q => q.s === s && q.tr === "edu")) : SPECS[TRACK].domains.flatMap(d => d[2].map(stdName));
 
 /* ---------- state ---------- */
@@ -3147,7 +3314,7 @@ function pdfAsk() {
     '<label class="chk"><input type="radio" name="pm" value="a"> محلولة (الإجابة الصحيحة مميزة)</label>' +
     '<label class="chk"><input type="radio" name="pm" value="f"> محلولة مع الشرح</label></div>' +
     '<div class="fld"><label class="chk"><input type="checkbox" id="pKey" checked> إضافة مفتاح الإجابات في آخر الملف</label>' +
-    '<label class="chk"><input type="checkbox" id="pStory"> إضافة قصص «أحكيلك» (مع الحل فقط)</label></div>' +
+    '<label class="chk"' + (sectKeys(sect).some(k => Q[k].k) ? "" : " hidden") + '><input type="checkbox" id="pStory"> إضافة قصص «أحكيلك» (مع الحل فقط)</label></div>' +
     '<p class="note">ستفتح نافذة الطباعة؛ اختر منها «حفظ بصيغة PDF» (Save as PDF).</p>' +
     '<div class="mact"><button class="btn pri" id="pGo">تحميل</button><button class="btn" id="pX">إلغاء</button></div>', b => {
     b.querySelector("#pX").onclick = closeModal;
@@ -3160,7 +3327,7 @@ function pdfAsk() {
 }
 function printSection(sect, m, key, story) {
   const ks = sectKeys(sect), solved = m !== "q";
-  let h = '<div class="ph"><h1>' + esc(sectLbl(sect)) + '</h1><p>Panther · الرخصة المهنية للمعلمين · ' + ks.length + ' سؤالًا · ' + (solved ? (m === "f" ? "محلولة مع الشرح" : "محلولة") : "بدون حل") + '</p><p>MMR GROUP · ' + esc(location.host + location.pathname) + "</p></div>";
+  let h = '<div class="ph"><h1>' + esc(sectLbl(sect)) + '</h1><p>Panther · ' + (TRACK === "edu" ? "الرخصة المهنية للمعلمين" : esc(trName(TRACK))) + ' · ' + ks.length + ' سؤالًا · ' + (solved ? (m === "f" ? "محلولة مع الشرح" : "محلولة") : "بدون حل") + '</p><p>MMR GROUP · ' + esc(location.host + location.pathname) + "</p></div>";
   h += ks.map((k, i) => { const q = Q[k]; return qPassOnce(ks, i) + '<div class="pq"><b class="pn">' + (i + 1) + ")</b> " + esc(q.q) + qTable(q.t) + auScript(q) +
     "<ol>" + q.o.map((o, j) => "<li" + (solved && j === q.a ? ' class="ok"' : "") + ">" + (solved && j === q.a ? "✓ " : "") + L[j] + ") " + esc(o) + "</li>").join("") + "</ol>" +
     (m === "f" && q.f ? '<div class="pf">💡 ' + esc(q.f) + "</div>" : "") + (story && q.k ? '<div class="pf">📖 ' + esc(q.k) + "</div>" : "") + "</div>" }).join("");
@@ -3170,7 +3337,7 @@ function printSection(sect, m, key, story) {
   }
   let pa = $("printArea"); if (!pa) { pa = document.createElement("div"); pa.id = "printArea"; document.body.appendChild(pa) }
   pa.innerHTML = h;
-  const title = document.title; document.title = sectLbl(sect) + (solved ? " – محلول" : "");
+  const title = document.title; document.title = EN.t(sectLbl(sect) + (solved ? " – محلول" : ""));
   document.body.classList.add("printing");
   const done = () => { document.body.classList.remove("printing"); document.title = title; window.removeEventListener("afterprint", done) };
   window.addEventListener("afterprint", done);
@@ -3490,7 +3657,7 @@ const lst = (t, arr, ic) => arr.length ? '<div class="sec-t">' + t + " (" + arr.
 function bars(dom) {
   const rows = Object.entries(dom).filter(([, v]) => v[1]).sort((a, b) => pct(a[1][0], a[1][1]) - pct(b[1][0], b[1][1]));
   if (!rows.length) return '<p class="note">لا توجد إجابات بعد.</p>';
-  return '<div class="bars">' + rows.map(([d, [c, t]]) => { const p = pct(c, t); const col = p >= 80 ? "var(--ok)" : p >= 60 ? "var(--blue)" : p >= 40 ? "var(--warn)" : "var(--no)"; return '<div class="bar"><span>' + esc(d) + '</span><div class="tr"><i style="width:' + p + "%;background:" + col + '"></i></div><span class="v">' + p + "٪ (" + c + "/" + t + ")</span></div>" }).join("") + "</div>";
+  return '<div class="bars">' + rows.map(([d, [c, t]]) => { const p = pct(c, t); const col = p >= 80 ? "var(--ok)" : p >= 60 ? "var(--blue)" : p >= 40 ? "var(--warn)" : "var(--no)"; return '<div class="bar"><span>' + esc(d) + '</span><div class="trk"><i style="width:' + p + "%;background:" + col + '"></i></div><span class="v">' + p + "٪ (" + c + "/" + t + ")</span></div>" }).join("") + "</div>";
 }
 
 /* ---------- timer ---------- */
@@ -3510,7 +3677,7 @@ setInterval(() => {
     if (s.dur && s.el >= s.dur) { closeModal(); toast("انتهى الوقت، وتم تسليم الاختبار تلقائيًا"); submitSim(); return }
   } else if (view === "run" && S.co && S.co.runs && S.co.runs[S.co.cur] && !S.co.runs[S.co.cur].done) {
     const r = S.co.runs[S.co.cur]; r.el = (r.el || 0) + 1;
-    if (r.kind === "wk" || r.kind === "ch") { const pl = $("mn").querySelector(".prog .pl span:last-child"); if (pl) pl.textContent = pl.textContent.replace(/الوقت [\d:]+/, "الوقت " + fmt(r.el)) }
+    if (r.kind === "wk" || r.kind === "ch") { const pl = $("mn").querySelector(".prog .pl span:last-child"); if (pl) pl.textContent = pl.textContent.replace(/(الوقت|Time) [\d:]+/, "$1 " + fmt(r.el)) }
     if (r.kind === "ch" && r.lim && r.el >= r.lim * 60) { coFinish(r); persist(true); render(); toast("⏱ انتهى وقت التحدي، وأُرسلت نتيجتك") }
   } else if (S.mode === "prac" && view === "q") {
     const k = S.p.i; S.p.t[k] = (S.p.t[k] || 0) + 1;
@@ -3538,14 +3705,14 @@ function renderStats() {
   if (!ans) tips.push("ابدأ بالإجابة عن بعض الأسئلة في وضع التدريب لتظهر لك التوصيات.");
   weak.forEach(([d, [c, n]]) => tips.push("ركّز على «" + d + "»: نسبتك " + pct(c, n) + "٪. راجع أخطاءك فيه أولًا ثم أعد حل أسئلته."));
   if (wr) tips.push("لديك " + wr + " إجابة خاطئة. استخدم زر «راجع أخطائي» لإعادة حلها حتى تثبت.");
-  const un = N - ans; if (un) tips.push("تبقّى " + un + " سؤالًا لم تحلّه في البنك.");
+  const all = Q.filter(q => q.q && q.tr === TRACK).length, un = all - ans; if (un) tips.push("تبقّى " + un + " سؤالًا لم تحلّه في البنك.");
   if (FLAG.size) tips.push("لديك " + FLAG.size + " سؤالًا معلّمًا للمراجعة ⚑.");
   if (tn && t / tn > 90) tips.push("متوسط وقتك " + fmt(t / tn) + " للسؤال. في الاختبار الفعلي حاول ألا تتجاوز دقيقة ونصف.");
   strong.forEach(([d, [c, n]]) => { if (pct(c, n) >= 80) tips.push("أداؤك قوي في «" + d + "» (" + pct(c, n) + "٪)، فخصص له وقتًا أقل.") });
-  const hist = S.hist.map(h => "<tr><td>" + new Date(h.at).toLocaleDateString("ar-SA-u-nu-latn", { day: "numeric", month: "short" }) + "</td><td>" + esc(h.sect === "all" ? "كل الأقسام" : sectLbl(h.sect)) + "</td><td>" + h.c + " / " + h.n + "</td><td>" + pct(h.c, h.n) + "٪</td><td>" + fmt(h.el) + "</td></tr>").join("");
+  const hist = S.hist.map(h => "<tr><td>" + new Date(h.at).toLocaleDateString(EN.on ? "en-GB" : "ar-SA-u-nu-latn", { day: "numeric", month: "short" }) + "</td><td>" + esc(h.sect === "all" ? "كل الأقسام" : sectLbl(h.sect)) + "</td><td>" + h.c + " / " + h.n + "</td><td>" + pct(h.c, h.n) + "٪</td><td>" + fmt(h.el) + "</td></tr>").join("");
   $("mn").innerHTML = '<div class="vh"><h2>تحليل أدائي</h2><button class="btn" id="sBack">العودة للأسئلة</button></div>' +
     '<p class="note">يعتمد على إجاباتك في وضع التدريب، وسجل محاولات «اختبر نفسك» في الأسفل.</p>' +
-    '<div class="kpis">' + kpi("نسبة الصحيحة", pct(ok, ans) + "٪") + kpi("تمت الإجابة", ans + " / " + N) + kpi("صحيحة / خاطئة", ok + " / " + wr) + kpi("وقت المذاكرة", fmt(t)) + kpi("متوسط وقت السؤال", tn ? fmt(t / tn) : "—") + "</div>" +
+    '<div class="kpis">' + kpi("نسبة الصحيحة", pct(ok, ans) + "٪") + kpi("تمت الإجابة", ans + " / " + all) + kpi("صحيحة / خاطئة", ok + " / " + wr) + kpi("وقت المذاكرة", fmt(t)) + kpi("متوسط وقت السؤال", tn ? fmt(t / tn) : "—") + "</div>" +
     '<div class="sec-t">' + (isStu(TRACK) ? "الأداء حسب القسم" : "الأداء حسب المجال التربوي") + '</div>' + bars(dom) + '<p class="note">تصنيف المجالات تقريبي ومبني على كلمات السؤال.</p>' +
     '<div class="sec-t">الأداء حسب مصدر الأسئلة</div>' + bars(src) +
     (topWrong.length ? '<div class="sec-t">أكثر المجالات التي تتكرر فيها أخطاؤك</div><ul class="tips">' + topWrong.map(([d, n]) => "<li>" + esc(d) + ": " + n + " " + (n === 1 ? "خطأ" : "أخطاء") + "</li>").join("") + "</ul>" : "") +
@@ -5363,8 +5530,13 @@ function qTable(t) {
 }
 const tableText = t => !t || !t.rows ? "" : "\n\n" + (t.caption || "جدول") + ":\n" + [(t.head || []).map(x => String(x).replace(/\n/g, " ")).join(" | ")].concat(t.rows.map(r => r.join(" | "))).join("\n");
 function aiPrompt(q, full) {
-  const head = q.tr === "stugat" ? "أنا طالب في المرحلة الثانوية أتدرّب على اختبار القدرات العامة باللغة الإنجليزية (GAT)، بقسميه اللفظي والكمي. اشرح لي بالعربية كما يشرح المعلم لطالبه، مع خطوات الحل.\n"
-    : isStu(q.tr) ? "أنا طالب في المدارس السعودية أتدرّب على اللغة الإنجليزية (القواعد والمفردات والقراءة والكتابة، ونمط اختبار STEP). اشرح لي كما يشرح المعلم لطالبه.\n"
+  if (q.tr === "stugat") {   // the GAT section is in English, its explanations too
+    const A = "ABCDE", b = (q.ps ? "\n\nPassage (" + (q.pt || "Reading") + "):\n" + q.ps : "") + "\n\nQuestion: " + q.q + tableText(q.t) + "\nChoices:\n" + q.o.map((o, i) => A[i] + ") " + o).join("\n");
+    const h = "I am a secondary-school student in Saudi Arabia preparing for the General Aptitude Test in English (GAT), verbal and quantitative. English is not my first language, so explain in simple, clear English, as a teacher does.\n";
+    return full ? h + "Explain this question fully:\n1) What the question asks and the skill that it tests.\n2) The solution step by step, and why the given answer is correct.\n3) Why each of the other choices is wrong (one line each).\n4) A short tip for similar questions.\nIf you think that the given answer is wrong, say so and explain why." + b + "\nGiven answer: " + A[q.a] + ") " + q.o[q.a] + (q.f ? "\nShort explanation: " + q.f : "")
+      : h + "I do not understand this question well. Help me to understand it without giving or hinting at the correct answer:\n1) Say in simple words what is asked.\n2) Explain the difficult words and ideas in it.\n3) Give me thinking steps that help me to rule out wrong choices and reach the answer myself.\nBe brief." + b;
+  }
+  const head = isStu(q.tr) ? "أنا طالب في المدارس السعودية أتدرّب على اللغة الإنجليزية (القواعد والمفردات والقراءة والكتابة، ونمط اختبار STEP). اشرح لي كما يشرح المعلم لطالبه.\n"
     : "أنا معلم أستعد لاختبار الرخصة المهنية للمعلمين في المملكة العربية السعودية (" + (q.tr && q.tr !== "edu" ? "تخصص " + SPECS[q.tr].name : "القسم العام التربوي") + ").\n";
   const body = (q.ps ? "\n\nالقطعة (" + (q.pt || "Reading") + "):\n" + q.ps : "") + "\n\nالسؤال: " + q.q + tableText(q.t) + "\nالخيارات:\n" + q.o.map((o, i) => L[i] + ") " + o).join("\n");
   if (!full) return head + "لم أفهم هذا السؤال جيدًا. ساعدني على فهمه دون أن تذكر الإجابة الصحيحة أو تلمّح إليها مباشرة:\n" +
@@ -5377,7 +5549,7 @@ function aiPrompt(q, full) {
 function aiAsk() {
   const key = "pz_ai_req_" + PROFILE.id, own = PROFILE.owner; let at = 0; try { at = +(localStorage.getItem(key) || 0) } catch (e) {}
   modal('<div class="ai-msg"><span>🔒</span><h3>خدمة مدفوعة</h3><p>تواصل مع المنصة لتفعيلها</p>' +
-    (own ? '<p class="note">هكذا تظهر الرسالة للمشترك. لتفعيل الخدمة لأي حساب: لوحة الإدارة ← الأعضاء ← زر «🤖 الشرح».</p>' : at ? '<p class="note">✅ أرسلت طلبك يوم ' + new Date(at).toLocaleDateString("ar-SA-u-ca-gregory", { day: "numeric", month: "long" }) + '، وستتواصل معك إدارة المنصة على بريدك.</p>' : "") +
+    (own ? '<p class="note">هكذا تظهر الرسالة للمشترك. لتفعيل الخدمة لأي حساب: لوحة الإدارة ← الأعضاء ← زر «🤖 الشرح».</p>' : at ? '<p class="note">✅ أرسلت طلبك يوم ' + new Date(at).toLocaleDateString(EN.on ? "en-GB" : "ar-SA-u-ca-gregory", { day: "numeric", month: "long" }) + '، وستتواصل معك إدارة المنصة على بريدك.</p>' : "") +
     '<p class="note" id="aiEr" role="alert"></p><div class="mact">' + (own ? "" : '<button class="btn pri" id="aiGo">📨 ' + (at ? "إرسال طلب آخر" : "تواصل مع المنصة") + '</button>') + '<button class="btn" id="aiNo">إغلاق</button></div></div>', b => {
     b.querySelector("#aiNo").onclick = closeModal;
     if (!own) b.querySelector("#aiGo").onclick = async e => {
@@ -5723,8 +5895,8 @@ document.addEventListener("keydown", e => {
   if (open && n >= 1 && n <= q.o.length) { e.preventDefault(); choose(ord[n - 1]) }
   else if (open && (e.key === "ArrowDown" || e.key === "ArrowUp")) { e.preventDefault(); const cur = ord.indexOf(sel !== null ? sel : (c.sim && c.A[k] !== null ? c.A[k] : -1)); const nx = ord[e.key === "ArrowDown" ? Math.min(q.o.length - 1, cur + 1) : Math.max(0, cur - 1)]; if (c.sim) { choose(nx); return } sel = nx; render(); const b = $("mn").querySelector('.op[data-i="' + sel + '"]'); b && b.focus() }
   else if (e.key === "Enter" && open && sel !== null) { e.preventDefault(); confirmAnswer() }
-  else if (e.key === "ArrowLeft") { const p = c.list.indexOf(k); if (p < c.list.length - 1) go(c.list[p + 1]) }
-  else if (e.key === "ArrowRight") { const p = c.list.indexOf(k); if (p > 0) go(c.list[p - 1]) }
+  else if (e.key === (EN.on ? "ArrowRight" : "ArrowLeft")) { const p = c.list.indexOf(k); if (p < c.list.length - 1) go(c.list[p + 1]) }
+  else if (e.key === (EN.on ? "ArrowLeft" : "ArrowRight")) { const p = c.list.indexOf(k); if (p > 0) go(c.list[p - 1]) }
 });
 
 /* ---------- user, cloud sync ---------- */
@@ -5836,7 +6008,7 @@ function fillSects() {
   if (S.p.sect !== "all" && !trackSects().includes(S.p.sect) && !partStds(S.p.sect)) S.p.sect = "all";
   $("trackLbl").textContent = TRACK === "edu" ? "الرخصة المهنية · القسم التربوي العام" : trName(TRACK);
   $("sect").value = S.p.sect;
-  syncSectReset();
+  syncSectReset(); EN.sync();
 }
 /* keep the header height in a CSS variable so scrolling to a question part never hides it under the fixed header */
 (function () { const tb = document.querySelector(".tb"); const set = () => document.documentElement.style.setProperty("--hdr", tb.getBoundingClientRect().height + "px"); set(); if (window.ResizeObserver) new ResizeObserver(set).observe(tb); window.addEventListener("resize", set) })();
