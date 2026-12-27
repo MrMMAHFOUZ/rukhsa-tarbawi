@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612271150"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612271209"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -2265,9 +2265,9 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     { ic: "🧩", ar: "التراكيب والقواعد", d: "الأزمنة وبناء الجملة وأقسام الكلام والمفردات" },
     { ic: "✍️", ar: "التحليل الكتابي", d: "تحديد الأخطاء وترتيب الجمل وأدوات الربط" }];
   const GAT_UI = [
-    { ic: "💬", ar: "القسم اللفظي", d: "العلاقات بين الكلمات وإكمال الجمل وفهم المقروء" },
-    { ic: "📐", ar: "القسم الكمي", d: "الحساب والجبر والهندسة والإحصاء" }];
-  const GAT_AR = { "S.GAT.1": "التناظر اللفظي", "S.GAT.2": "إكمال الجمل", "S.GAT.3": "فهم المقروء", "S.GAT.4": "الحساب", "S.GAT.5": "الجبر", "S.GAT.6": "الهندسة", "S.GAT.7": "الإحصاء والاحتمالات" };
+    { ic: "💬", ar: "القسم اللفظي", d: "استيعاب المقروء والتناظر والخطأ السياقي وإكمال الجمل" },
+    { ic: "📐", ar: "القسم الكمي", d: "الحساب والهندسة وتحليل البيانات والجبر" }];
+  const GAT_AR = { "S.GAT.1": "التناظر اللفظي", "S.GAT.2": "إكمال الجمل", "S.GAT.3": "استيعاب المقروء", "S.GAT.8": "الخطأ السياقي", "S.GAT.4": "الحساب", "S.GAT.5": "الجبر", "S.GAT.6": "الهندسة", "S.GAT.7": "تحليل البيانات" };
   function stepView(id) {
     id = id || "stuen"; const gat = id === "stugat";
     if (!pzTrackOk(id)) return lockedView("stu");
@@ -2278,16 +2278,16 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       const u = (gat ? GAT_UI : STEP_UI)[i] || { ic: "📘", ar: "", d: "" }, en = d[0].split(" – ")[0];
       return '<div class="st-part' + (r.n ? "" : " dim") + '"><div class="st-h"><span class="ic">' + u.ic + '</span><span><b dir="ltr">' + esc(en) + '</b><small>' + esc(u.ar) + ' · ' + esc(u.d) + '</small></span>' + (d[1] ? '<span class="st-w">' + d[1] + '%</span>' : "") + '</div>' +
         (r.n ? '<span class="pp-bar"><i style="width:' + pct(r.done, r.n) + '%"></i></span><span class="pp-meta"><span>أنجزت ' + r.done + ' من ' + r.n + '</span><span>الدقة ' + pct(r.ok, r.done) + '٪</span></span>' +
-          (gat ? '<div class="st-subs">' + d[2].map(s => { const nm = stdName(s), k = Q.filter(q => q.q && q.s === nm).length; return k ? '<button data-sa="std:' + esc(nm) + '"><span><b>' + GAT_AR[s[0]] + '</b><small dir="ltr">' + esc(s[1]) + '</small></span><i>' + k + (k <= 10 ? ' أسئلة' : ' سؤالًا') + '</i></button>' : "" }).join("") + '</div>' : "") +
+          (gat ? '<div class="st-subs">' + d[2].map(s => { const nm = stdName(s), k = Q.filter(q => q.q && q.s === nm).length; return k ? '<button data-sa="std:' + esc(nm) + '"><span><b>' + GAT_AR[s[0]] + '</b><small dir="ltr">' + esc(s[1]) + '</small></span><i>' + k + (k <= 10 ? ' أسئلة' : ' سؤالًا') + ' · ' + s[2] + '%</i></button>' : "" }).join("") + '</div>' : "") +
           '<div class="st-act"><button class="st-b pri" data-sa="part:' + i + '">✎ تدريب' + (gat ? " على القسم كله" : "") + '</button><button class="st-b" data-sa="psim:' + i + '">⏱ اختبار محاكٍ</button></div>'
         : '<p class="st-soon">🔜 قريبًا: يحتاج هذا الجزء إلى مقاطع صوتية، وستُضاف أسئلته قريبًا بإذن الله.</p>') + '</div>';
     }).join("");
     g("pPortal").innerHTML = '<section class="pp"><button class="pp-back" data-sa="back">→ بوابة الطلاب</button>' +
-      '<div class="st-top">' + (gat ? '<h1>🧠 اختبار <span dir="ltr">GAT</span></h1><p>اختبار القدرات العامة باللغة الإنجليزية، من قسمين: لفظي وكمي. اختر موضوعًا لتتدرب عليه، أو جرّب اختبارًا محاكيًا كاملًا. الأسئلة تدريبية من إعداد المنصة، والشرح بالعربية.</p>' : '<h1>🔤 اللغة الإنجليزية <span dir="ltr">(STEP)</span></h1><p>اختبار STEP من أربعة أجزاء. اختر الجزء الذي تريد التدرب عليه، أو جرّب اختبارًا محاكيًا كاملًا موزّعًا حسب أوزان الأجزاء.</p>') +
+      '<div class="st-top">' + (gat ? '<h1>🧠 اختبار <span dir="ltr">GAT</span></h1><p>اختبار القدرات العامة باللغة الإنجليزية، من قسمين: لفظي وكمي. الاختبار الكامل 120 سؤالًا في ساعتين و5 دقائق. النسب هنا لأوزان التخصصات العلمية، وللتخصصات النظرية نسخة بأوزان مختلفة. الأسئلة تدريبية من إعداد المنصة، والشرح بالعربية.</p>' : '<h1>🔤 اللغة الإنجليزية <span dir="ltr">(STEP)</span></h1><p>اختبار STEP من أربعة أجزاء. اختر الجزء الذي تريد التدرب عليه، أو جرّب اختبارًا محاكيًا كاملًا موزّعًا حسب أوزان الأجزاء.</p>') +
       '<div class="pp-chips"><span>الأسئلة <b>' + all.n + '</b></span><span>أنجزت <b>' + all.done + '</b></span><span>الدقة <b>' + pct(all.ok, all.done) + '٪</b></span></div></div>' +
       '<div class="st-grid">' + parts + '</div>' +
       '<h2 class="px-title">اختبارات وأدوات</h2><div class="pp-grid sm">' +
-      '<button class="pp-sv" data-sa="stepsim"><span class="pp-top"><span class="ic">🎯</span><span><b>اختبار ' + sp.short + ' محاكٍ كامل</b><small>بزمن · ' + (gat ? "أسئلة متساوية من القسمين · نتيجة لكل قسم" : "موزّع حسب أوزان الأجزاء · نتيجة لكل جزء") + '</small></span></span></button>' +
+      '<button class="pp-sv" data-sa="stepsim"><span class="pp-top"><span class="ic">🎯</span><span><b>اختبار ' + sp.short + ' محاكٍ كامل</b><small>بزمن · ' + (gat ? "120 سؤالًا في 125 دقيقة · حسب أوزان الموضوعات · نتيجة لكل قسم" : "موزّع حسب أوزان الأجزاء · نتيجة لكل جزء") + '</small></span></span></button>' +
       '<button class="pp-sv" data-sa="all"><span class="pp-top"><span class="ic">📚</span><span><b>كل الأسئلة</b><small>تدرّب على كل الأجزاء معًا</small></span></span></button>' +
       '<button class="pp-sv" data-sa="coach"><span class="pp-top"><span class="ic">🧭</span><span><b>مدربي</b><small>تشخيص وخطة يومية ومراجعة ذكية</small></span></span></button>' +
       '<button class="pp-sv" data-sa="stats"><span class="pp-top"><span class="ic">📊</span><span><b>تحليل الأداء</b><small>نقاط القوة والضعف</small></span></span></button></div></section>';
@@ -2854,17 +2854,19 @@ const SPECS = {
     ["Compositional Analysis – التحليل الكتابي", 10, [
       ["S.EN.6", "Writing and compositional analysis"]]]
   ] },
-  // students: the General Aptitude Test in English. Two parts without published weights (0 = equal shares in the full practice test)
-  stugat: { stu: true, short: "GAT", name: "القدرات بالإنجليزية (GAT)", code: "S.GAT", stage: "طلاب المرحلة الثانوية · اختبار القدرات العامة باللغة الإنجليزية", domains: [
-    ["Verbal – القسم اللفظي", 0, [
-      ["S.GAT.1", "Verbal analogy"],
-      ["S.GAT.2", "Sentence completion"],
-      ["S.GAT.3", "Reading comprehension"]]],
-    ["Quantitative – القسم الكمي", 0, [
-      ["S.GAT.4", "Arithmetic"],
-      ["S.GAT.5", "Algebra"],
-      ["S.GAT.6", "Geometry"],
-      ["S.GAT.7", "Statistics and probability"]]]
+  // students: the General Aptitude Test in English, with the weights of the scientific track (sent by the owner, 27 Dec 2026).
+  // A third value in a topic = its own weight; full = [questions, minutes] of the full test
+  stugat: { stu: true, short: "GAT", full: [120, 125], name: "القدرات بالإنجليزية (GAT)", code: "S.GAT", stage: "طلاب المرحلة الثانوية · اختبار القدرات العامة باللغة الإنجليزية", domains: [
+    ["Verbal – القسم اللفظي", 55, [
+      ["S.GAT.3", "Reading comprehension", 21],
+      ["S.GAT.1", "Verbal analogy", 17],
+      ["S.GAT.8", "Contextual error", 10],
+      ["S.GAT.2", "Sentence completion", 7]]],
+    ["Quantitative – القسم الكمي", 45, [
+      ["S.GAT.4", "Arithmetic", 23],
+      ["S.GAT.6", "Geometry", 10],
+      ["S.GAT.7", "Statistics and probability", 8],
+      ["S.GAT.5", "Algebra", 4]]]
   ] }
 };
 const isStu = id => !!(SPECS[id] && SPECS[id].stu);
@@ -3353,7 +3355,7 @@ function simSetup(preset) {
   const tS = trackSects().filter(s => Q.some(q => q.s === s)), tN = Q.filter(q => q.tr === TRACK).length, sp = SPECS[TRACK];
   // a STEP-style track: the full test (questions spread by the parts' weights) and each part on its own
   const parts = sp && sp.stu ? sp.domains.map((d, i) => ({ v: "part:" + i, n: sectKeys("part:" + i).filter(k => Q[k].tr === TRACK).length, l: domLbl(d) })).filter(x => x.n) : [];
-  const opts = (parts.length ? '<option value="step">🎯 اختبار ' + sp.short + ' كامل (' + (sp.domains[0][1] ? "موزّع حسب أوزان الأجزاء" : "أسئلة متساوية من كل قسم") + ')</option>' + parts.map(x => '<option value="' + x.v + '">' + esc(x.l) + " (" + x.n + ")</option>").join("") : "") +
+  const opts = (parts.length ? '<option value="step">🎯 اختبار ' + sp.short + ' كامل (' + (sp.full ? sp.full[0] + " سؤالًا حسب أوزان الموضوعات" : "موزّع حسب أوزان الأجزاء") + ')</option>' + parts.map(x => '<option value="' + x.v + '">' + esc(x.l) + " (" + x.n + ")</option>").join("") : "") +
     '<option value="all">كل الأقسام (' + tN + ")</option>" + tS.map(s => '<option value="' + esc(s) + '">' + esc(s) + " (" + Q.filter(q => q.s === s).length + ")</option>").join("");
   modal('<h3>اختبر نفسك – اختبار جديد</h3><p class="note">يحاكي الاختبار الفعلي: تُختار الأسئلة عشوائيًا، وتُخفى الإجابات الصحيحة حتى التسليم، ثم يظهر تقرير بالنتيجة.</p>' +
     '<div class="fld"><label for="sSect">الأسئلة من</label><select id="sSect">' + opts + "</select></div>" +
@@ -3366,6 +3368,8 @@ function simSetup(preset) {
     b => {
       b.querySelector("#sX").onclick = closeModal;
       if (preset) b.querySelector("#sSect").value = preset; else if (parts.length) b.querySelector("#sSect").value = "step";
+      // a test with a known size: the full test opens with its real number of questions and time, a part of it with the same pace
+      if (sp && sp.full) { const se = b.querySelector("#sSect"), fit = () => { const v = se.value, n = v === "step" ? sp.full[0] : Math.min(60, sectKeys(v).filter(k => Q[k].tr === TRACK).length); b.querySelector("#sCount").value = n; b.querySelector("#sMin").value = Math.ceil(n * sp.full[1] / sp.full[0]) }; se.onchange = fit; fit() }
       b.querySelector("#sGo").onclick = () => {
         const sect = b.querySelector("#sSect").value;
         const pool = []; for (let k = 0; k < N; k++) if (Q[k].tr === TRACK && Q[k].q && inSect(k, sect)) pool.push(k);
@@ -3375,9 +3379,13 @@ function simSetup(preset) {
         for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]] }
         let qs = pool.slice(0, n);
         if (sect === "step") {   // each part gets its share of the questions by weight, in the order of the real test
-          const ps = sp.domains.map((d, i) => ({ w: d[1] || 1, ks: pool.filter(k => (partStds("part:" + i) || []).includes(Q[k].s)) })).filter(x => x.ks.length);
+          const byTopic = sp.domains[0][2][0][2], ps = (byTopic ? sp.domains.flatMap(d => d[2].map(s => ({ w: s[2], ks: pool.filter(k => Q[k].s === stdName(s)) })))
+            : sp.domains.map((d, i) => ({ w: d[1], ks: pool.filter(k => (partStds("part:" + i) || []).includes(Q[k].s)) }))).filter(x => x.ks.length);
           const W = ps.reduce((a, x) => a + x.w, 0) || 1; qs = [];
-          ps.forEach(x => { qs = qs.concat(x.ks.slice(0, Math.min(x.ks.length, Math.max(1, Math.round(n * x.w / W))))) });
+          ps.forEach(x => { x.t = Math.min(x.ks.length, Math.max(1, (byTopic ? Math.floor : Math.round)(n * x.w / W))) });
+          // whole numbers: the questions left over go to the topics with the largest remainders
+          if (byTopic) { const by = ps.slice().sort((a, b) => (n * b.w / W) % 1 - (n * a.w / W) % 1); for (let g = 0, left = n - ps.reduce((a, x) => a + x.t, 0); left > 0 && g < 400; g++) { const x = by[g % by.length]; if (x.t < x.ks.length) { x.t++; left-- } } }
+          ps.forEach(x => { const c = x.ks.slice(0, x.t); qs = qs.concat(byTopic && Q[c[0]].ps ? c.sort((a, b) => a - b) : c) });      // questions of one passage stay together
           n = qs.length;
         }
         S.sim = { qs, A: new Array(N).fill(null), flag: [], i: 0, dur: mins * 60, el: 0, done: false, sect, at: Date.now(), tr: TRACK };
