@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612280722"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612281123"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -5599,11 +5599,21 @@ function auVoices() {
   const m = vs.find(x => x !== w && /\bmale|david|daniel|george|guy|mark|james|alex|ryan|fred/i.test(x.name) && !/female/i.test(x.name));
   return { m: m || vs.find(x => x !== w) || vs[0], w: w || vs[1] || vs[0] };
 }
-function auStop() { try { speechSynthesis.cancel() } catch (x) {} auOn = null; document.querySelectorAll(".au-play").forEach(b => b.textContent = "▶ استمع") }
+// the recorded clip of a script: au/<hash of the text>.mp3 (made by _tools/voice, the same auId there). No clip or no connection: the device's own voice reads it
+const auEl = new Audio();
+const auId = s => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677) } a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909); b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36) };
+function auStop() { auEl.pause(); try { speechSynthesis.cancel() } catch (x) {} auOn = null; document.querySelectorAll(".au-play").forEach(b => b.textContent = "▶ استمع") }
 function auPlay(k, btn) {
-  if (!("speechSynthesis" in window)) { toast("متصفحك لا يدعم تشغيل الصوت. جرّب Chrome أو Safari."); return }
   if (auOn === k) { auStop(); return }
   auStop(); auOn = k; btn.textContent = "⏹ إيقاف";
+  let done = false; const no = () => { if (!done && auOn === k) { done = true; auSpeak(k) } };
+  auEl.onerror = no; auEl.onended = () => { if (auOn === k) auStop() };
+  auEl.ontimeupdate = () => { const b = document.querySelector('[data-au="' + k + '"]'), gt = document.getElementById("gate"); if (!b || !b.offsetParent || (gt && !gt.hidden)) auStop() };   // the member left the question
+  auEl.src = "au/" + auId(String(Q[k].au)) + ".mp3"; auEl.preservesPitch = true; auEl.defaultPlaybackRate = auEl.playbackRate = auRate < 0.85 ? 0.8 : 1;
+  const p = auEl.play(); if (p) p.catch(e => { if (e.name !== "AbortError") no() });
+}
+function auSpeak(k) {
+  if (!("speechSynthesis" in window)) { auStop(); toast("متصفحك لا يدعم تشغيل الصوت. جرّب Chrome أو Safari."); return }
   const V = auVoices(), lines = String(Q[k].au).split("\n").map(s => s.trim()).filter(Boolean);
   lines.forEach((ln, i) => {
     const mm = /^([MW]):\s*(.*)$/.exec(ln), u = new SpeechSynthesisUtterance(mm ? mm[2] : ln);
