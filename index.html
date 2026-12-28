@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612281233"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612281248"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -708,6 +708,8 @@ html.en .pback svg{transform:scaleX(-1)}html.en .srch svg{right:auto;left:10px}h
 .ge-ps{background:rgba(255,255,255,.04);border:1px solid rgba(226,176,69,.25);border-radius:12px;padding:14px 16px;line-height:1.85;text-align:left}
 .ge-o{display:grid;gap:9px}.ge-o button{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;border:1px solid rgba(226,176,69,.35);border-radius:12px;background:rgba(255,255,255,.03);color:#f3ead6;font:inherit;text-align:left;cursor:pointer}
 .ge-o button:hover,.ge-idk:hover{border-color:#F8D88A}.ge-o i{font-style:normal;font-weight:800;color:#F8D88A}.ge-idk{justify-self:center;min-height:44px;padding:8px 24px;border:1px dashed rgba(226,176,69,.45);border-radius:12px;background:none;color:#cbbb98;font:inherit;cursor:pointer}
+.ge-o button.sel,.ge-idk.sel{border:1px solid #F8D88A;box-shadow:0 0 0 1px #F8D88A;background:rgba(226,176,69,.2);color:#fff4dc}.st-b:disabled{opacity:.4;cursor:default}
+.ge-hd{display:flex;justify-content:space-between;align-items:center;gap:10px}.ge-t{border:1px solid rgba(226,176,69,.45);border-radius:999px;padding:4px 14px;font-variant-numeric:tabular-nums;color:#F8D88A;white-space:nowrap}.ge-t.low{color:#ffb4a6;border-color:#ff8d78}
 .ge-r{text-align:center}.ge-big{font-size:4rem;line-height:1.1;font-weight:800;color:#F8D88A}.ge-r p{margin:0;line-height:1.9}.ge-res{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.ge-res span{display:grid;gap:2px;border:1px solid rgba(226,176,69,.35);border-radius:12px;padding:8px 14px;font-size:.88rem}.ge-res .ok b{color:#8fd6a0}
 @media (max-width:720px){.ge-card,.ge-pl{flex-wrap:wrap;gap:12px;padding:14px}.ge-card .ge-ct,.ge-pl .ge-ct{flex-basis:calc(100% - 60px)}.ge-card .pp-go,.ge-pl .st-b{flex:1 1 100%;text-align:center}.ge-box{padding:16px}.ge-card .ge-ch{gap:4px;flex-wrap:nowrap}.ge-card .ge-ch i{padding:2px 7px}}
 .pp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -2374,7 +2376,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   /* ---------- «اللغة الإنجليزية العامة»: the six CEFR levels (open to choose from) and the placement test ----------
      The placement test draws its questions from the bank, level after level from A1 up: 6 questions a level (3 grammar, 2 vocabulary,
      1 reading). 4 or more right = the level is passed; 3 = three more questions, 5 of the 9 pass; otherwise the test ends.
-     The result: S.co.lv = { l: highest level passed (-1 none), at, res: [[right, asked], …], q: questions used }. These answers do not count in the training. */
+     The result: S.co.lv = { l: highest level passed (-1 none), at, res: [[right, asked], …], q: questions used, sec: time taken }. One minute a question, counted for the level as a whole. These answers do not count in the training. */
   const GEN = [["A1", "مبتدئ", "تعرّف بنفسك، وتفهم الجمل القصيرة والكلمات اليومية"], ["A2", "أساسي", "تتحدث عن يومك وأسرتك ومشترياتك بجمل بسيطة"], ["B1", "متوسط", "تتصرف في السفر، وتروي تجربة، وتشرح رأيك باختصار"],
     ["B2", "فوق المتوسط", "تفهم المقالات، وتناقش بطلاقة في موضوعات متنوعة"], ["C1", "متقدم", "تستخدم الإنجليزية بمرونة في الدراسة والعمل، وتفهم المعنى الضمني"], ["C2", "متمكن", "تفهم كل ما تقرؤه وتسمعه تقريبًا، وتعبّر بدقة عن أدق المعاني"]];
   const GEN_S = [["📐", "القواعد", "Grammar"], ["🔤", "المفردات", "Vocabulary"], ["📖", "القراءة", "Reading"], ["🎧", "الاستماع", "Listening"]];
@@ -2397,7 +2399,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     const v = CO().lv, on = plGet();
     const cards = GEN.map((x, i) => { const r = genProg(genKeys(i)); return '<button class="st-part ge-lv' + (v && i === genNext(v) ? " on" : "") + '" data-gl="' + i + '"><span class="st-h"><span class="st-w">' + x[0] + '</span><span><b>' + x[1] + '</b><small>' + x[2] + '</small></span></span>' + (v && i === genNext(v) ? '<span class="ge-me">📍 المناسب لك الآن</span>' : "") + genBar(r) + '</button>' }).join("");
     genOpen('<section class="pp"><button class="pp-back" data-gx="back">→ بوابة الطلاب</button><div class="st-top"><h1>🌍 اللغة الإنجليزية العامة</h1><p>ستة مستويات حسب الإطار الأوروبي المرجعي للغات <span dir="ltr">(CEFR)</span>. كل المستويات مفتوحة لك: ادخل المستوى الذي تريده، أو دع اختبار تحديد المستوى يدلّك عليه.</p></div>' +
-      '<div class="ge-pl"><span class="ic">🧭</span><span class="ge-ct"><b>' + (v ? "نتيجتك في اختبار تحديد المستوى: " + genLv(v) : "ما مستواك الفعلي؟") + '</b><small>' + (v ? "ننصحك بالتدرب على المستوى " + GEN[genNext(v)][0] + " · بتاريخ " + new Date(v.at).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric" }) : "يبدأ من السهل ويتدرج معك، ويتوقف عند مستواك · من 6 إلى 54 سؤالًا · دون مؤقت") +
+      '<div class="ge-pl"><span class="ic">🧭</span><span class="ge-ct"><b>' + (v ? "نتيجتك في اختبار تحديد المستوى: " + genLv(v) : "ما مستواك الفعلي؟") + '</b><small>' + (v ? "ننصحك بالتدرب على المستوى " + GEN[genNext(v)][0] + " · بتاريخ " + new Date(v.at).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric" }) : "يبدأ من السهل ويتدرج معك، ويتوقف عند مستواك · من 6 إلى 54 سؤالًا · دقيقة لكل سؤال") +
       '</small></span><button class="st-b pri" data-gx="place">' + (on ? "أكمل الاختبار" : v ? "أعد الاختبار" : "ابدأ اختبار تحديد المستوى") + '</button></div>' +
       '<h2 class="px-title">اختر مستواك</h2><div class="st-grid">' + cards + '</div></section>', "gen");
     g("pPortal").querySelectorAll("[data-gl]").forEach(b => b.onclick = () => genLevel(+b.dataset.gl));
@@ -2419,41 +2421,61 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   }
   function placeIntro() {
     if (plGet()) return placeQ();
-    genOpen('<section class="pp ge-w"><button class="pp-back" data-gx="back">→ كل المستويات</button><div class="ge-box"><h1>🧭 اختبار تحديد المستوى</h1><ul><li>تبدأ بأسئلة المستوى A1، وكلما اجتزت مستوى انتقلت إلى الذي يليه.</li><li>في كل مستوى 6 أسئلة في القواعد والمفردات والقراءة، وقد تُضاف 3 أسئلة للتأكد. ويتوقف الاختبار عند مستواك.</li><li>لا يوجد مؤقت، ولا تظهر الإجابات أثناء الحل.</li><li>أجب وحدك. وإن لم تعرف فاختر «لا أعرف» بدل التخمين، لتكون النتيجة أدق.</li></ul>' +
+    genOpen('<section class="pp ge-w"><button class="pp-back" data-gx="back">→ كل المستويات</button><div class="ge-box"><h1>🧭 اختبار تحديد المستوى</h1><ul><li>تبدأ بأسئلة المستوى A1، وكلما اجتزت مستوى انتقلت إلى الذي يليه.</li><li>في كل مستوى 6 أسئلة في القواعد والمفردات والقراءة، وقد تُضاف 3 أسئلة للتأكد. ويتوقف الاختبار عند مستواك.</li><li>لكل مستوى وقته: 6 دقائق، وتُضاف 3 دقائق مع أسئلة التأكد. وإذا انتهى الوقت حُسبت الأسئلة التي لم تجب عنها غير معروفة.</li><li>تستطيع الرجوع إلى أسئلة المستوى نفسه وتعديل إجاباتك قبل إنهائه. ولا تظهر الإجابات الصحيحة أثناء الحل.</li><li>أجب وحدك. وإن لم تعرف فاختر «لا أعرف» بدل التخمين، لتكون النتيجة أدق.</li></ul>' +
       '<p class="ge-note">النتيجة تقديرية لتعرف من أين تبدأ، وليست شهادة رسمية في اللغة. ولا يقيس الاختبار المحادثة أو الكتابة أو الاستماع.</p><button class="st-b pri" data-gx="go">ابدأ</button></div></section>', "gen");
     const P = g("pPortal"); P.querySelector('[data-gx="back"]').onclick = () => genView();
-    P.querySelector('[data-gx="go"]').onclick = () => { const p = { l: 0, ks: [], a: [], res: [], q: [] }; plAdd(p, [3, 2, 1]); plPut(p); placeQ() };
+    P.querySelector('[data-gx="go"]').onclick = () => { const p = { l: 0, ks: [], a: [], res: [], q: [], i: 0, used: 0 }; plAdd(p, [3, 2, 1]); p.t = p.ks.length * PL_T; plPut(p); placeQ() };
   }
   // n questions of each skill of the level: first those the member has neither answered in training nor met in the last placement test
   function plAdd(p, by) {
     const old = (CO().lv || {}).q || [];
     by.forEach((n, s) => { const w = k => (S.p.A[k] === null || S.p.A[k] === undefined ? 0 : 1) + (old.includes(k) ? 2 : 0), c = genKeys(p.l, s).filter(k => !p.ks.includes(k)).map(k => [w(k), Math.random(), k]).sort((a, b) => a[0] - b[0] || a[1] - b[1]); p.ks.push(...c.slice(0, n).map(z => z[2])) });
   }
+  // p.i = the question shown, p.a = the answers of this level (-1 = لا أعرف), p.t = seconds left for this level. The clock stops only while the test is left («أكمل لاحقًا»).
+  const PL_T = 60, plClock = t => { t = Math.max(0, Math.ceil(t)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0") };
+  let plTm = null;
+  function placeTick() {
+    clearInterval(plTm); let at = Date.now();
+    plTm = setInterval(() => {
+      const el = document.getElementById("geT"), p = plGet(), now = Date.now();
+      if (!el || !p || !el.offsetParent) return clearInterval(plTm);
+      const d = (now - at) / 1000; at = now; p.t -= d; p.used = (p.used || 0) + d; plPut(p);
+      el.textContent = plClock(p.t); el.parentNode.classList.toggle("low", p.t <= 60);
+      if (p.t <= 0) { clearInterval(plTm); toast("انتهى وقت أسئلة المستوى " + GEN[p.l][0]); placeScore(p, true) }
+    }, 500);
+  }
+  // the level is finished: three more questions, the next level, or the result. late = the time ran out, so what was not answered counts as not known
+  function placeScore(p, late) {
+    const n = p.ks.length, ok = p.ks.reduce((t, k, j) => t + (Q[k].a === p.a[j] ? 1 : 0), 0);
+    if (n === 6 && ok === 3 && !late) { plAdd(p, [1, 1, 1]); p.i = n; p.t += (p.ks.length - n) * PL_T }
+    else {
+      const pass = n === 6 ? ok >= 4 : ok >= 5; p.res.push([ok, n]); p.q.push(...p.ks);
+      if (pass && p.l < 5) { p.l++; p.ks = []; p.a = []; p.i = 0; plAdd(p, [3, 2, 1]); p.t = p.ks.length * PL_T }
+      else { CO().lv = { l: pass ? p.l : p.l - 1, at: Date.now(), res: p.res, q: p.q, sec: Math.round(p.used || 0) }; plPut(null); persist(true); return placeEnd() }
+    }
+    plPut(p); placeQ();
+  }
   function placeQ() {
     const p = plGet(); if (!p) return genView();
-    const i = p.a.length, k = p.ks[i], q = Q[k]; if (!q) { plPut(null); return genView() }
-    genOpen('<section class="pp ge-w"><button class="pp-back" data-gx="back">→ أكمل لاحقًا</button><div class="ge-box"><div class="ge-st" dir="ltr">' + GEN.map((x, j) => '<i class="' + (j < p.l ? "ok" : j === p.l ? "on" : "") + '">' + x[0] + '</i>').join("") + '</div><small class="ge-n">المستوى ' + GEN[p.l][0] + ' · السؤال ' + (i + 1) + ' من ' + p.ks.length + '</small>' +
-      (q.ps ? '<div class="ge-ps" dir="ltr">' + esc(q.ps) + '</div>' : "") + '<h2 dir="ltr" id="geQ" tabindex="-1">' + esc(q.q) + '</h2><div class="ge-o" dir="ltr">' + q.o.map((o, j) => '<button data-go-a="' + j + '"><i>' + "ABCD"[j] + '</i><span>' + esc(o) + '</span></button>').join("") + '</div><button class="ge-idk" data-go-a="-1">لا أعرف</button></div></section>', "gen");
-    const P = g("pPortal"); P.querySelector("[data-gx]").onclick = () => genView(); P.querySelector("#geQ").focus({ preventScroll: true });
-    P.querySelectorAll("[data-go-a]").forEach(b => b.onclick = () => {
-      p.a.push(+b.dataset.goA); const n = p.ks.length;
-      if (p.a.length === n) {
-        const ok = p.ks.reduce((t, k, j) => t + (Q[k].a === p.a[j] ? 1 : 0), 0);
-        if (n === 6 && ok === 3) plAdd(p, [1, 1, 1]);
-        else {
-          const pass = n === 6 ? ok >= 4 : ok >= 5; p.res.push([ok, n]); p.q.push(...p.ks);
-          if (pass && p.l < 5) { p.l++; p.ks = []; p.a = []; plAdd(p, [3, 2, 1]) }
-          else { CO().lv = { l: pass ? p.l : p.l - 1, at: Date.now(), res: p.res, q: p.q }; plPut(null); persist(true); return placeEnd() }
-        }
-      }
-      plPut(p); placeQ();
-    });
+    if (p.i === undefined) p.i = p.a.length; if (p.t === undefined) p.t = p.ks.length * PL_T; plPut(p);       // a test begun before the clock was added
+    const i = p.i, k = p.ks[i], q = Q[k], n = p.ks.length, last = i === n - 1; if (!q) { plPut(null); return genView() }
+    const has = () => { const v = plGet().a[i]; return v !== undefined && v !== null };
+    genOpen('<section class="pp ge-w"><button class="pp-back" data-gx="back">→ أكمل لاحقًا</button><div class="ge-box"><div class="ge-st" dir="ltr">' + GEN.map((x, j) => '<i class="' + (j < p.l ? "ok" : j === p.l ? "on" : "") + '">' + x[0] + '</i>').join("") + '</div><div class="ge-hd"><small class="ge-n">المستوى ' + GEN[p.l][0] + ' · السؤال ' + (i + 1) + ' من ' + n + '</small><span class="ge-t' + (p.t <= 60 ? " low" : "") + '" role="timer" aria-label="الوقت المتبقي لهذا المستوى">⏱ <b id="geT" dir="ltr">' + plClock(p.t) + '</b></span></div>' +
+      (q.ps ? '<div class="ge-ps" dir="ltr">' + esc(q.ps) + '</div>' : "") + '<h2 dir="ltr" id="geQ" tabindex="-1">' + esc(q.q) + '</h2><div class="ge-o" dir="ltr">' + q.o.map((o, j) => '<button data-go-a="' + j + '"><i>' + "ABCD"[j] + '</i><span>' + esc(o) + '</span></button>').join("") + '</div><button class="ge-idk" data-go-a="-1">لا أعرف</button>' +
+      '<div class="st-act"><button class="st-b" id="gePrev"' + (i ? "" : " disabled") + '>السؤال السابق</button><button class="st-b pri" id="geNext">' + (last ? "إنهاء أسئلة " + GEN[p.l][0] : "السؤال التالي") + '</button></div>' + (last ? '<p class="ge-note" style="text-align:center">راجع إجاباتك قبل الإنهاء، فلا يمكن الرجوع إلى هذه الأسئلة بعده.</p>' : "") + '</div></section>', "gen");
+    const P = g("pPortal"), paint = () => { const v = plGet().a[i]; P.querySelectorAll("[data-go-a]").forEach(b => { const on = has() && +b.dataset.goA === v; b.classList.toggle("sel", on); b.setAttribute("aria-pressed", on) }); P.querySelector("#geNext").disabled = !has() };
+    const go = to => { const p = plGet(); p.i = to; plPut(p); placeQ() };
+    P.querySelector("[data-gx]").onclick = () => { clearInterval(plTm); genView() }; P.querySelector("#geQ").focus({ preventScroll: true });
+    P.querySelectorAll("[data-go-a]").forEach(b => b.onclick = () => { const p = plGet(); p.a[i] = +b.dataset.goA; plPut(p); paint() });
+    P.querySelector("#gePrev").onclick = () => { if (i) go(i - 1) };
+    P.querySelector("#geNext").onclick = () => { if (!has()) return; if (!last) return go(i + 1); clearInterval(plTm); placeScore(plGet()) };
+    paint(); placeTick();
   }
   function placeEnd() {
     const v = CO().lv, nx = genNext(v), top = v.l === 5;
     genOpen('<section class="pp ge-w"><button class="pp-back" data-gx="back">→ كل المستويات</button><div class="ge-box ge-r"><small>مستواك التقديري</small><div class="ge-big" dir="ltr">' + (v.l < 0 ? "A1" : GEN[v.l][0]) + '</div><h1>' + (v.l < 0 ? "بداية الطريق" : GEN[v.l][1]) + '</h1><p>' +
       (v.l < 0 ? "لم تجتز أسئلة A1 بعد، وهذه نقطة بداية طبيعية. ابدأ بتدريبات A1 خطوة خطوة." : top ? "اجتزت المستويات الستة. حافظ على مستواك بأسئلة C2." : "اجتزت أسئلة المستوى " + GEN[v.l][0] + "، والخطوة التالية هي التدرب على " + GEN[nx][0] + ".") + '</p>' +
-      '<div class="ge-res">' + v.res.map((r, i) => '<span class="' + (i <= v.l ? "ok" : "no") + '"><b>' + GEN[i][0] + '</b>' + r[0] + ' من ' + r[1] + ' ' + (i <= v.l ? "✓" : "—") + '</span>').join("") + '</div>' +
+      '<div class="ge-res">' + v.res.map((r, i) => '<span class="' + (i <= v.l ? "ok" : "no") + '"><b>' + GEN[i][0] + '</b>' + r[0] + ' من ' + r[1] + ' ' + (i <= v.l ? "✓" : "—") + '</span>').join("") + '</div>' + (v.sec ? '<p>⏱ الزمن الذي استغرقته: <b dir="ltr">' + plClock(v.sec) + '</b></p>' : "") +
       '<div class="st-act"><button class="st-b pri" data-gx="go">ابدأ التدريب على ' + GEN[nx][0] + '</button><button class="st-b" data-gx="all">اختر مستوى آخر</button></div><p class="ge-note">نتيجة تقديرية من منصة Panther، وليست شهادة رسمية في اللغة. تستطيع إعادة الاختبار متى شئت.</p></div></section>', "gen");
     g("pPortal").querySelectorAll("[data-gx]").forEach(b => b.onclick = () => b.dataset.gx === "go" ? genLevel(nx) : genView());
   }
