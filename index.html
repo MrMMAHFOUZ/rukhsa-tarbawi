@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612281248"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style><script>window.APP_VER="202612281334"</script><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#141210"><meta name="apple-mobile-web-app-title" content="Panther"><meta name="application-name" content="Panther"><meta name="description" content="Panther – منصة تعليمية متكاملة للمعلمين (الرخصة المهنية: التربوي العام والتخصص) والطلاب"><script>window.PZ_FB={"apiKey":"AIzaSyDMbCgo6O-_8YPsKM749aOunCf5unj4fzU","projectId":"panther-platform"}</script></head><body><title>Panther | منصة تعليمية متكاملة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@500;700;800&display=swap">
@@ -595,6 +595,7 @@ body.gated{overflow:hidden}
 .px-inst{margin:10px 0 0}.px-inst[hidden]{display:none}
 .px-inst button{background:rgba(226,176,69,.08);border:1px solid rgba(240,196,98,.65);color:var(--pg2);border-radius:999px;padding:7px 20px;font:inherit;font-weight:700;cursor:pointer}.px-inst button:hover{background:rgba(226,176,69,.18)}
 .in-card{cursor:default}.in-b{display:flex;flex-direction:column;align-items:center;gap:4px}.in-b button{border:0;font-family:inherit;cursor:pointer}.in-x{background:none;color:#cbbb98;font-size:.85rem;padding:4px 10px}
+.in-pop{display:grid;gap:12px;justify-items:center;text-align:center}.in-pop img{border-radius:20px}.in-pop p{margin:0}.in-pop .ac-btn{width:100%;min-height:46px}
 .in-st ol{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px}.in-st li{display:flex;align-items:center;gap:14px;border:1px solid rgba(226,176,69,.35);border-radius:14px;padding:12px;background:#15120c}.in-st li>span:last-child{display:grid;gap:2px}.in-st small{color:#cbbb98;line-height:1.6}
 .in-st,.in-st p{color:#f3ead6;line-height:1.8}.in-i{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:12px;color:#1a1408;background:linear-gradient(180deg,#F8D88A,#D9A23A)}.in-i svg{width:26px;height:26px}
 .rm{text-align:center}.rm-t{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0 16px;font-weight:700}.rm-t select{background:#15120c;color:#f3ead6;border:1px solid rgba(226,176,69,.6);border-radius:12px;padding:9px 14px;font:inherit}
@@ -1571,10 +1572,23 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   const inWhere = () => IN.ios() || IN.droid() ? "جوالك" : "جهازك";
   function inPaint() { const p = g("pInst"); if (!p) return; p.hidden = !inCan(); p.querySelector("span").textContent = "ثبّت Panther على " + inWhere(); const c = g("inCard"); if (c && !inCan()) c.remove() }
   addEventListener("beforeinstallprompt", e => { e.preventDefault(); IN.e = e; IN.set("pz_inst", 0); inPaint() });
-  addEventListener("appinstalled", () => { IN.e = null; IN.set("pz_inst", Date.now()); inPaint(); if (card.querySelector(".in-st")) closeM(); if (window.toast) window.toast("✅ ثُبّت Panther. تجد أيقونته بين تطبيقاتك") });
+  addEventListener("appinstalled", () => { IN.e = null; IN.set("pz_inst", Date.now()); inPaint(); if (card.querySelector(".in-st")) closeM(); if (typeof window.toast === "function") window.toast("✅ ثُبّت Panther. تجد أيقونته بين تطبيقاتك") });
   function inCard() {
     if (!inCan() || Date.now() - IN.get("pz_inst_later") < 14 * 864e5) return "";
     return '<div class="pp-coach pp-ch in-card" id="inCard"><span class="ic">📲</span><span class="pp-ct"><b>ثبّت Panther على ' + inWhere() + '</b><small>افتحه بضغطة من شاشتك الرئيسية، وبشاشة كاملة</small></span><span class="in-b"><button class="pp-go" data-pa="install">ثبّت ‹</button><button class="in-x" data-pa="instx">لاحقًا</button></span></div>';
+  }
+  // the window about installing, on phones: once after the page opens, then not again for 14 days on this device. It waits for the loading, sign-in and
+  // password windows, and gives way to a new member's tour, a placement question and an open question screen
+  function inAuto() {
+    let n = 0; const tm = setInterval(() => {
+      if (++n > 90 || TR || tourDue() || document.getElementById("geQ") || Date.now() - Math.max(IN.get("pz_inst_pop"), IN.get("pz_inst_later")) < 14 * 864e5) return clearInterval(tm);
+      if (gate.hidden || !modal.hidden || (PZ_FB && PROFILE && !window.PZ_APP) || !(IN.ios() || IN.droid()) || !inCan()) return;
+      clearInterval(tm); IN.set("pz_inst_pop", Date.now()); if (!IN.get("pz_inst_pop")) return;      // nothing can be remembered here (private window): it would come back every time
+      card.innerHTML = '<h2>📲 حمّل Panther على جوالك</h2><div class="in-st in-pop"><img src="icon-192.png" alt="" width="84" height="84"><p><b>متاح للآيفون والأندرويد</b><br>افتحه بضغطة من شاشتك الرئيسية وبشاشة كاملة، مجانًا ودون متجر.</p><button class="ac-btn" id="inGo">ثبّت الآن</button><button class="ac-btn ghost" id="inNo">لاحقًا</button></div>';
+      openM(); const seen = () => { IN.set("pz_inst_pop", Date.now()); closeM() };
+      addEventListener("pagehide", () => { if (g("inGo")) IN.set("pz_inst_pop", 0) });      // left or reloaded (an update) before answering: it does not count as seen
+      g("inGo").onclick = () => { seen(); installView() }; g("inNo").onclick = () => { seen(); if (typeof window.toast === "function") window.toast("تجد زر التثبيت في الصفحة الرئيسية متى أردت") };
+    }, 1000);
   }
   async function installView() {
     if (IN.app()) { card.innerHTML = '<h2>📲 تثبيت Panther</h2><p class="g-hello in-st" style="text-align:center">أنت تستخدم التطبيق المثبّت الآن ✅</p>'; wire(); openM(); return }
@@ -2081,9 +2095,9 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
       if (!confirm("إرسال رأيك؟\nلن تستطيع تعديله بعد الإرسال، ولا حذفه بعد نشره.")) return;
       g("rvSend").disabled = true; e.textContent = "";
       try {
-        const was = await RV.mine(); if (was) { await rvLoad(true); rvRender(); if (window.toast) window.toast("سبق أن أرسلت رأيك"); return }      // sent from another device
+        const was = await RV.mine(); if (was) { await rvLoad(true); rvRender(); if (typeof window.toast === "function") window.toast("سبق أن أرسلت رأيك"); return }      // sent from another device
         await RV.save(v, t.slice(0, 400)); RVS.mine = await RV.mine(); if (RV.local) await rvLoad(true); rvRender();
-        if (window.toast) window.toast(RV.local ? "✅ نُشر رأيك" : "✅ شكرًا لك! وصل رأيك، وسيظهر قريبًا");
+        if (typeof window.toast === "function") window.toast(RV.local ? "✅ نُشر رأيك" : "✅ شكرًا لك! وصل رأيك، وسيظهر قريبًا");
       } catch (x) { g("rvSend").disabled = false; e.textContent = rvErr(x) }
     };
   }
@@ -2095,14 +2109,14 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     try {      // new join requests: the bell's dot, a soft chime and a message (once for each new request)
       const qs = await PZC.owner.requests(); RQ.pend = qs.length;
       if (qs.length) { g("pDot").hidden = false; let seen = 0; try { seen = +(localStorage.getItem("pz_rq_seen") || 0) } catch (x) {}
-        if (qs[0].t > seen) { try { localStorage.setItem("pz_rq_seen", String(qs[0].t)) } catch (x) {} if (window.pzDing) window.pzDing(); if (window.toast) window.toast("🆕 طلب اشتراك جديد من " + (qs[0].name || qs[0].email)) } }
+        if (qs[0].t > seen) { try { localStorage.setItem("pz_rq_seen", String(qs[0].t)) } catch (x) {} if (window.pzDing) window.pzDing(); if (typeof window.toast === "function") window.toast("🆕 طلب اشتراك جديد من " + (qs[0].name || qs[0].email)) } }
     } catch (x) {}
     try { const rs = await PZC.owner.reviews(); RVS.pend = rs.filter(r => !r.ok).length; if (RVS.pend) g("pDot").hidden = false } catch (x) {}
     try {      // requests for «اشرح لي بالتفصيل»: they arrive as messages; counted until the owner opens the messages tab
       const as = (await PZC.owner.messages()).filter(aiIsReq), at = k => { try { return +(localStorage.getItem(k) || 0) } catch (x) { return 0 } };
       AIQ.pend = as.filter(m => m.t > at("pz_ai_opened")).length;
       if (AIQ.pend) { g("pDot").hidden = false;
-        if (as[0].t > at("pz_ai_rung")) { try { localStorage.setItem("pz_ai_rung", String(as[0].t)) } catch (x) {} if (window.pzDing) window.pzDing(); if (window.toast) window.toast("🤖 طلب تفعيل الشرح بالتفصيل من " + (as[0].name || as[0].email)) } }
+        if (as[0].t > at("pz_ai_rung")) { try { localStorage.setItem("pz_ai_rung", String(as[0].t)) } catch (x) {} if (window.pzDing) window.pzDing(); if (typeof window.toast === "function") window.toast("🤖 طلب تفعيل الشرح بالتفصيل من " + (as[0].name || as[0].email)) } }
     } catch (x) {}
   }
   const aiIsReq = m => String(m.text || "").startsWith(AI_REQ);
@@ -2255,8 +2269,8 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
     if (a === "cert") return ctView(p);
     if (a === "install") return installView();
     if (a === "rem") return remView();
-    if (a === "remx") { IN.set("pz_rem_later", Date.now()); const c = g("rmCard"); if (c) c.remove(); if (window.toast) window.toast("تجد التذكير في «حسابي» متى أردت"); return }
-    if (a === "instx") { IN.set("pz_inst_later", Date.now()); const c = g("inCard"); if (c) c.remove(); if (window.toast) window.toast("تجد زر التثبيت في «حسابي» متى أردت"); return }
+    if (a === "remx") { IN.set("pz_rem_later", Date.now()); const c = g("rmCard"); if (c) c.remove(); if (typeof window.toast === "function") window.toast("تجد التذكير في «حسابي» متى أردت"); return }
+    if (a === "instx") { IN.set("pz_inst_later", Date.now()); const c = g("inCard"); if (c) c.remove(); if (typeof window.toast === "function") window.toast("تجد زر التثبيت في «حسابي» متى أردت"); return }
     if (a === "spec") return specView();
     if (a === "en") return stepView();
     if (a === "gat") return stepView("stugat");
@@ -2889,6 +2903,7 @@ addEventListener("visibilitychange", () => { if (document.visibilityState === "h
   let entered = null; try { entered = sessionStorage.getItem(ACC_IN) } catch (x) {}
   if (PZ_FB) pzBoot(entered);
   else if (PROFILE && entered === PROFILE.id) hide(); else show();   // reloads inside the same visit (updates) skip the welcome screen
+  inAuto();
   // after the page has loaded: live question counts, then the action chosen before signing in
   addEventListener("DOMContentLoaded", () => {
     if (PZ_FB) return;   // the website build does this once the bank has loaded
