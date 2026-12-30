@@ -17,7 +17,7 @@
     const f = Object.fromEntries(Object.entries(d.fields).map(([k, v]) => [k, v.stringValue != null ? v.stringValue : +v.integerValue])), p = Math.round(f.c * 100 / f.n);
     const dl = document.createElement("dl"), row = (a, b) => { if (b) { const dd = el("dd", b); dd.dir = "auto"; dl.append(el("dt", a), dd) } };
     row("الاسم", f.name); row("الشهادة", f.t === "std" ? "شهادة إتقان" : "شهادة اجتياز اختبار محاكٍ"); row("الموضوع", f.sub); row("المسار", f.tr);
-    row("النتيجة", p + "% (" + f.c + " من " + f.n + ")"); row("التاريخ", new Date(f.at).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric" }));
+    row("النتيجة", p + "%"); row("التاريخ", new Date(f.at).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn", { day: "numeric", month: "long", year: "numeric" }));
     row("رقم الاعتماد", "PN-" + c.slice(0, 5) + "-" + c.slice(5));
     show("ok", "✅ شهادة صادرة عن منصة Panther", dl, el("p", "قارن هذه البيانات بالمكتوب على الشهادة. إن اختلف شيء منها، فالشهادة معدّلة.", "small"));
   }
